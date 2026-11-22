@@ -80,7 +80,12 @@ export function MusicApp() {
           </li>
         ))}
       </ul>
-      <p className="mu-note">Visual preview only. No audio is played.</p>
+      <p className="mu-note">
+        Visual preview, no audio here.{' '}
+        <a className="mu-open" href={track.url} target="_blank" rel="noreferrer noopener">
+          Open “{track.title}” in Spotify
+        </a>
+      </p>
     </div>
   );
 }

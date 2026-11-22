@@ -294,3 +294,9 @@
   font-size: 12px;
   color: #8a8a92;
 }
+
+.music-app .mu-open {
+  color: #1fd15a;
+  font-weight: 600;
+  text-decoration: none;
+}
