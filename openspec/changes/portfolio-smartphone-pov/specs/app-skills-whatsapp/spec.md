@@ -27,7 +27,7 @@ Ao abrir um contato, o sistema SHALL exibir a conversa com o nível de domínio,
 #### Scenario: Abrir conversa de uma skill
 - **WHEN** o visitante abre o contato "TypeScript"
 - **THEN** a conversa mostra o nível de domínio, o uso diário e os projetos relacionados
-- **AND** cada projeto relacionado é um link para o card correspondente no ProjTok
+- **AND** cada projeto relacionado é citado pelo nome na conversa
 
 ### Requirement: Sem atraso de digitação
 O sistema MUST NOT bloquear a leitura com animações de digitação; qualquer indicador de digitação SHALL ser opcional e não atrasar a exibição do texto.

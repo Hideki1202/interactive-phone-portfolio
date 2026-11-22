@@ -28,9 +28,9 @@
 
 ## 4. Apps
 
-- [ ] 4.1 **ProjTok**: feed vertical com snap scroll, card de projeto com vídeo/animação, legenda, tags e links
-- [ ] 4.2 **TechZap**: lista de contatos (tecnologias), filtro por categoria, tela de conversa com roteiro objetivo
-- [ ] 4.3 **InstaMe**: bio, destaques por tema, grade de publicações e visualização de post com legenda
+- [x] 4.1 **ProjTok**: feed vertical com snap scroll, cards com demonstração animada em CSS, legenda, tags e links de código/ao vivo (vídeos reais ainda pendentes)
+- [x] 4.2 **TechZap**: lista de skills como contatos, busca, filtro por categoria e conversa com mensagens exibidas de uma vez
+- [x] 4.3 **InstaMe**: bio, destaques que abrem como stories, grade de publicações e visualização de post com legenda
 - [x] 4.4 **Contacts (dock)**: cartão de contato do autor com barra de ícones (mail, linkedin, github), cartões de informação e `mailto:`
 - [x] 4.5 **Files e Notes**: Browse, listagem única, `resume.pdf` (baixa e abre em nova aba), arquivos `.txt` abrindo no Notes, tudo em inglês
 
@@ -51,7 +51,7 @@
 ## 7. Conteúdo e identidade
 
 - [ ] 7.1 Revisar nomes, cores e ícones para garantir que são paródias próprias, sem assets oficiais
-- [ ] 7.2 Preencher bio, destaques, publicações e projetos com conteúdo real
+- [ ] 7.2 Substituir o conteúdo de EXEMPLO por conteúdo real em `src/content/` (`skills.ts`, `projects.ts`, `instagram.ts`, `contact.ts`)
 - [ ] 7.3 Comprimir vídeos (≤ 15 s, ≤ 3 MB) e gerar posters
 
 ## 8. Contato e publicação

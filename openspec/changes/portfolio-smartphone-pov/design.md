@@ -27,13 +27,16 @@ src/
     files/        # FilesApp (Browse e listagem) e filesData
     notes/        # NotesApp
     contacts/     # ContactsApp (cartão de contato)
+    techzap/      # TechZapApp (lista, filtro e conversa)
+    instame/      # InstaMeApp (perfil, destaques como stories, grade e post)
+    projtok/      # ProjTokApp (feed vertical com snap scroll)
     PlaceholderApp.tsx   # usado pelos apps ainda não implementados
   state/          # appStore (reducer), apps (definição dos apps), navigation (hook)
 public/
   cv/resume.pdf   # placeholder; substituir pelo currículo real
 ```
 
-Ainda a criar: `apps/projtok`, `apps/techzap`, `apps/instame`, `scene/` (cena POV) e os demais arquivos de `content/` (hoje só existe `content/contact.ts`).
+Ainda a criar: `scene/` (cena POV). Os apps `projtok`, `techzap`, `instame` e `contacts` já existem, com conteúdo de EXEMPLO em `content/` (`skills.ts`, `projects.ts`, `instagram.ts`, `contact.ts`) a ser substituído por conteúdo real.
 
 ### 3. Modelo de conteúdo (planejado)
 
