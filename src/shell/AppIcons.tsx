@@ -4,13 +4,13 @@ import type { AppId } from '../state/apps';
 const PHONE_PATH =
   'M6.6 10.8a15.1 15.1 0 0 0 6.6 6.6l2.2-2.2a1 1 0 0 1 1-.25 11.4 11.4 0 0 0 3.6.57 1 1 0 0 1 1 1V20a1 1 0 0 1-1 1A17 17 0 0 1 3 4a1 1 0 0 1 1-1h3.5a1 1 0 0 1 1 1c0 1.25.2 2.45.57 3.57a1 1 0 0 1-.25 1Z';
 
-/** Nota musical simples (haste, bandeira e cabeça), desenhada em uma cor. */
-function Note({ color }: { color: string }) {
+/** Lâmpada de contorno, desenhada em uma cor. */
+function Bulb({ color }: { color: string }) {
   return (
-    <g stroke={color} fill="none" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round">
-      <path d="M14.2 4v11" />
-      <path d="M14.2 4c.5 2.7 2.4 4.4 5.2 4.6" />
-      <circle cx="10.8" cy="16.2" r="3.4" fill={color} stroke="none" />
+    <g stroke={color} fill="none" strokeWidth="1.9" strokeLinecap="round" strokeLinejoin="round">
+      <path d="M12 3.2a5.8 5.8 0 0 0-3.4 10.5c.6.5 1 1.2 1 2v.6h4.8v-.6c0-.8.4-1.5 1-2A5.8 5.8 0 0 0 12 3.2Z" />
+      <path d="M9.9 19h4.2" />
+      <path d="M10.7 21.2h2.6" />
     </g>
   );
 }
@@ -45,34 +45,31 @@ const GLYPHS: Partial<Record<AppId, ReactNode>> = {
       </g>
     </>
   ),
-  // TechZap: balão redondo com cauda e um fone dentro
+  // TechZap: camadas empilhadas
   techzap: (
     <>
-      <path
-        d="M12 2.8a8.8 8.8 0 0 0-7.5 13.4L3 21.2l5.2-1.4A8.8 8.8 0 1 0 12 2.8Z"
-        fill="#ffffff"
-      />
-      <path d={PHONE_PATH} fill="#1fa85a" transform="translate(7.1 6.3) scale(0.4)" />
+      <path d="M12 3 2.8 8 12 13l9.2-5Z" fill="#ffffff" />
+      <path d="M2.8 12 12 17l9.2-5" fill="none" stroke="#ffffff" strokeWidth="1.9" strokeLinecap="round" strokeLinejoin="round" />
+      <path d="M2.8 16 12 21l9.2-5" fill="none" stroke="#ffffff" strokeWidth="1.9" strokeLinecap="round" strokeLinejoin="round" />
     </>
   ),
-  // ProjTok: nota musical com sombras ciano e rosa deslocadas
+  // ProjTok: lâmpada com sombras ciano e rosa deslocadas
   projtok: (
     <>
       <g transform="translate(-0.9 -0.6)">
-        <Note color="#25f4ee" />
+        <Bulb color="#25f4ee" />
       </g>
       <g transform="translate(0.9 0.6)">
-        <Note color="#fe2c55" />
+        <Bulb color="#fe2c55" />
       </g>
-      <Note color="#ffffff" />
+      <Bulb color="#ffffff" />
     </>
   ),
-  // InstaMe: câmera (quadrado arredondado, lente e ponto)
+  // InstaMe: usuário (cabeça e ombros)
   instame: (
     <>
-      <rect x="3.5" y="3.5" width="17" height="17" rx="5" fill="none" stroke="#ffffff" strokeWidth="1.9" />
-      <circle cx="12" cy="12" r="4" fill="none" stroke="#ffffff" strokeWidth="1.9" />
-      <circle cx="17.2" cy="6.8" r="1.1" fill="#ffffff" />
+      <circle cx="12" cy="8" r="4" fill="#ffffff" />
+      <path d="M4.2 21a7.8 7.8 0 0 1 15.6 0Z" fill="#ffffff" />
     </>
   ),
   // Files: pasta
