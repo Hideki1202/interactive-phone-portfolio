@@ -1,0 +1,305 @@
+/* Apps em tela cheia (Files e Notes): painel opaco que cobre o wallpaper, inclusive sob o dock. */
+.app-full {
+  position: relative;
+  height: calc(100% + 84px);
+  padding: 46px 16px 100px;
+  box-sizing: border-box;
+  overflow-y: auto;
+  color: #111111;
+  animation: app-switch-in 320ms cubic-bezier(0.22, 0.8, 0.3, 1);
+}
+
+.files-app {
+  background: #f2f2f7;
+  --accent: #0a74e6;
+}
+
+.notes-app {
+  background: #ffffff;
+  --accent: #b97d00;
+}
+
+@keyframes app-switch-in {
+  from {
+    opacity: 0;
+    transform: translateX(32%) scale(0.96);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+/* Files "sai" para a esquerda antes de o Notes entrar pela direita. */
+.files-screen {
+  transition:
+    transform 240ms ease-in,
+    opacity 240ms ease-in;
+}
+
+.files-screen--leaving {
+  transform: translateX(-28%) scale(0.94);
+  opacity: 0;
+}
+
+@keyframes app-fade-in {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+/* Movimento reduzido: sem deslizar nem escalar, só um fade para marcar a troca de app. */
+@media (prefers-reduced-motion: reduce) {
+  .app-full {
+    animation: app-fade-in 240ms ease-out;
+  }
+
+  .files-screen {
+    transition: opacity 240ms ease-in;
+  }
+
+  .files-screen--leaving {
+    transform: none;
+  }
+}
+
+/* Botões e campos dos apps. */
+.app-full button {
+  font: inherit;
+  color: inherit;
+  background: none;
+  border: 0;
+  padding: 0;
+  cursor: pointer;
+}
+
+.search-field {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin: 12px 0 16px;
+  padding: 0 12px;
+  height: 38px;
+  border-radius: 12px;
+  background: rgba(118, 118, 128, 0.14);
+  color: #6b6b73;
+}
+
+.search-field input {
+  flex: 1;
+  min-width: 0;
+  border: 0;
+  outline: 0;
+  background: transparent;
+  font: inherit;
+  font-size: 15px;
+  color: #111111;
+}
+
+/* Tela Browse. */
+.files-title {
+  margin: 6px 0 0;
+  font-size: 34px;
+  font-weight: 800;
+  letter-spacing: -0.02em;
+}
+
+.files-section {
+  margin: 8px 4px 8px;
+  font-size: 20px;
+  font-weight: 700;
+}
+
+.files-card {
+  list-style: none;
+  margin: 0 0 16px;
+  padding: 0;
+  border-radius: 14px;
+  background: #ffffff;
+  overflow: hidden;
+}
+
+.files-card li + li {
+  border-top: 1px solid rgba(60, 60, 67, 0.12);
+}
+
+.files-row {
+  width: 100%;
+  min-height: 48px;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 0 14px;
+  text-align: left;
+  color: #111111;
+}
+
+.files-row__label {
+  flex: 1;
+  font-size: 16px;
+}
+
+.files-row svg:last-child {
+  color: #b0b0b8;
+}
+
+.files-empty {
+  padding: 14px;
+  color: #8a8a92;
+  font-size: 14px;
+  text-align: center;
+}
+
+/* Lista de arquivos. */
+.files-nav {
+  display: grid;
+  grid-template-columns: 1fr auto 1fr;
+  align-items: center;
+  min-height: 40px;
+}
+
+.files-back {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  color: var(--accent);
+  font-size: 16px;
+  justify-self: start;
+}
+
+.files-nav__title {
+  font-size: 16px;
+  font-weight: 700;
+}
+
+.files-more {
+  justify-self: end;
+  color: var(--accent);
+  font-size: 14px;
+  letter-spacing: 1px;
+}
+
+.file-grid {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 18px 8px;
+}
+
+.file-tile {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+  text-align: center;
+}
+
+.file-paper {
+  position: relative;
+  width: 70px;
+  height: 84px;
+  border-radius: 6px;
+  background: #ffffff;
+  border: 1px solid rgba(60, 60, 67, 0.2);
+  display: grid;
+  place-items: center;
+  color: var(--accent);
+}
+
+.file-paper--pdf .file-paper__badge {
+  padding: 3px 6px;
+  border-radius: 5px;
+  background: #e5484d;
+  color: #ffffff;
+  font-size: 12px;
+  font-weight: 800;
+  letter-spacing: 0.04em;
+}
+
+.file-tile__name {
+  max-width: 100%;
+  margin-top: 4px;
+  font-size: 13px;
+  line-height: 1.2;
+  overflow-wrap: anywhere;
+}
+
+.file-tile__meta {
+  font-size: 11px;
+  color: #8a8a92;
+}
+
+/* Notes. */
+.notes-nav {
+  display: grid;
+  grid-template-columns: 1fr auto auto;
+  align-items: center;
+  gap: 16px;
+  min-height: 40px;
+}
+
+.notes-back {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  color: var(--accent);
+  font-size: 17px;
+  justify-self: start;
+}
+
+.notes-more {
+  color: var(--accent);
+  font-size: 14px;
+  letter-spacing: 1px;
+}
+
+.notes-done {
+  color: var(--accent);
+  font-size: 17px;
+  font-weight: 700;
+}
+
+.notes-date {
+  margin: 14px 0 12px;
+  text-align: center;
+  font-size: 12px;
+  color: #8a8a92;
+}
+
+.notes-body {
+  font-size: 17px;
+  line-height: 1.4;
+  user-select: text;
+}
+
+.notes-body p {
+  margin: 0 0 12px;
+  overflow-wrap: anywhere;
+}
+
+.notes-body a {
+  color: var(--accent);
+}
+
+.notes-toolbar {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 84px;
+  display: flex;
+  justify-content: space-around;
+  align-items: center;
+  padding: 10px 8px;
+  background: #e9e9ee;
+  color: #1c1c1e;
+}
+
+.notes-toolbar__aa {
+  font-size: 20px;
+}

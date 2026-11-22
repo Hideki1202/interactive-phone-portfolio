@@ -9,9 +9,9 @@ export function PlaceholderApp({ id, label }: { id: AppId; label: string }) {
   return (
     <section className="placeholder-app" aria-label={label}>
       <h2>{label}</h2>
-      <p>Contador preservado: {counter}</p>
+      <p>Preserved counter: {counter}</p>
       <button type="button" onClick={() => dispatch({ type: 'increment', id })}>
-        Somar 1
+        Add 1
       </button>
     </section>
   );

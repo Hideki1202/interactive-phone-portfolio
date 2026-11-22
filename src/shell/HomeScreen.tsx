@@ -6,13 +6,13 @@ interface HomeScreenProps {
 
 export function HomeScreen({ onOpenApp }: HomeScreenProps) {
   return (
-    <ul className="home-grid" aria-label="Aplicativos">
+    <ul className="home-grid" aria-label="Apps">
       {INSTALLED_APPS.filter((app) => app.placement === 'home').map((app) => (
         <li key={app.id}>
           <button
             type="button"
             className="app-icon"
-            aria-label={`Abrir ${app.label}`}
+            aria-label={`Open ${app.label}`}
             onClick={() => onOpenApp(app.id)}
           >
             <span className="app-icon__tile" style={{ background: app.color }} aria-hidden="true">

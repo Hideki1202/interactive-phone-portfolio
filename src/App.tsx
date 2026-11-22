@@ -3,6 +3,7 @@ import { HomeScreen } from './shell/HomeScreen';
 import { PhoneShell } from './shell/PhoneShell';
 import { AppStoreProvider, useAppStore } from './state/appStore';
 import './shell/shell.css';
+import './apps/apps.css';
 
 function Shell() {
   const { state, dispatch } = useAppStore();

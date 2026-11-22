@@ -9,14 +9,14 @@ export function Dock() {
   const { state, dispatch } = useAppStore();
 
   return (
-    <nav className="dock" aria-label="Acesso rápido">
+    <nav className="dock" aria-label="Quick access">
       {DOCK_APPS.map((app) => (
         <button
           key={app.id}
           type="button"
           className="dock__button"
           style={{ background: app.color }}
-          aria-label={`Abrir ${app.label}`}
+          aria-label={`Open ${app.label}`}
           aria-current={state.activeApp === app.id ? 'page' : undefined}
           onClick={() => dispatch({ type: 'open', id: app.id })}
         >
