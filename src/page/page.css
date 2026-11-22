@@ -1,0 +1,94 @@
+/*
+ * Página convencional em volta do celular (change conventional-intro-page).
+ * Tokens de cor com papéis fixos; contrastes verificados em tokens.test.ts.
+ */
+:root {
+  --p-surface: #eef3f8;
+  --p-raised: #ffffff;
+  --p-content: #0b1b2b;
+  --p-content-secondary: #44566a;
+  --p-accent: #1a4fb8;
+  --p-on-accent: #ffffff;
+  --p-signal: #c62f35;
+  --p-border: #7c8ca0;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --p-surface: #0b1220;
+    --p-raised: #151e31;
+    --p-content: #eaf0f8;
+    --p-content-secondary: #a9b7ca;
+    --p-accent: #7fb0ff;
+    --p-on-accent: #0b1220;
+    --p-signal: #ff7a80;
+    --p-border: #5e6f86;
+  }
+}
+
+/* Contraste aumentado: texto secundário vira principal e bordas ficam mais fortes. */
+@media (prefers-contrast: more) {
+  :root {
+    --p-content-secondary: var(--p-content);
+    --p-border: #4a5a70;
+  }
+}
+
+@media (prefers-contrast: more) and (prefers-color-scheme: dark) {
+  :root {
+    --p-border: #a9b7ca;
+  }
+}
+
+/* Papéis tipográficos, em rem para crescer com a configuração do navegador. */
+:root {
+  --t-display: clamp(2.5rem, 1.6rem + 4.4vw, 4.5rem);
+  --t-title: clamp(1.75rem, 1.5rem + 1vw, 2.125rem);
+  --t-headline: 1.25rem;
+  --t-body: 1.0625rem;
+  --t-secondary: 0.9375rem;
+  --t-caption: 0.8125rem;
+}
+
+.page {
+  background: var(--p-surface);
+  color: var(--p-content);
+  font-family: system-ui, -apple-system, 'Segoe UI', sans-serif;
+  font-size: var(--t-body);
+  line-height: 1.5;
+}
+
+.t-display {
+  font-size: var(--t-display);
+  font-weight: 800;
+  line-height: 1.04;
+  letter-spacing: -0.02em;
+  margin: 0;
+}
+
+.t-title {
+  font-size: var(--t-title);
+  font-weight: 700;
+  line-height: 1.15;
+  margin: 0;
+}
+
+.t-headline {
+  font-size: var(--t-headline);
+  font-weight: 600;
+  line-height: 1.3;
+  margin: 0;
+}
+
+.t-secondary {
+  font-size: var(--t-secondary);
+  line-height: 1.45;
+  color: var(--p-content-secondary);
+}
+
+.t-caption {
+  font-size: var(--t-caption);
+  font-weight: 500;
+  line-height: 1.4;
+  color: var(--p-content-secondary);
+}
