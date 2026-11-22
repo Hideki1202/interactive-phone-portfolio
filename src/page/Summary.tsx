@@ -15,6 +15,8 @@ export function Summary() {
   const projects = selectProjects();
   const skills = selectSkills();
   const contact = selectContact();
+  // Cartões sem foto alternam entre azul, escuro e claro.
+  let plain = 0;
 
   return (
     <section id="summary" className="summary" aria-label="Summary">
@@ -47,16 +49,23 @@ export function Summary() {
           <h2 id="experience-title" className="t-title">
             Experience
           </h2>
-          <ol className="experience">
-            {experience.map((e) => (
-              <li key={e.id} className="experience__item">
-                <h3 className="t-headline">
-                  {e.organization} · {e.role}
-                </h3>
-                {e.period && <p className="t-secondary">{e.period}</p>}
-                <p>{e.summary}</p>
-              </li>
-            ))}
+          <ol className="mosaic">
+            {experience.map((e, i) => {
+              const tone = e.image ? 'photo' : (['accent', 'dark', 'light'] as const)[plain++ % 3];
+              return (
+                <li key={e.id} className="tile" data-tone={tone} data-slot={i}>
+                  {e.image && (
+                    <img className="tile__image" src={e.image.src} alt={e.image.alt} loading="lazy" decoding="async" />
+                  )}
+                  <div className="tile__body">
+                    <p className="tile__org">{e.organization}</p>
+                    <h3 className="tile__role">{e.role}</h3>
+                    {e.period && <p className="tile__period">{e.period}</p>}
+                    <p className="tile__summary">{e.summary}</p>
+                  </div>
+                </li>
+              );
+            })}
           </ol>
         </section>
       </div>

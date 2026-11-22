@@ -31,15 +31,17 @@ export interface ExperienceItem {
   role: string;
   period?: string;
   summary: string;
+  image?: Photo;
 }
 
 export function selectExperience(career: readonly CareerEntry[] = CAREER): ExperienceItem[] {
-  return career.map(({ id, organization, role, period, summary }) => ({
+  return career.map(({ id, organization, role, period, summary, image }) => ({
     id,
     organization,
     role,
     period,
     summary,
+    image,
   }));
 }
 
