@@ -93,21 +93,109 @@
   color: var(--p-content-secondary);
 }
 
+/* Rolagem suave só quando o visitante não pediu movimento reduzido. */
+@media (prefers-reduced-motion: no-preference) {
+  html {
+    scroll-behavior: smooth;
+  }
+}
+
 /* Hero */
 .hero {
+  position: relative;
   min-height: 100dvh;
+  display: flex;
+  overflow: hidden;
+}
+
+.hero__inner {
+  position: relative;
+  z-index: 1;
   display: flex;
   flex-direction: column;
   justify-content: center;
   gap: 16px;
   padding: 48px 24px;
+  width: 100%;
   max-width: 72rem;
   margin: 0 auto;
+}
+
+/* Formas de vidro do papel de parede, saindo do canto onde o celular nasce. */
+.hero__art {
+  position: absolute;
+  right: 0;
+  bottom: 0;
+  width: min(100%, 70vh);
+  height: 85%;
+  opacity: 0.4;
+  pointer-events: none;
+  -webkit-mask-image: linear-gradient(to top left, #000 45%, transparent 95%);
+  mask-image: linear-gradient(to top left, #000 45%, transparent 95%);
+}
+
+.hero__subtitle {
+  margin: 0;
 }
 
 .hero__line {
   max-width: 34rem;
   margin: 0;
+}
+
+.hero__actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-top: 8px;
+}
+
+/* Botões */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 48px;
+  min-width: 44px;
+  padding: 0 24px;
+  border-radius: 14px;
+  border: 2px solid var(--p-border);
+  font: inherit;
+  font-weight: 600;
+  text-decoration: none;
+  color: var(--p-content);
+  background: var(--p-raised);
+}
+
+.btn--primary {
+  background: var(--p-accent);
+  border-color: var(--p-accent);
+  color: var(--p-on-accent);
+}
+
+.page a:focus-visible,
+.page button:focus-visible,
+.page [tabindex]:focus-visible {
+  outline: 3px solid var(--p-accent);
+  outline-offset: 3px;
+}
+
+/* Link para pular direto ao celular: aparece só ao receber foco. */
+.skip-link {
+  position: absolute;
+  top: 8px;
+  left: 8px;
+  z-index: 10;
+  padding: 12px 16px;
+  border-radius: 10px;
+  background: var(--p-raised);
+  color: var(--p-content);
+  font-weight: 600;
+  transform: translateY(-200%);
+}
+
+.skip-link:focus {
+  transform: none;
 }
 
 /* Seção do celular: o aparelho fica centralizado e a seção ocupa a tela. */

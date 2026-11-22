@@ -8,6 +8,7 @@ import './apps/apps.css';
 import './apps/social.css';
 import './apps/extras.css';
 import './page/page.css';
+import { focusPhone } from './page/focusPhone';
 import { Hero } from './page/Hero';
 import { PhoneSection } from './page/PhoneSection';
 import { Summary } from './page/Summary';
@@ -27,6 +28,9 @@ export function App() {
   return (
     <AppStoreProvider>
       <div className="page">
+        <a className="skip-link" href="#phone" onClick={focusPhone}>
+          Skip to the phone
+        </a>
         <Hero />
         <main>
           <PhoneSection>

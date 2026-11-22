@@ -13,10 +13,10 @@
 
 ## 3. Hero
 
-- [ ] 3.1 Criar o hero com o título "Matheus Hideki", "Interactive Phone Portfolio" e a frase curta, ocupando a primeira tela. Verificar: capturas em 375, 768 e 1440 px mostram o hero como primeira seção.
-- [ ] 3.2 Criar os botões "Open the phone" (link `#phone`) e "Download resume" (baixa `resume.pdf`), com 44 px de altura mínima e 12 px de espaço entre eles. Verificar: medição no navegador dos alvos e do espaço, e o download do PDF.
-- [ ] 3.3 Implementar a descida: `scroll-behavior: smooth` só sem movimento reduzido, seção `#phone` com `min-height: 100dvh` e foco movido para o celular ao chegar, mais o link "Skip to the phone". Verificar: no navegador, o botão leva ao celular centralizado e o foco do teclado vai para ele; com movimento reduzido, a rolagem é instantânea.
-- [ ] 3.4 Reusar as formas do papel de parede como fundo decorativo do hero, com `aria-hidden`. Verificar: captura mostrando as formas saindo do canto do celular, e contraste do texto sobre elas ≥ 4,5:1.
+- [x] 3.1 Criar o hero com o título "Matheus Hideki", "Interactive Phone Portfolio" e a frase curta, ocupando a primeira tela. Verificar: capturas em 375, 768 e 1440 px mostram o hero como primeira seção.
+- [x] 3.2 Criar os botões "Open the phone" (link `#phone`) e "Download resume" (baixa `resume.pdf`), com 44 px de altura mínima e 12 px de espaço entre eles. Verificar: medição no navegador dos alvos e do espaço, e o download do PDF.
+- [x] 3.3 Implementar a descida: `scroll-behavior: smooth` só sem movimento reduzido, seção `#phone` com `min-height: 100dvh` e foco movido para o celular ao chegar, mais o link "Skip to the phone". Verificar: no navegador, o botão leva ao celular centralizado e o foco do teclado vai para ele; com movimento reduzido, a rolagem é instantânea.
+- [x] 3.4 Reusar as formas do papel de parede como fundo decorativo do hero, com `aria-hidden`. Verificar: captura mostrando as formas saindo do canto do celular, e contraste do texto sobre elas ≥ 4,5:1.
 
 ## 4. Seção do celular
 
