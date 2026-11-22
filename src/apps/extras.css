@@ -77,7 +77,7 @@
 .messages-app {
   display: flex;
   flex-direction: column;
-  padding: 46px 0 32px;
+  padding: var(--safe-top) 0 32px;
   background: #ffffff;
   --accent: #1fa84a;
 }
