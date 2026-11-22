@@ -7,8 +7,8 @@ O sistema SHALL exibir uma tela de smartphone com barra de status, câmera front
 
 #### Scenario: Visitante abre o portfólio
 - **WHEN** a página é carregada
-- **THEN** a tela inicial é exibida com o ícone do app Files
-- **AND** o dock inferior mostra os apps Contacts, InstaMe, TechZap e ProjTok
+- **THEN** a tela inicial é exibida com os ícones dos apps ProjTok, TechZap, InstaMe e Files
+- **AND** o dock inferior mostra os apps Contacts, Browser, Messages e Music
 
 ### Requirement: Barra de status e câmera frontal
 O sistema SHALL exibir no topo da tela a hora real do dispositivo, indicadores de sinal, wifi e bateria, e uma ilha com a câmera frontal no centro.

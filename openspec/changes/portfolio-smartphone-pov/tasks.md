@@ -32,6 +32,8 @@
 - [x] 4.2 **TechZap**: lista de skills como contatos, busca, filtro por categoria e conversa com mensagens exibidas de uma vez
 - [x] 4.3 **InstaMe**: bio, destaques que abrem como stories, grade de publicações e visualização de post com legenda
 - [x] 4.4 **Contacts (dock)**: cartão de contato do autor com barra de ícones (mail, linkedin, github), cartões de informação e `mailto:`
+- [x] 4.6 **Browser, Messages e Music** (dock): favoritos, envio por `mailto:` e playlist visual sem áudio
+- [x] 4.7 Ícones correspondentes: ProjTok (nota), TechZap (balão redondo), InstaMe (câmera) na home; telefone, bússola, mensagem e player no dock
 - [x] 4.5 **Files e Notes**: Browse, listagem única, `resume.pdf` (baixa e abre em nova aba), arquivos `.txt` abrindo no Notes, tudo em inglês
 
 ## 5. Layout responsivo (`responsive-layout`)
@@ -51,7 +53,7 @@
 ## 7. Conteúdo e identidade
 
 - [ ] 7.1 Revisar nomes, cores e ícones para garantir que são paródias próprias, sem assets oficiais
-- [ ] 7.2 Substituir o conteúdo de EXEMPLO por conteúdo real em `src/content/` (`skills.ts`, `projects.ts`, `instagram.ts`, `contact.ts`)
+- [ ] 7.2 Substituir o conteúdo de EXEMPLO por conteúdo real em `src/content/` (`skills.ts`, `projects.ts`, `instagram.ts`, `contact.ts`, `music.ts`)
 - [ ] 7.3 Comprimir vídeos (≤ 15 s, ≤ 3 MB) e gerar posters
 
 ## 8. Contato e publicação

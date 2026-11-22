@@ -30,6 +30,9 @@ src/
     techzap/      # TechZapApp (lista, filtro e conversa)
     instame/      # InstaMeApp (perfil, destaques como stories, grade e post)
     projtok/      # ProjTokApp (feed vertical com snap scroll)
+    browser/      # BrowserApp (favoritos)
+    messages/     # MessagesApp (envio por mailto)
+    music/        # MusicApp (prévia visual de playlist, sem áudio)
     PlaceholderApp.tsx   # usado pelos apps ainda não implementados
   state/          # appStore (reducer), apps (definição dos apps), navigation (hook)
 public/
@@ -53,7 +56,7 @@ No Files, o conteúdo já existe em `apps/files/filesData.ts`: locais, arquivos 
 
 ### 4. Casca do aparelho
 
-- **Apps instalados** são definidos em `state/apps.ts` com `placement`: `home` (grade da tela inicial), `dock` (dock inferior) ou `hidden` (só abre por link, como o Notes). O Files fica na home; Contacts, InstaMe, TechZap e ProjTok ficam no dock, com ícones SVG próprios.
+- **Apps instalados** são definidos em `state/apps.ts` com `placement`: `home` (grade da tela inicial), `dock` (dock inferior) ou `hidden` (só abre por link, como o Notes). A home tem ProjTok, TechZap, InstaMe e Files; o dock tem Contacts (telefone), Browser (bússola), Messages (balão) e Music (ondas de player). Os glifos SVG ficam em `shell/AppIcons.tsx`; ProjTok usa uma nota musical, TechZap um balão redondo, InstaMe uma câmera e Files uma pasta. Apps de fundo escuro deixam a barra de status e o indicador de home claros.
 - **Dock somente na home.** Com um app aberto o dock não é renderizado, e o app ocupa a tela inteira.
 - **Barra de status**: hora real atualizada a cada minuto, indicadores de sinal, wifi e bateria (nível real via Battery API quando disponível, senão cheia) e ilha com a câmera frontal.
 - **Wallpaper e bolinha**: descritos na change `phone-wallpaper-cursor-ball`.
