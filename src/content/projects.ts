@@ -155,6 +155,40 @@ export const PROJECTS: readonly Project[] = [
     gradient: 'linear-gradient(160deg, #0b2a2f 0%, #b79a5b 100%)',
   },
   {
+    id: 'giftmemories',
+    title: 'GiftMemories',
+    problem:
+      'A gift app that turns objects into memories: point the camera at the right object and a blurred message is revealed. Built with computer vision, encrypted texts and a single shareable .exe.',
+    tags: ['Python', 'Computer vision', 'Encryption', 'Desktop app'],
+    images: [
+      { src: mediaUrl('giftsmemories-flowers.png'), alt: 'GiftMemories looking through the camera at a bouquet shown on a phone, with a blurred message waiting to be revealed' },
+      { src: mediaUrl('giftsmemories-files.png'), alt: 'The folder generated when packaging the app, ending in a single Memorias.exe file' },
+    ],
+    comments: [
+      {
+        title: 'What it is',
+        text: 'GiftMemories is a piece of software I made as a gift. The idea was to connect real objects to memories we shared: each memory is a text that starts blurred, and it only becomes readable when the app recognizes the object it belongs to.',
+      },
+      {
+        title: 'How it works',
+        text: 'The app opens the camera and keeps looking for a known category of object. While it finds nothing, it shows that it is searching. When the right object appears in front of the camera, the matching memory is revealed. That way the person discovers the memories little by little, one object at a time, instead of reading everything at once.',
+      },
+      {
+        title: 'A challenge outside my stack',
+        text: 'This was far from what I usually build, and the hardest part was computer vision: teaching the app to recognize objects through a camera, in real conditions, with different lighting and angles. I had to learn many new things to make it work, and it was one of the projects where I learned the most.',
+      },
+      {
+        title: 'Making it shareable',
+        text: 'The app had to be easy to hand over, and a zip full of files was not an option. Packaging the Python code generates a whole folder of auxiliary files, so I built it into a single executable of about 75 MB (the second image shows the build output and the final Memorias.exe). It runs by double-clicking, with nothing to install.',
+      },
+      {
+        title: 'Protecting the surprise',
+        text: 'If the texts were plain files, anyone could open them and read every memory without finding the objects. So the texts of the gift are encrypted and are only decrypted when the matching object is recognized, which keeps the discovery process from being bypassed.',
+      },
+    ],
+    gradient: 'linear-gradient(160deg, #2a1218 0%, #c4577a 100%)',
+  },
+  {
     id: 'task-board',
     title: 'Sample Project: Task Board API',
     problem: 'Example entry. Replace it with a real project and describe the problem it solved.',
@@ -162,12 +196,5 @@ export const PROJECTS: readonly Project[] = [
     comments: [{ title: 'About', text: 'Sample text: add your own notes about this project here.' }],
     gradient: 'linear-gradient(160deg, #3b1f6b 0%, #d9467a 100%)',
   },
-  {
-    id: 'design-system',
-    title: 'Sample Project: Design System',
-    problem: 'Example entry. Replace it with a real project and describe the problem it solved.',
-    tags: ['Figma', 'CSS'],
-    comments: [{ title: 'About', text: 'Sample text: add your own notes about this project here.' }],
-    gradient: 'linear-gradient(160deg, #0f4c5c 0%, #f08a24 100%)',
-  },
+
 ];

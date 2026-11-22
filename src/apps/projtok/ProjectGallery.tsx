@@ -116,7 +116,8 @@ export function ProjectGallery({ images, active, eager, onEmpty }: ProjectGaller
         className="pt-image"
         src={current.src}
         alt={current.alt}
-        style={{ objectFit: fit }}
+        // Imagens inteiras sobem um pouco, para ficar no espaço livre acima do painel da legenda.
+        style={{ objectFit: fit, objectPosition: fit === 'cover' ? 'center' : '50% 28%' }}
         loading={eager ? 'eager' : 'lazy'}
         decoding="async"
         draggable={false}
