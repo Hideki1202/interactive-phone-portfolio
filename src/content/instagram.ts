@@ -23,7 +23,7 @@ export const INSTA_PROFILE: InstaProfile = {
   handle: '@hxdekygg',
   name: 'Matheus Hideki',
   role: 'Software Developer',
-  bio: 'Mobile & Web Developer specializing in Angular, Nest Kotlin, and React Native. Passionate about building responsive, scalable, and user-centric applications across web and mobile platforms.',
+  bio: 'Mobile & Web Developer specializing in Angular, NestJS, Kotlin, and React Native. Passionate about building responsive, scalable, and user-centric applications across web and mobile platforms.',
   /** Preencha com a sua cidade e país. */
   location: 'São Paulo, SP, Brazil',
 };
@@ -78,7 +78,7 @@ export const HIGHLIGHTS: readonly Highlight[] = [
   },
 ];
 
-export type PostType = 'event' | 'certificate' | 'behind the scenes' | 'milestone';
+export type PostType = 'event' | 'certificate' | 'behind the scenes' | 'milestone' | 'places';
 
 export interface Post {
   id: string;
@@ -92,6 +92,21 @@ export interface Post {
 }
 
 export const POSTS: readonly Post[] = [
+  {
+    id: 'places',
+    type: 'places',
+    date: 'Nov 2026',
+    caption:
+      'Brazilian, from São Paulo, SP. I love getting to know new places and making the most of every opportunity this city offers, from historic buildings and concert halls to exhibitions and streets full of color.',
+    images: [
+      { src: mediaUrl('places (1).jpeg'), alt: 'Historic buildings in downtown São Paulo under a blue sky' },
+      { src: mediaUrl('places (2).jpeg'), alt: 'An old brick building and a small stone-covered house among trees' },
+      { src: mediaUrl('places (3).jpeg'), alt: 'A concert hall with a large audience, seen from the balcony' },
+      { src: mediaUrl('places (4).jpeg'), alt: 'An exhibition with framed posters and photographs on a red wall' },
+      { src: mediaUrl('places (5).jpeg'), alt: 'A street covered by a canopy of blue, green, yellow and white fabric triangles' },
+    ],
+    gradient: 'linear-gradient(160deg, #1d6b4a, #f2c94c)',
+  },
   {
     id: 'launch',
     type: 'milestone',

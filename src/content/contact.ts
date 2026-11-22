@@ -9,7 +9,7 @@ export const LINKEDIN_URL = 'https://www.linkedin.com/in/matheus-hideki-oshiro-u
 export const EMAIL = import.meta.env.VITE_CONTACT_EMAIL ?? 'your.email@example.com';
 export const GITHUB_URL = import.meta.env.VITE_GITHUB_URL ?? 'https://github.com/your-username';
 
-import type { Photo } from './media';
+import { mediaUrl, type Photo } from './media';
 
 export interface Profile {
   name: string;
@@ -30,6 +30,7 @@ export const PROFILE: Profile = {
   initials: 'MH',
   /** Cargo exibido sob o nome; ajuste para o seu. */
   title: 'Software Developer',
+  photo: { src: mediaUrl('profile.jpeg'), alt: 'Foto de Matheus' },
   notes: 'Feel free to reach out. I am always happy to chat about projects and opportunities.',
 };
 

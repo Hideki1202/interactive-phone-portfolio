@@ -28,7 +28,7 @@ O sistema SHALL exibir publicações em grade, cada uma com imagem, data e legen
 - **THEN** a publicação é exibida com imagem em alta, data e legenda completa
 
 #### Scenario: Tipos de publicação
-- **WHEN** uma publicação é do tipo evento, certificado, bastidores ou marco
+- **WHEN** uma publicação é do tipo evento, certificado, bastidores, marco ou lugares
 - **THEN** o tipo aparece como rótulo visual na grade
 
 ### Requirement: Imagens sob demanda

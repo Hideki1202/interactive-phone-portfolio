@@ -13,5 +13,6 @@ export interface Photo {
 
 /** Monta a URL de um arquivo de `public/media/`, respeitando o `base` do Vite. */
 export function mediaUrl(file: string): string {
-  return `${import.meta.env.BASE_URL}media/${file}`;
+  // encodeURI: nomes de arquivo com espaços ou parênteses, como "places (1).jpeg".
+  return `${import.meta.env.BASE_URL}media/${encodeURI(file)}`;
 }
