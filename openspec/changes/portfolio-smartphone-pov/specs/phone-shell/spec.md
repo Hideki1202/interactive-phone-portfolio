@@ -96,3 +96,24 @@ O aparelho SHALL manter a mesma largura em todas as telas e apps, independenteme
 #### Scenario: Troca de app
 - **WHEN** o visitante abre qualquer app
 - **THEN** a largura do aparelho não muda
+
+### Requirement: Widget de calendário na tela inicial
+A tela inicial SHALL exibir, no meio do espaço entre os ícones e o dock, um widget com o calendário do mês atual, o nome do mês e o ano em inglês e o dia de hoje em destaque.
+
+#### Scenario: Mês atual
+- **WHEN** a tela inicial é exibida
+- **THEN** o widget mostra todos os dias do mês atual, em semanas de domingo a sábado
+- **AND** o dia de hoje aparece em destaque, com `aria-current="date"`
+
+#### Scenario: Virada do dia
+- **WHEN** passa a meia-noite com a página aberta
+- **THEN** o widget passa a destacar o novo dia e, se for o caso, o novo mês
+
+#### Scenario: Telas baixas
+- **WHEN** a altura da tela do aparelho é pequena
+- **THEN** o widget fica mais compacto e não se sobrepõe aos ícones nem ao dock
+
+#### Scenario: Leitores de tela
+- **WHEN** um leitor de tela lê o widget
+- **THEN** ele anuncia a data completa de hoje
+

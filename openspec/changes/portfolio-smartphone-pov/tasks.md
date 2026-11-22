@@ -24,6 +24,7 @@
 - [x] 3.7 Gestos: arrastar para cima a partir da barra inferior volta à home; arrastar a partir das bordas volta um passo; tecla Escape
 - [x] 3.8 Transições animadas (abrir, home, entrar em sub-tela, voltar) com fade sob `prefers-reduced-motion`
 - [x] 3.9 Manter a largura do aparelho estável em todas as telas
+- [x] 3.11 Widget de calendário no meio da tela inicial, com o dia de hoje em destaque
 - [x] 3.10 Wallpaper autoral e bolinha que segue o ponteiro (change `phone-wallpaper-cursor-ball`)
 
 ## 4. Apps

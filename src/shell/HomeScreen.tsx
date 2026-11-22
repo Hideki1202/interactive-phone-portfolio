@@ -1,5 +1,6 @@
 import { INSTALLED_APPS, type AppId } from '../state/apps';
 import { AppGlyph } from './AppIcons';
+import { CalendarWidget } from './CalendarWidget';
 
 interface HomeScreenProps {
   onOpenApp: (id: AppId) => void;
@@ -7,6 +8,7 @@ interface HomeScreenProps {
 
 export function HomeScreen({ onOpenApp }: HomeScreenProps) {
   return (
+    <div className="home">
     <ul className="home-grid" aria-label="Apps">
       {INSTALLED_APPS.filter((app) => app.placement === 'home').map((app) => (
         <li key={app.id}>
@@ -24,5 +26,7 @@ export function HomeScreen({ onOpenApp }: HomeScreenProps) {
         </li>
       ))}
     </ul>
+    <CalendarWidget />
+    </div>
   );
 }

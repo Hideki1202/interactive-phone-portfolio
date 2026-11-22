@@ -58,6 +58,7 @@ No Files, o conteúdo já existe em `apps/files/filesData.ts`: locais, arquivos 
 
 - **Apps instalados** são definidos em `state/apps.ts` com `placement`: `home` (grade da tela inicial), `dock` (dock inferior) ou `hidden` (só abre por link, como o Notes). A home tem ProjTok, TechZap, InstaMe e Files; o dock tem Contacts (telefone), Browser (bússola), Messages (balão) e Music (ondas de player). Os glifos SVG ficam em `shell/AppIcons.tsx`; ProjTok usa uma nota musical, TechZap um balão redondo, InstaMe uma câmera e Files uma pasta. Apps de fundo escuro deixam a barra de status e o indicador de home claros.
 - **Dock somente na home.** Com um app aberto o dock não é renderizado, e o app ocupa a tela inteira.
+- **Widget de calendário** (`shell/CalendarWidget.tsx`, lógica em `shell/calendar.ts`): fica no meio da tela inicial, em vidro translúcido, com o mês atual em semanas de domingo a sábado e o dia de hoje em círculo vermelho. A data é lida do relógio do dispositivo e atualizada sozinha na virada do dia. O `buildMonth` e o `msUntilMidnight` têm testes.
 - **Barra de status**: hora real atualizada a cada minuto, indicadores de sinal, wifi e bateria (nível real via Battery API quando disponível, senão cheia) e ilha com a câmera frontal.
 - **Wallpaper e bolinha**: descritos na change `phone-wallpaper-cursor-ball`.
 - **Mobile real**: moldura, ilha e barra de status simulada ficam ocultas.

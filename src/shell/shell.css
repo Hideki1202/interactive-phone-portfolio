@@ -565,3 +565,109 @@ body {
   object-fit: cover;
   user-select: none;
 }
+
+/* Tela inicial: ícones no topo e o widget de calendário no meio do espaço que sobra. */
+.home {
+  height: 100%;
+  box-sizing: border-box;
+  display: flex;
+  flex-direction: column;
+  padding-bottom: 112px;
+}
+
+.home .home-grid {
+  flex: none;
+  padding-bottom: 0;
+}
+
+.cal-widget {
+  margin: auto 20px;
+  padding: 14px 14px 12px;
+  border-radius: 24px;
+  background: rgba(255, 255, 255, 0.58);
+  -webkit-backdrop-filter: blur(18px);
+  backdrop-filter: blur(18px);
+  box-shadow:
+    0 0 0 1px rgba(255, 255, 255, 0.5),
+    0 10px 30px rgba(11, 27, 43, 0.12);
+  color: #0b1b2b;
+}
+
+.cal-widget__head {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  padding: 0 6px 8px;
+}
+
+.cal-widget__month {
+  margin: 0;
+  font-size: 20px;
+  font-weight: 800;
+  letter-spacing: -0.01em;
+  color: #e5484d;
+}
+
+.cal-widget__year {
+  font-size: 14px;
+  font-weight: 600;
+  opacity: 0.6;
+}
+
+.cal-widget__grid {
+  width: 100%;
+  border-collapse: collapse;
+  table-layout: fixed;
+  text-align: center;
+}
+
+.cal-widget__grid th {
+  padding: 2px 0 6px;
+  font-size: 11px;
+  font-weight: 700;
+  opacity: 0.55;
+}
+
+.cal-widget__grid abbr {
+  text-decoration: none;
+  cursor: inherit;
+}
+
+.cal-widget__grid td {
+  padding: 1px 0;
+  height: 30px;
+  font-size: 14px;
+}
+
+.cal-widget__weekend .cal-widget__day:not(.cal-widget__day--today) {
+  opacity: 0.55;
+}
+
+.cal-widget__day {
+  display: inline-grid;
+  place-items: center;
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  font-variant-numeric: tabular-nums;
+}
+
+.cal-widget__day--today {
+  background: #e5484d;
+  color: #ffffff;
+  font-weight: 800;
+  opacity: 1;
+}
+
+/* Telas baixas: widget mais compacto. */
+@media (max-height: 780px) {
+  .cal-widget__grid td {
+    height: 26px;
+  }
+
+  .cal-widget__day {
+    width: 25px;
+    height: 25px;
+    font-size: 13px;
+  }
+}
