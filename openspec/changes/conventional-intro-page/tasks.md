@@ -26,11 +26,11 @@
 
 ## 5. Resumo convencional
 
-- [ ] 5.1 About: foto, cargo e bio. Verificar: o texto vem de `summary.ts` e a foto tem texto alternativo.
-- [ ] 5.2 Experience: cada experiência com organização, período e resumo, em ordem cronológica inversa. Verificar: confere com `career.ts`.
-- [ ] 5.3 Projects: cada projeto com imagem, descrição, tecnologias e links, em grade de 1, 2 ou 3 colunas conforme a largura. Verificar: imagens carregam sob demanda e a grade muda por largura, não por dispositivo.
-- [ ] 5.4 Skills: tecnologias com símbolos e a frase curta. Verificar: símbolos decorativos e nome em texto ao lado.
-- [ ] 5.5 Contact: LinkedIn, GitHub, e-mail e "Download resume", mais o link de volta ao celular. Verificar: links abrem corretamente e o e-mail vem das variáveis de ambiente.
+- [x] 5.1 About: foto, cargo e bio. Verificar: o texto vem de `summary.ts` e a foto tem texto alternativo.
+- [x] 5.2 Experience: cada experiência com organização, período e resumo, em ordem cronológica inversa. Verificar: confere com `career.ts`.
+- [x] 5.3 Projects: cada projeto com imagem, descrição, tecnologias e links, em grade de 1, 2 ou 3 colunas conforme a largura. Verificar: imagens carregam sob demanda e a grade muda por largura, não por dispositivo.
+- [x] 5.4 Skills: tecnologias com símbolos e a frase curta. Verificar: símbolos decorativos e nome em texto ao lado.
+- [x] 5.5 Contact: LinkedIn, GitHub, e-mail e "Download resume", mais o link de volta ao celular. Verificar: links abrem corretamente e o e-mail vem das variáveis de ambiente.
 
 ## 6. Acessibilidade e verificação integrada
 

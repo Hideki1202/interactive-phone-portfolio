@@ -49,6 +49,8 @@ export interface ProjectItem {
   description: string;
   tags: string[];
   image?: Photo;
+  /** Fundo do cartão quando o projeto não tem imagem. */
+  gradient: string;
   links: { label: string; url: string }[];
 }
 
@@ -63,6 +65,7 @@ export function selectProjects(projects: readonly Project[] = PROJECTS): Project
       description: p.problem,
       tags: p.tags,
       image: p.images?.[0],
+      gradient: p.gradient,
       links,
     };
   });

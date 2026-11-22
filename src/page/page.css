@@ -269,3 +269,169 @@
   margin: 0 auto;
   padding: 64px 24px;
 }
+
+/* Resumo */
+.summary__block {
+  margin-bottom: 64px;
+}
+
+.summary__block > .t-title {
+  margin-bottom: 24px;
+}
+
+.summary__grid {
+  display: grid;
+  gap: 0 48px;
+}
+
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+}
+
+.page ul,
+.page ol {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.page p {
+  margin: 0 0 12px;
+}
+
+.link {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  padding: 0 4px;
+  color: var(--p-accent);
+  font-weight: 600;
+}
+
+.about {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 24px;
+  align-items: flex-start;
+}
+
+.about__photo {
+  width: 160px;
+  height: 160px;
+  border-radius: 50%;
+  object-fit: cover;
+  border: 2px solid var(--p-border);
+}
+
+.experience {
+  display: grid;
+  gap: 24px;
+}
+
+.experience__item {
+  padding-left: 16px;
+  border-left: 3px solid var(--p-border);
+}
+
+.projects {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 24px;
+}
+
+.project {
+  display: flex;
+  flex-direction: column;
+  background: var(--p-raised);
+  border: 1px solid var(--p-border);
+  border-radius: 16px;
+  overflow: hidden;
+}
+
+.project__image {
+  width: 100%;
+  aspect-ratio: 16 / 10;
+  object-fit: cover;
+  background: var(--p-surface);
+}
+
+.project__body {
+  padding: 16px 20px 8px;
+}
+
+.project__links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+
+.tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-bottom: 12px;
+}
+
+.tag {
+  padding: 2px 10px;
+  border: 1px solid var(--p-border);
+  border-radius: 999px;
+}
+
+.skills {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 16px;
+}
+
+.skill {
+  display: flex;
+  gap: 12px;
+  align-items: center;
+}
+
+.skill__symbol {
+  width: 40px;
+  height: 40px;
+  flex: none;
+  border-radius: 10px;
+}
+
+.skill__name {
+  font-size: 1.0625rem;
+}
+
+.skill .t-secondary {
+  margin: 0;
+}
+
+.contact {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-bottom: 16px;
+}
+
+/* Colunas por largura disponível, não por dispositivo. */
+@media (min-width: 40rem) {
+  .projects,
+  .skills {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (min-width: 64rem) {
+  .summary__grid {
+    grid-template-columns: 1fr 1fr;
+  }
+
+  .projects,
+  .skills {
+    grid-template-columns: repeat(3, 1fr);
+  }
+}

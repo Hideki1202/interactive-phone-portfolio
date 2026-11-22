@@ -19,7 +19,7 @@ export interface Profile {
   /**
    * Sua foto de perfil, usada em todo o celular (Contacts, Messages, ProjTok, InstaMe).
    * Coloque o arquivo em `public/media/` e use, por exemplo:
-   * `photo: { src: mediaUrl('perfil.jpg'), alt: 'Foto de Matheus' }`.
+   * `photo: { src: mediaUrl('perfil.jpg'), alt: 'Photo of Matheus' }`.
    * Sem foto, aparecem as iniciais.
    */
   photo?: Photo;
@@ -30,7 +30,7 @@ export const PROFILE: Profile = {
   initials: 'MH',
   /** Cargo exibido sob o nome; ajuste para o seu. */
   title: 'Software Developer',
-  photo: { src: mediaUrl('profile.jpeg'), alt: 'Foto de Matheus' },
+  photo: { src: mediaUrl('profile.jpeg'), alt: 'Photo of Matheus' },
   notes: 'Feel free to reach out. I am always happy to chat about projects and opportunities.',
 };
 
