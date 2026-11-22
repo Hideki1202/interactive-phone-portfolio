@@ -13,6 +13,11 @@
   --accent: #0a74e6;
 }
 
+.contacts-app {
+  background: #f2f2f7;
+  --accent: #0a74e6;
+}
+
 .notes-app {
   background: #ffffff;
   --accent: #b97d00;
@@ -254,4 +259,108 @@
 
 .notes-toolbar__aa {
   font-size: 20px;
+}
+
+/* Contacts: cartão de contato. */
+.contacts-nav {
+  min-height: 40px;
+  display: flex;
+  align-items: center;
+}
+
+.contacts-back {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  color: var(--accent);
+  font-size: 16px;
+}
+
+.contact-header {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  margin: 4px 0 18px;
+}
+
+.contact-avatar {
+  width: 96px;
+  height: 96px;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  background: linear-gradient(135deg, #5b8fe0, #2fb59a);
+  color: #ffffff;
+  font-size: 34px;
+  font-weight: 700;
+  letter-spacing: 0.02em;
+}
+
+.contact-name {
+  margin: 12px 0 2px;
+  font-size: 24px;
+  font-weight: 700;
+  line-height: 1.15;
+}
+
+.contact-title {
+  margin: 0;
+  font-size: 14px;
+  color: #6b6b73;
+}
+
+.contact-actions {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 8px;
+  margin-bottom: 16px;
+}
+
+.contact-action {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+  padding: 10px 4px;
+  border-radius: 12px;
+  background: #ffffff;
+  color: var(--accent);
+  font-size: 12px;
+  text-decoration: none;
+}
+
+.contact-card {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+  margin-bottom: 10px;
+  padding: 10px 14px;
+  border-radius: 12px;
+  background: #ffffff;
+  font-size: 15px;
+  overflow-wrap: anywhere;
+}
+
+.contact-card__label {
+  font-size: 13px;
+  color: #3c3c43;
+}
+
+.contact-card a {
+  color: var(--accent);
+  text-decoration: none;
+}
+
+.contact-card p {
+  margin: 0;
+  color: #111111;
+}
+
+.contact-send {
+  display: block;
+  margin: 6px 4px 0;
+  color: var(--accent);
+  font-size: 16px;
+  text-decoration: none;
 }

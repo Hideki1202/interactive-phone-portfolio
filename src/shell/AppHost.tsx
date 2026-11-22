@@ -1,3 +1,4 @@
+import { ContactsApp } from '../apps/contacts/ContactsApp';
 import { FilesApp } from '../apps/files/FilesApp';
 import { NotesApp } from '../apps/notes/NotesApp';
 import { PlaceholderApp } from '../apps/PlaceholderApp';
@@ -12,6 +13,7 @@ export function AppHost() {
   const app = INSTALLED_APPS.find((a) => a.id === state.activeApp);
   if (!app) return null;
 
+  if (app.id === 'contacts') return <ContactsApp />;
   if (app.id === 'files') return <FilesApp />;
   if (app.id === 'notes') return <NotesApp />;
 

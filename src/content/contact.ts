@@ -1,0 +1,19 @@
+/** Perfil e links de contato exibidos no app Contacts e no Notes. */
+export const LINKEDIN_URL = 'https://www.linkedin.com/in/matheus-hideki-oshiro-ueno/';
+
+/**
+ * E-mail e GitHub vêm de variáveis de ambiente (`.env.local`, veja `.env.example`)
+ * para não ficarem no repositório. Sem elas, aparece um valor de exemplo.
+ */
+export const EMAIL = import.meta.env.VITE_CONTACT_EMAIL ?? 'your.email@example.com';
+export const GITHUB_URL = import.meta.env.VITE_GITHUB_URL ?? 'https://github.com/your-username';
+
+export const PROFILE = {
+  name: 'Matheus Hideki Oshiro Ueno',
+  initials: 'MH',
+  /** Cargo exibido sob o nome; ajuste para o seu. */
+  title: 'Software Developer',
+  notes: 'Feel free to reach out. I am always happy to chat about projects and opportunities.',
+};
+
+export const EMAIL_HREF = `mailto:${EMAIL}?subject=${encodeURIComponent('Hello from your portfolio')}`;

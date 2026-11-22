@@ -1,4 +1,4 @@
-export const LINKEDIN_URL = 'https://www.linkedin.com/in/matheus-hideki-oshiro-ueno/';
+import { LINKEDIN_URL } from '../../content/contact';
 
 export interface LocationDefinition {
   id: string;
