@@ -1,9 +1,10 @@
-import { useCallback, useState, type ReactNode } from 'react';
+import { useCallback, useState } from 'react';
 import { HIGHLIGHTS, INSTA_PROFILE, POSTS, type Highlight, type Post } from '../../content/instagram';
-import type { Photo } from '../../content/media';
+import { PROFILE } from '../../content/contact';
 import { PROJECTS } from '../../content/projects';
 import { SKILLS } from '../../content/skills';
 import { useAppStore } from '../../state/appStore';
+import { PhotoFill } from '../../components/photos';
 import { useNavigation } from '../../state/navigation';
 import { ProjectGallery } from '../projtok/ProjectGallery';
 
@@ -12,23 +13,6 @@ const chevron = (
     <path d="M8 1L2 8l6 7" />
   </svg>
 );
-
-/** Foto que cobre o espaço; se o arquivo falhar, mostra o conteúdo reserva (iniciais, gradiente). */
-function CoverPhoto({ photo, className, fallback, eager = false }: { photo?: Photo; className: string; fallback: ReactNode; eager?: boolean }) {
-  const [failed, setFailed] = useState(false);
-  if (!photo || failed) return <>{fallback}</>;
-  return (
-    <img
-      className={className}
-      src={photo.src}
-      alt={photo.alt}
-      loading={eager ? 'eager' : 'lazy'}
-      decoding="async"
-      draggable={false}
-      onError={() => setFailed(true)}
-    />
-  );
-}
 
 function Profile() {
   const nav = useNavigation();
@@ -50,7 +34,7 @@ function Profile() {
 
       <div className="im-top">
         <span className="im-avatar" aria-hidden="true">
-          <CoverPhoto photo={INSTA_PROFILE.avatar} className="im-avatar__photo" fallback={<span>{initials}</span>} eager />
+          <PhotoFill photo={INSTA_PROFILE.avatar ?? PROFILE.photo} className="im-avatar__photo" fallback={<span>{initials}</span>} eager />
         </span>
         <dl className="im-stats">
           <div>
@@ -80,7 +64,7 @@ function Profile() {
           <li key={h.id}>
             <button type="button" className="im-highlight" onClick={() => nav.openInstaView(`h:${h.id}`)}>
               <span className="im-highlight__ring" style={{ background: h.gradient }} aria-hidden="true">
-                <CoverPhoto photo={h.cover} className="im-highlight__photo" fallback={h.label.charAt(0)} />
+                <PhotoFill photo={h.cover} className="im-highlight__photo" fallback={h.label.charAt(0)} />
               </span>
               <span className="im-highlight__label">{h.label}</span>
             </button>
@@ -98,7 +82,7 @@ function Profile() {
               aria-label={`Open post: ${p.type}`}
               onClick={() => nav.openInstaView(`p:${p.id}`)}
             >
-              <CoverPhoto photo={p.images?.[0]} className="im-tile__photo" fallback={null} />
+              <PhotoFill photo={p.images?.[0]} className="im-tile__photo" fallback={null} />
               {p.images && p.images.length > 1 && (
                 <span className="im-tile__multi" role="img" aria-label={`${p.images.length} photos`}>
                   <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">

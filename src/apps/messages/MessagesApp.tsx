@@ -1,5 +1,6 @@
 import { useState, type FormEvent } from 'react';
 import { EMAIL_HREF, PROFILE } from '../../content/contact';
+import { Avatar } from '../../components/photos';
 import { useNavigation } from '../../state/navigation';
 
 /** App Messages: o visitante escreve e o envio abre o e-mail (mailto) com o texto pronto. */
@@ -25,9 +26,7 @@ export function MessagesApp() {
             <path d="M8 1L2 8l6 7" />
           </svg>
         </button>
-        <span className="ms-avatar" aria-hidden="true">
-          {PROFILE.initials}
-        </span>
+        <Avatar photo={PROFILE.photo} initials={PROFILE.initials} className="ms-avatar" eager />
         <span className="ms-name">{PROFILE.name}</span>
       </div>
 

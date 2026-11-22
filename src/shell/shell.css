@@ -559,3 +559,9 @@ body {
 .phone__screen[data-bar='light'] .home-indicator {
   background: #ffffff;
 }
+
+/* Papel de parede em foto: cobre a tela sem distorcer. */
+.wallpaper--photo {
+  object-fit: cover;
+  user-select: none;
+}

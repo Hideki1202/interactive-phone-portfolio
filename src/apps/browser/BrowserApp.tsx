@@ -1,9 +1,12 @@
 import { GITHUB_URL, LINKEDIN_URL, REPO_URL } from '../../content/contact';
+import { PhotoFill } from '../../components/photos';
+import type { Photo } from '../../content/media';
 import { useNavigation } from '../../state/navigation';
 
 const RESUME_URL = `${import.meta.env.BASE_URL}cv/resume.pdf`;
 
-const FAVORITES = [
+/** `photo` é opcional: um logo ou imagem do site; sem ela aparece a inicial sobre o gradiente. */
+const FAVORITES: { label: string; url: string; gradient: string; photo?: Photo }[] = [
   { label: 'LinkedIn', url: LINKEDIN_URL, gradient: 'linear-gradient(135deg, #5b8fe0, #2a56c4)' },
   { label: 'GitHub', url: GITHUB_URL, gradient: 'linear-gradient(135deg, #4b4b57, #16161b)' },
   { label: 'This project', url: REPO_URL, gradient: 'linear-gradient(135deg, #2fb59a, #1f8a5b)' },
@@ -35,7 +38,7 @@ export function BrowserApp() {
           <li key={fav.label}>
             <a className="bw-fav" href={fav.url} target="_blank" rel="noopener noreferrer">
               <span className="bw-fav__tile" style={{ background: fav.gradient }} aria-hidden="true">
-                {fav.label.charAt(0)}
+                <PhotoFill photo={fav.photo} className="avatar-img" fallback={fav.label.charAt(0)} decorative />
               </span>
               <span className="bw-fav__label">{fav.label}</span>
             </a>

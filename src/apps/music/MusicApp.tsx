@@ -1,5 +1,6 @@
 import { useState } from 'react';
 import { PLAYLIST, TRACKS } from '../../content/music';
+import { PhotoFill } from '../../components/photos';
 import { useNavigation } from '../../state/navigation';
 
 /** App Music: prévia visual de uma playlist (sem áudio), com play/pausa e barra de progresso. */
@@ -25,7 +26,9 @@ export function MusicApp() {
         </button>
       </div>
 
-      <div className="mu-cover" style={{ background: PLAYLIST.gradient }} aria-hidden="true" />
+      <div className="mu-cover" style={{ background: PLAYLIST.gradient }} aria-hidden="true">
+        <PhotoFill photo={PLAYLIST.cover} className="avatar-img mu-cover__img" fallback={null} eager decorative />
+      </div>
       <h1 className="mu-title">{PLAYLIST.title}</h1>
       <p className="mu-sub">{PLAYLIST.subtitle}</p>
 

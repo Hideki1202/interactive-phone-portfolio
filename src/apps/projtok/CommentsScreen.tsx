@@ -1,5 +1,6 @@
 import { EMAIL_HREF, PROFILE } from '../../content/contact';
 import type { Project } from '../../content/projects';
+import { Avatar } from '../../components/photos';
 import { useNavigation } from '../../state/navigation';
 
 /** Seção de comentários de um projeto: os textos longos do autor, como comentários fixados. */
@@ -27,9 +28,7 @@ export function CommentsScreen({ project }: { project: Project }) {
       <ul className="pc-list">
         {comments.map((comment, index) => (
           <li key={comment.title} className="pc-item">
-            <span className="pc-avatar" aria-hidden="true">
-              {PROFILE.initials}
-            </span>
+            <Avatar photo={PROFILE.photo} initials={PROFILE.initials} className="pc-avatar" />
             <div className="pc-body">
               <div className="pc-meta">
                 <strong>{PROFILE.name}</strong>

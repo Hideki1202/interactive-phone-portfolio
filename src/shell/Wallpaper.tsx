@@ -3,7 +3,25 @@
  * SVG próprio, sem imagens de terceiros. Usa `slice` para cobrir a tela
  * em qualquer proporção sem distorcer as formas.
  */
+import { useState } from 'react';
+import { WALLPAPER_PHOTO } from '../content/wallpaper';
+
 export function Wallpaper() {
+  const [photoFailed, setPhotoFailed] = useState(false);
+
+  if (WALLPAPER_PHOTO && !photoFailed) {
+    return (
+      <img
+        className="wallpaper wallpaper--photo"
+        src={WALLPAPER_PHOTO.src}
+        alt=""
+        decoding="async"
+        draggable={false}
+        onError={() => setPhotoFailed(true)}
+      />
+    );
+  }
+
   return (
     <svg
       className="wallpaper"

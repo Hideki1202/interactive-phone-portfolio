@@ -9,7 +9,23 @@ export const LINKEDIN_URL = 'https://www.linkedin.com/in/matheus-hideki-oshiro-u
 export const EMAIL = import.meta.env.VITE_CONTACT_EMAIL ?? 'your.email@example.com';
 export const GITHUB_URL = import.meta.env.VITE_GITHUB_URL ?? 'https://github.com/your-username';
 
-export const PROFILE = {
+import type { Photo } from './media';
+
+export interface Profile {
+  name: string;
+  initials: string;
+  title: string;
+  notes: string;
+  /**
+   * Sua foto de perfil, usada em todo o celular (Contacts, Messages, ProjTok, InstaMe).
+   * Coloque o arquivo em `public/media/` e use, por exemplo:
+   * `photo: { src: mediaUrl('perfil.jpg'), alt: 'Foto de Matheus' }`.
+   * Sem foto, aparecem as iniciais.
+   */
+  photo?: Photo;
+}
+
+export const PROFILE: Profile = {
   name: 'Matheus Hideki Oshiro Ueno',
   initials: 'MH',
   /** Cargo exibido sob o nome; ajuste para o seu. */

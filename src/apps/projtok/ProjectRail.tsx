@@ -1,4 +1,5 @@
 import { PROFILE } from '../../content/contact';
+import { Avatar } from '../../components/photos';
 import type { Project } from '../../content/projects';
 
 const icon = {
@@ -28,9 +29,7 @@ export function ProjectRail({ project, liked, saved, onProfile, onLike, onCommen
   return (
     <div className="pt-rail">
       <button type="button" className="pt-rail__btn" aria-label={`Open ${PROFILE.name}'s profile`} onClick={onProfile}>
-        <span className="pt-avatar" aria-hidden="true">
-          {PROFILE.initials}
-        </span>
+        <Avatar photo={PROFILE.photo} initials={PROFILE.initials} className="pt-avatar" />
       </button>
 
       <button

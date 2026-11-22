@@ -2,6 +2,8 @@
  * Skills exibidas no TechZap. ATENÇÃO: níveis, usos e projetos são EXEMPLOS;
  * ajuste para refletir a sua experiência real antes de publicar.
  */
+import type { Photo } from './media';
+
 export type SkillCategory = 'frontend' | 'backend' | 'design' | 'tools';
 
 export const SKILL_CATEGORIES: readonly { id: 'all' | SkillCategory; label: string }[] = [
@@ -21,8 +23,10 @@ export interface Skill {
   summary: string;
   dailyUse: string;
   projects: string[];
-  /** Cor do avatar da conversa. */
+  /** Cor do avatar da conversa, usada quando não há foto. */
   color: string;
+  /** Logo ou foto da skill (opcional), em `public/media/`; sem ela aparece a inicial. */
+  photo?: Photo;
 }
 
 export const SKILLS: readonly Skill[] = [

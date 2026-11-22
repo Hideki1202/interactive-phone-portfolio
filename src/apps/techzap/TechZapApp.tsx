@@ -1,5 +1,6 @@
 import { useState } from 'react';
 import { SKILLS, SKILL_CATEGORIES, skillMessages, type Skill } from '../../content/skills';
+import { PhotoFill } from '../../components/photos';
 import { useAppStore } from '../../state/appStore';
 import { useNavigation } from '../../state/navigation';
 
@@ -10,7 +11,7 @@ function Avatar({ skill, size = 46 }: { skill: Skill; size?: number }) {
       style={{ background: skill.color, width: size, height: size, fontSize: size * 0.42 }}
       aria-hidden="true"
     >
-      {skill.name.charAt(0)}
+      <PhotoFill photo={skill.photo} className="avatar-img" fallback={skill.name.charAt(0)} decorative />
     </span>
   );
 }

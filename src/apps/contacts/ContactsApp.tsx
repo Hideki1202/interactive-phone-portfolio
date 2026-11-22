@@ -1,5 +1,6 @@
 import type { ReactNode } from 'react';
 import { EMAIL, EMAIL_HREF, GITHUB_URL, LINKEDIN_URL, PROFILE } from '../../content/contact';
+import { Avatar } from '../../components/photos';
 import { useNavigation } from '../../state/navigation';
 
 const icon = {
@@ -78,9 +79,7 @@ export function ContactsApp() {
       </div>
 
       <header className="contact-header">
-        <div className="contact-avatar" aria-hidden="true">
-          {PROFILE.initials}
-        </div>
+        <Avatar photo={PROFILE.photo} initials={PROFILE.initials} className="contact-avatar" eager />
         <h1 className="contact-name">{PROFILE.name}</h1>
         <p className="contact-title">{PROFILE.title}</p>
       </header>
