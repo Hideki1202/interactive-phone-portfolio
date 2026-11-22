@@ -93,6 +93,20 @@ export interface Post {
 
 export const POSTS: readonly Post[] = [
   {
+    id: 'events',
+    type: 'event',
+    date: 'Nov 2026',
+    caption:
+      'I really enjoy events and going to spaces where I can learn new things. From FIAP NEXT to Google Cloud Summit Brasil and MongoDB.local São Paulo, plus hands-on workshops, every one of them teaches me something and brings me closer to people who love technology.',
+    images: [
+      { src: mediaUrl('events (1).jpeg'), alt: 'The FIAP NEXT 2026 stage with a large banner and colorful lights' },
+      { src: mediaUrl('events (4).jpeg'), alt: 'A large hall at Google Cloud Summit Brasil with big screens and an audience at tables' },
+      { src: mediaUrl('events (3).jpeg'), alt: 'Event badges and lanyards, including MongoDB.local São Paulo, hanging in front of a keyboard and a code editor' },
+      { src: mediaUrl('events (2).jpeg'), alt: 'Young people at wooden tables working with paper, rulers and materials in a hands-on workshop' },
+    ],
+    gradient: 'linear-gradient(160deg, #3b1f6b, #4aa8ff)',
+  },
+  {
     id: 'school',
     type: 'school',
     date: 'Nov 2026',
@@ -142,13 +156,6 @@ export const POSTS: readonly Post[] = [
     date: 'Sample',
     caption: 'Sample post. Replace it with a real certificate and tell the story behind it.',
     gradient: 'linear-gradient(160deg, #0f4c5c, #f08a24)',
-  },
-  {
-    id: 'event',
-    type: 'event',
-    date: 'Sample',
-    caption: 'Sample post. Replace it with a real event you attended or spoke at.',
-    gradient: 'linear-gradient(160deg, #4a2a7a, #5b8fe0)',
   },
   {
     id: 'milestone-2',
