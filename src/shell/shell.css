@@ -355,6 +355,27 @@ body {
   transition: opacity 150ms ease-out, scale 120ms ease-out;
 }
 
-.phone__screen:has(button:hover) .cursor-ball {
+/*
+ * O aumento fica em ::after: a propriedade `scale` é aplicada antes de
+ * `transform`, então escalar o próprio .cursor-ball multiplicaria a posição
+ * dele e faria a bolinha pular para longe do ponteiro.
+ */
+.cursor-ball {
+  background: none;
+  box-shadow: none;
+  transition: opacity 150ms ease-out;
+}
+
+.cursor-ball::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: 50%;
+  background: radial-gradient(circle at 35% 35%, #ffffff 0%, rgba(255, 255, 255, 0.6) 35%, rgba(63, 120, 214, 0.55) 100%);
+  box-shadow: 0 2px 8px rgba(11, 27, 43, 0.25);
+  transition: scale 120ms ease-out;
+}
+
+.phone__screen:has(button:hover) .cursor-ball::after {
   scale: 1.6;
 }
