@@ -47,7 +47,7 @@
 ## 5. Layout responsivo (`responsive-layout`)
 
 - [ ] 5.1 Criar cena POV (fundo, mão e moldura do aparelho) para desktop
-- [ ] 5.2 Implementar menu discreto fora do aparelho com "Summary version" e "Download resume"
+- [x] 5.2 Implementar menu discreto fora do aparelho com "Summary version" e "Download resume" (atendido pela change `conventional-intro-page`: hero com "Download resume" e resumo convencional abaixo do celular)
 - [x] 5.3 Ocultar moldura, ilha e barra de status simulada no mobile real (`matchMedia` e `pointer`)
 - [ ] 5.4 Validar em viewports de 375 px, 768 px e 1440 px sem rolagem horizontal da página
 

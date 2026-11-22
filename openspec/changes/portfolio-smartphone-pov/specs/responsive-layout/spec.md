@@ -12,6 +12,8 @@ Em telas desktop com ponteiro fino, o sistema SHALL exibir o cenário com fundo 
 ### Requirement: Atalho discreto fora do aparelho
 No desktop, o sistema SHALL exibir um menu discreto fora do aparelho com as opções "Versão resumida" e "Baixar CV".
 
+> Atendido pela change `conventional-intro-page`: o hero oferece "Download resume" e o resumo convencional fica abaixo do celular.
+
 #### Scenario: Usar atalho
 - **WHEN** o visitante aciona "Baixar CV" no menu
 - **THEN** o download do PDF é iniciado

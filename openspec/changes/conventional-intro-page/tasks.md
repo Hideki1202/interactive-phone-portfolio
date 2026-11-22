@@ -36,7 +36,7 @@
 
 - [ ] 6.1 Conferir foco visível (≥ 3:1) em todo controle e a navegação completa só com o teclado. Verificar: percurso com Tab de ponta a ponta no navegador.
 - [ ] 6.2 Conferir regiões, ordem dos títulos e leitura por leitor de tela. Verificar: auditoria de acessibilidade do navegador sem erros críticos.
-- [ ] 6.3 Testar 375, 768 e 1440 px sem rolagem horizontal e com texto a 200%. Verificar: capturas e medição de `scrollWidth`.
+- [x] 6.3 Testar 375, 768 e 1440 px sem rolagem horizontal e com texto a 200%. Verificar: capturas e medição de `scrollWidth`.
 - [ ] 6.4 Testar a página em um celular real (rolagem entre hero, app e resumo, gestos do app e botão de descer). Verificar: checklist concluído em Safari iOS e Chrome Android.
 - [ ] 6.5 Rodar o Lighthouse (desempenho e acessibilidade). Verificar: resultados registrados, com acessibilidade ≥ 95.
 
