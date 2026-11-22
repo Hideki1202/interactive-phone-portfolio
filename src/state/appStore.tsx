@@ -1,10 +1,27 @@
-import { createContext, useContext, useReducer, type Dispatch, type ReactNode } from 'react';
+import {
+  createContext,
+  useCallback,
+  useContext,
+  useReducer,
+  useRef,
+  type Dispatch,
+  type ReactNode,
+} from 'react';
 import { INSTALLED_APPS, type AppId } from './apps';
 
 /** Estado por app preservado ao sair e voltar à home. */
 export interface PerAppState {
   /** Contador de placeholder; será substituído pelo estado real de cada app. */
   counter: number;
+}
+
+/** Tipo de transição entre telas, usado para escolher a animação. */
+export type MotionKind = 'open' | 'home' | 'push' | 'back';
+
+export interface MotionState {
+  kind: MotionKind;
+  /** exit: tela atual saindo; enter: nova tela entrando. */
+  phase: 'exit' | 'enter';
 }
 
 export interface AppStoreState {
@@ -14,6 +31,8 @@ export interface AppStoreState {
   filesLocation: string | null;
   /** Id da nota aberta no app Notes. */
   activeNote: string | null;
+  /** Transição em andamento (null quando parado). */
+  motion: MotionState | null;
 }
 
 export type AppAction =
@@ -22,7 +41,8 @@ export type AppAction =
   | { type: 'increment'; id: AppId }
   | { type: 'setFilesLocation'; location: string | null }
   | { type: 'openNote'; id: string }
-  | { type: 'closeNote' };
+  | { type: 'closeNote' }
+  | { type: 'setMotion'; motion: MotionState | null };
 
 const initialAppState = Object.fromEntries(
   INSTALLED_APPS.map((app) => [app.id, { counter: 0 }]),
@@ -33,6 +53,7 @@ export const initialAppStore: AppStoreState = {
   appState: initialAppState,
   filesLocation: null,
   activeNote: null,
+  motion: null,
 };
 
 export function appReducer(state: AppStoreState, action: AppAction): AppStoreState {
@@ -57,20 +78,45 @@ export function appReducer(state: AppStoreState, action: AppAction): AppStoreSta
       return { ...state, activeApp: 'notes', activeNote: action.id };
     case 'closeNote':
       return { ...state, activeApp: 'files', activeNote: null };
+    case 'setMotion':
+      return { ...state, motion: action.motion };
     default:
       return state;
   }
 }
 
-const AppStoreContext = createContext<{
+/**
+ * Ação de "voltar um passo": Notes -> Files, lista de arquivos -> Browse,
+ * qualquer outro app -> home. Na home não há para onde voltar (null).
+ */
+export function backAction(state: AppStoreState): AppAction | null {
+  if (state.activeApp === 'notes') return { type: 'closeNote' };
+  if (state.activeApp === 'files' && state.filesLocation) {
+    return { type: 'setFilesLocation', location: null };
+  }
+  if (state.activeApp) return { type: 'home' };
+  return null;
+}
+
+interface AppStoreContextValue {
   state: AppStoreState;
   dispatch: Dispatch<AppAction>;
-} | null>(null);
+  /** Estado mais recente, para ler dentro de timers sem closures velhas. */
+  getState: () => AppStoreState;
+}
+
+const AppStoreContext = createContext<AppStoreContextValue | null>(null);
 
 export function AppStoreProvider({ children }: { children: ReactNode }) {
   const [state, dispatch] = useReducer(appReducer, initialAppStore);
+  const latest = useRef(state);
+  latest.current = state;
+  const getState = useCallback(() => latest.current, []);
+
   return (
-    <AppStoreContext.Provider value={{ state, dispatch }}>{children}</AppStoreContext.Provider>
+    <AppStoreContext.Provider value={{ state, dispatch, getState }}>
+      {children}
+    </AppStoreContext.Provider>
   );
 }
 

@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { appReducer, initialAppStore } from './appStore';
+import { appReducer, backAction, initialAppStore } from './appStore';
 
 describe('appReducer files and notes', () => {
   it('opens a note in the Notes app', () => {
@@ -21,5 +21,43 @@ describe('appReducer files and notes', () => {
     state = appReducer(state, { type: 'closeNote' });
     state = appReducer(state, { type: 'home' });
     expect(state.filesLocation).toBe('Cloud Drive');
+  });
+});
+
+describe('backAction', () => {
+  it('does nothing on the home screen', () => {
+    expect(backAction(initialAppStore)).toBeNull();
+  });
+
+  it('goes from Notes back to Files', () => {
+    const state = appReducer(initialAppStore, { type: 'openNote', id: 'wifi' });
+    expect(backAction(state)).toEqual({ type: 'closeNote' });
+  });
+
+  it('goes from the file list back to Browse', () => {
+    let state = appReducer(initialAppStore, { type: 'open', id: 'files' });
+    state = appReducer(state, { type: 'setFilesLocation', location: 'Cloud Drive' });
+    expect(backAction(state)).toEqual({ type: 'setFilesLocation', location: null });
+  });
+
+  it('goes from Browse to home', () => {
+    const state = appReducer(initialAppStore, { type: 'open', id: 'files' });
+    expect(backAction(state)).toEqual({ type: 'home' });
+  });
+
+  it('goes from any other app to home', () => {
+    const state = appReducer(initialAppStore, { type: 'open', id: 'instame' });
+    expect(backAction(state)).toEqual({ type: 'home' });
+  });
+});
+
+describe('motion', () => {
+  it('stores and clears the transition state', () => {
+    const moving = appReducer(initialAppStore, {
+      type: 'setMotion',
+      motion: { kind: 'open', phase: 'exit' },
+    });
+    expect(moving.motion).toEqual({ kind: 'open', phase: 'exit' });
+    expect(appReducer(moving, { type: 'setMotion', motion: null }).motion).toBeNull();
   });
 });
