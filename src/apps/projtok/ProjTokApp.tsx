@@ -1,7 +1,8 @@
-import { useEffect, useRef } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { PROJECTS } from '../../content/projects';
 import { useAppStore } from '../../state/appStore';
 import { useNavigation } from '../../state/navigation';
+import { ProjectVideo } from './ProjectVideo';
 
 const railIcon = {
   width: 22,
@@ -23,6 +24,10 @@ export function ProjTokApp() {
   const nav = useNavigation();
   const feed = useRef<HTMLDivElement>(null);
   const active = state.projtokIndex;
+  // Som compartilhado por todos os vídeos; começa mudo para o autoplay funcionar.
+  const [muted, setMuted] = useState(true);
+  // Vídeos que falharam ao carregar voltam ao fundo em gradiente.
+  const [failed, setFailed] = useState<ReadonlySet<string>>(new Set());
 
   // Restaura a posição do feed ao reabrir o app.
   useEffect(() => {
@@ -66,20 +71,47 @@ export function ProjTokApp() {
       </header>
 
       <div className="pt-feed" ref={feed} tabIndex={0} aria-label="Projects feed">
-        {PROJECTS.map((project, index) => (
+        {PROJECTS.map((project, index) => {
+          const hasVideo = !!project.video && !failed.has(project.id);
+          return (
           <article
             key={project.id}
             className={`pt-card${index === active ? ' pt-card--active' : ''}`}
             data-index={index}
             style={{ background: project.gradient }}
           >
-            <div className="pt-demo" aria-hidden="true">
-              <span className="pt-demo__orb pt-demo__orb--a" />
-              <span className="pt-demo__orb pt-demo__orb--b" />
-              <span className="pt-demo__orb pt-demo__orb--c" />
-            </div>
+            {hasVideo && project.video ? (
+              <ProjectVideo
+                video={project.video}
+                title={project.title}
+                active={index === active}
+                muted={muted}
+                onError={() => setFailed((set) => new Set(set).add(project.id))}
+              />
+            ) : (
+              <div className="pt-demo" aria-hidden="true">
+                <span className="pt-demo__orb pt-demo__orb--a" />
+                <span className="pt-demo__orb pt-demo__orb--b" />
+                <span className="pt-demo__orb pt-demo__orb--c" />
+              </div>
+            )}
 
             <div className="pt-rail">
+              {hasVideo && (
+                <button
+                  type="button"
+                  className="pt-rail__btn"
+                  aria-label={muted ? 'Turn sound on' : 'Turn sound off'}
+                  aria-pressed={!muted}
+                  onClick={() => setMuted((m) => !m)}
+                >
+                  <svg {...railIcon}>
+                    <path d="M4 9.5v5h3.5L12 18.5v-13L7.5 9.5Z" fill="currentColor" />
+                    {muted ? <path d="M16 9.5l5 5M21 9.5l-5 5" /> : <path d="M16 9a4 4 0 0 1 0 6M18.5 6.5a8 8 0 0 1 0 11" />}
+                  </svg>
+                  <span>{muted ? 'Muted' : 'Sound'}</span>
+                </button>
+              )}
               {project.repoUrl && (
                 <a className="pt-rail__btn" href={project.repoUrl} {...externalProps} aria-label={`Source code of ${project.title}`}>
                   <svg {...railIcon}>
@@ -108,7 +140,8 @@ export function ProjTokApp() {
               </ul>
             </div>
           </article>
-        ))}
+          );
+        })}
       </div>
     </div>
   );

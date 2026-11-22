@@ -35,3 +35,30 @@ O sistema SHALL oferecer controle de mudo e pausa e respeitar `prefers-reduced-m
 #### Scenario: Usuário prefere menos movimento
 - **WHEN** `prefers-reduced-motion` está ativo
 - **THEN** o vídeo não inicia automaticamente e exibe o botão de reproduzir
+
+### Requirement: Reprodução de vídeo de demonstração
+Quando um projeto tem vídeo, o card SHALL reproduzi-lo em loop, mudo e sem controles nativos, somente enquanto o card está visível; ao sair do card o vídeo SHALL pausar e voltar ao início.
+
+#### Scenario: Card visível
+- **WHEN** o card de um projeto com vídeo fica visível
+- **THEN** o vídeo começa a tocar mudo e em loop
+- **AND** os vídeos dos demais cards permanecem pausados
+
+#### Scenario: Sair do card
+- **WHEN** o visitante rola para outro projeto
+- **THEN** o vídeo anterior pausa e volta ao início
+
+#### Scenario: Pausar e retomar
+- **WHEN** o visitante toca no vídeo
+- **THEN** o vídeo pausa e exibe o ícone de play
+- **WHEN** toca de novo
+- **THEN** o vídeo retoma
+
+#### Scenario: Som
+- **WHEN** o visitante toca no botão de som do card
+- **THEN** o som dos vídeos é ligado ou desligado
+- **AND** o estado do botão informa se o som está ligado
+
+#### Scenario: Vídeo que não carrega
+- **WHEN** o arquivo de vídeo falha ao carregar
+- **THEN** o card volta a exibir o fundo em gradiente com a demonstração animada

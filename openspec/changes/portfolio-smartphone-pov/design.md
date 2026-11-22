@@ -88,6 +88,8 @@ No Files, o conteúdo já existe em `apps/files/filesData.ts`: locais, arquivos 
 
 ### 8. Performance e carregamento
 
+- **Vídeo no ProjTok** (`apps/projtok/ProjectVideo.tsx`): cada projeto pode ter `video: { src, poster }`, com o arquivo em `public/media/`. O `<video>` usa `muted`, `loop`, `playsInline` e `preload="metadata"`; só o card visível toca, os outros ficam pausados e voltam ao início. Um toque pausa/retoma, e um botão de som liga e desliga o áudio de todos os vídeos. Com `prefers-reduced-motion` o vídeo não toca sozinho. Se o arquivo falhar, o card volta ao gradiente com a animação CSS.
+
 - Vídeos do ProjTok com `preload="metadata"`, `poster` e `playsInline`; apenas o vídeo do slide ativo toca.
 - Imagens com `loading="lazy"` no InstaMe.
 - Conteúdo textual renderizado imediatamente, sem animação de digitação bloqueante.
