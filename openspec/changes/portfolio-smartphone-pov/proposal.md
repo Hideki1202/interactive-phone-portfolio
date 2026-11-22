@@ -8,13 +8,13 @@ O portfólio tradicional, com rolagem linear, não demonstra habilidades de UX/U
 
 Criar a aplicação web do portfólio composta por:
 
-- **Casca do aparelho (`phone-shell`)**: tela de smartphone com barra de status, área de apps, dock inferior fixo e navegação entre apps.
+- **Casca do aparelho (`phone-shell`)**: tela de smartphone com barra de status (hora real, sinal, wifi e bateria), câmera frontal, tela inicial, dock inferior exibido só na home e navegação por gestos (arrastar para cima volta à home; arrastar das bordas volta um passo), com animações entre telas.
 - **Quatro apps principais** com paródias visuais de marcas conhecidas (sem uso de marca registrada):
   - **ProjTok** (inspirado no TikTok): feed vertical com *snap scroll* de projetos, cada um com demonstração, resumo do problema e links (GitHub / ao vivo) e tags de tecnologia.
   - **TechZap** (inspirado no WhatsApp): lista de "contatos" = tecnologias, com conversa objetiva sobre domínio, uso no dia a dia e projetos relacionados; filtro por categoria (Front-end, Back-end, Design).
   - **InstaMe** (inspirado no Instagram): bio, destaques (Formação, Carreira, Setup, Hobbies), grade de publicações com legendas que contam a história por trás de cada marco.
-  - **Contatos (dock)**: acesso rápido fixo com LinkedIn, GitHub, e-mail com um clique e formulário de contato.
-- **App complementar Arquivos/Notas**: visualização simples do currículo em PDF com botão de download direto e nota com soft skills e diferenciais.
+  - **Contacts (dock)**: app no dock com LinkedIn, GitHub, e-mail com um clique e formulário de contato.
+- **Files e Notes** (em inglês): o Files tem tela Browse e uma listagem única de arquivos. `resume.pdf` baixa o currículo e o abre em nova aba; os arquivos de texto (`wifi_password.txt` e `do_not_open.txt`, este com o link do LinkedIn) abrem no app Notes com animação de redirecionamento.
 - **Layout responsivo**: no desktop, cena POV com fundo contextual e mão segurando o aparelho, mais um atalho discreto fora do celular para versão resumida ou download do CV. No mobile real, a moldura é ocultada e os apps ocupam 100% da tela.
 
 ## Impacto

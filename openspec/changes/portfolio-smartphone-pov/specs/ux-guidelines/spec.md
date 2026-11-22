@@ -17,12 +17,12 @@ Nomes, ícones e cores dos apps SHALL ser inspirados nos originais sem reproduzi
 - **THEN** ele é verificado como criação própria antes de ser publicado
 
 ### Requirement: Caminhos curtos para recrutadores
-O currículo em PDF e os links de contato SHALL estar a no máximo 2 toques da tela inicial.
+O currículo em PDF SHALL estar a no máximo 3 toques da tela inicial (Files, um local e `resume.pdf`), e o app Contacts a no máximo 2 gestos de qualquer app (voltar à home e tocar no ícone do dock).
 
 #### Scenario: Chegar ao CV
 - **WHEN** o visitante está na tela inicial
-- **THEN** o CV pode ser baixado em até 2 toques
-- **AND** os links de contato podem ser acessados em até 2 toques pelo dock
+- **THEN** o CV pode ser baixado em até 3 toques
+- **AND** o app Contacts abre com um toque no dock
 
 ### Requirement: Acessibilidade básica
 Ícones interativos SHALL ter rótulo acessível, o foco SHALL ser visível e o contraste SHALL atender WCAG AA em ambos os temas.

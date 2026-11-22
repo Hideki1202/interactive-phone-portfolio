@@ -2,91 +2,112 @@
 
 ## Visão geral
 
-O portfólio é uma single-page application estática. Um único estado global mantém o app ativo, a tela atual e o estado de cada app (filtros, posição do feed, chat aberto). Os dados de conteúdo ficam em arquivos locais versionados (JSON/Markdown), separados dos componentes de interface, para que o conteúdo possa ser atualizado sem tocar no código.
+O portfólio é uma single-page application estática. Um único estado global mantém o app ativo, a sub-tela atual (local aberto no Files, nota aberta) e o estado de cada app. Os dados de conteúdo ficam em arquivos locais versionados, separados dos componentes de interface, para que o conteúdo possa ser atualizado sem tocar no código.
+
+Este documento descreve o que foi construído até agora (casca do aparelho e app Files) e o que ainda está planejado (demais apps, cena POV e publicação).
 
 ## Decisões
 
 ### 1. Stack
 
-- **Vite + TypeScript + React**: build leve, saída estática e tipagem para os modelos de conteúdo (projetos, skills, destaques, publicações).
-- **CSS com variáveis e CSS Modules**: controle fino de layout de moldura, tema claro/escuro e animações sem dependência de framework de UI.
-- **Framer Motion** apenas para transições de tela e gestos (opcional; substituível por CSS se o bundle exigir).
+- **Vite + TypeScript + React 18**: build leve, saída estática e tipagem.
+- **CSS puro em arquivos globais** (`src/shell/shell.css`, `src/apps/apps.css`) com variáveis CSS. CSS Modules e Framer Motion foram descartados: as transições e gestos são feitos com keyframes CSS e eventos de ponteiro, sem dependência extra.
+- **Vitest** para testes unitários da lógica de estado e navegação.
 - Hospedagem estática (ex.: GitHub Pages ou Netlify), sem servidor.
 
-Motivo: o projeto precisa ser fácil de manter por uma única pessoa e demonstrar boas práticas de front-end moderno.
+Motivo: manter o projeto simples para uma única pessoa e sem dependências além do necessário.
 
 ### 2. Estrutura de pastas
 
 ```
 src/
-  shell/          # PhoneShell, StatusBar, Dock, HomeScreen, AppHost
+  shell/          # PhoneShell, StatusBar, Dock, DockIcons, HomeScreen, AppHost,
+                  # Gestures, Wallpaper, CursorBall
   apps/
-    projtok/      # feed vertical com snap scroll
-    techzap/      # lista de contatos, chat, filtros
-    instame/      # perfil, destaques, grade e post
-    contacts/     # links, e-mail, formulário
-    files/        # visualizador de PDF e nota
-  scene/          # cenário POV, mão e moldura (desktop)
-  content/        # JSON/MD com projetos, skills, bio, soft skills
-  state/          # store de app ativo e estado por app
+    files/        # FilesApp (Browse e listagem) e filesData
+    notes/        # NotesApp
+    PlaceholderApp.tsx   # usado pelos apps ainda não implementados
+  state/          # appStore (reducer), apps (definição dos apps), navigation (hook)
 public/
-  cv/curriculo.pdf
-  media/          # vídeos curtos, imagens e certificados
+  cv/resume.pdf   # placeholder; substituir pelo currículo real
 ```
 
-### 3. Modelo de conteúdo
+Ainda a criar: `apps/projtok`, `apps/techzap`, `apps/instame`, `apps/contacts`, `scene/` (cena POV) e `content/`.
+
+### 3. Modelo de conteúdo (planejado)
 
 | Entidade | Campos principais |
 |---|---|
 | `Project` | `id`, `title`, `problem`, `solution`, `media` (vídeo/animação), `repoUrl`, `liveUrl`, `tags[]` |
-| `Skill` | `id`, `name`, `category` (`frontend`, `backend`, `design`, ...), `level` (1–5), `summary`, `dailyUse`, `projectIds[]` |
-| `Highlight` | `id`, `label` (`Formação`, `Carreira`, `Setup`, `Hobbies`), `cover`, `items[]` |
-| `Post` | `id`, `image`, `caption`, `date`, `type` (evento, certificado, bastidores, marco) |
+| `Skill` | `id`, `name`, `category`, `level` (1–5), `summary`, `dailyUse`, `projectIds[]` |
+| `Highlight` | `id`, `label`, `cover`, `items[]` |
+| `Post` | `id`, `image`, `caption`, `date`, `type` |
 | `Profile` | `name`, `bio`, `currentRole`, `desiredRole`, `location` |
-| `Contact` | `linkedin`, `github`, `email`, `cvUrl` |
+| `Contact` | `linkedin`, `github`, `email` |
 
-A conversa do TechZap é gerada a partir de `Skill` em formato de roteiro (sem efeito de digitação longo; ver `ux-guidelines`).
+No Files, o conteúdo já existe em `apps/files/filesData.ts`: locais, arquivos (`resume.pdf`, `wifi_password.txt`, `do_not_open.txt`) e o texto das notas. Todo o texto visível do Files e do Notes é em inglês.
 
-### 4. Navegação
+### 4. Casca do aparelho
 
-- Tela inicial com ícones dos quatro apps + Arquivos.
-- Dock fixo com Contatos sempre visível, a um toque de qualquer tela.
-- Botão "voltar" de gesto/área inferior retorna à home. Estado de cada app é preservado ao sair (ex.: posição do feed).
-- Caminho até o CV: no máximo 2 toques a partir da home (Arquivos → Baixar).
+- **Apps instalados** são definidos em `state/apps.ts` com `placement`: `home` (grade da tela inicial), `dock` (dock inferior) ou `hidden` (só abre por link, como o Notes). O Files fica na home; Contacts, InstaMe, TechZap e ProjTok ficam no dock, com ícones SVG próprios.
+- **Dock somente na home.** Com um app aberto o dock não é renderizado, e o app ocupa a tela inteira.
+- **Barra de status**: hora real atualizada a cada minuto, indicadores de sinal, wifi e bateria (nível real via Battery API quando disponível, senão cheia) e ilha com a câmera frontal.
+- **Wallpaper e bolinha**: descritos na change `phone-wallpaper-cursor-ball`.
+- **Mobile real**: moldura, ilha e barra de status simulada ficam ocultas.
+- **Largura estável**: o aparelho usa `min(100vw, var(--phone-width))`. Usar porcentagem dentro do grid centralizado fazia a largura encolher com o conteúdo.
 
-### 5. Modos de exibição
+### 5. Navegação, gestos e transições
 
-- **Desktop** (`min-width: 768px` e ponteiro fino): renderiza `scene/` com fundo e mão; o aparelho tem proporção fixa centralizada. Menu discreto fora do aparelho com "Versão resumida" e "Baixar CV".
-- **Mobile** (`max-width: 767px` ou `pointer: coarse`): `scene/` não é montada; `PhoneShell` ocupa a viewport inteira (`100dvh`).
-- A detecção é feita via `matchMedia` e a troca usa o mesmo componente `PhoneShell` para evitar duplicação de lógica.
+- **Estado de navegação** no reducer: `activeApp`, `filesLocation`, `activeNote` e `motion` (tipo e fase da transição). O estado do Files é preservado ao ir ao Notes e voltar.
+- **`backAction(state)`** define o "voltar um passo": Notes → Files, lista de arquivos → Browse, qualquer outro app → home. Na home não há ação.
+- **`useNavigation()`** executa a navegação animada: marca a fase de saída, troca o estado no meio e marca a fase de entrada. Ignora novas navegações enquanto uma transição roda. Ações: `openApp`, `goHome`, `goBack`, `openNote`, `openLocation`.
+- **Gestos** (`Gestures.tsx`), com eventos de ponteiro e `touch-action: none`: arrastar ≥ 48 px para cima a partir da barra inferior volta à home (um toque na barra também); arrastar ≥ 48 px para dentro a partir de uma borda lateral de 14 px volta um passo. A tecla Escape também volta um passo.
+- **Transições** por keyframes CSS em `data-phase` e `data-kind` do `screen-content`: `open` (zoom), `home` (encolher), `push` (desliza para a esquerda e entra pela direita) e `back` (inverso). Saída de 180 ms e entrada de 260 ms. Com `prefers-reduced-motion`, todas viram fade, sem escala nem deslize.
+- **Caminhos curtos**: o CV fica a 3 toques da home (Files → um local → `resume.pdf`); o Contacts fica a um toque na home, ou a um gesto de voltar mais um toque de dentro de qualquer app.
 
-### 6. Performance e carregamento
+### 6. App Files e Notes
 
-- Vídeos do ProjTok com `preload="metadata"`, `poster` obrigatório e `playsInline`; apenas o vídeo do slide ativo toca.
-- Imagens com `loading="lazy"` no InstaMe; avatar e destaques pré-carregados.
-- Conteúdo textual e chats renderizados imediatamente, sem animação de digitação bloqueante.
+- **Browse** com busca, seção "Locations" (Cloud Drive, On My Phone, Shared Drive, Recently Deleted) e "Tags". Os nomes são genéricos para não usar marcas de terceiros.
+- **Listagem única**: qualquer local abre a mesma lista de arquivos, com busca.
+- **`resume.pdf`** baixa o arquivo por um link com `download` e o abre em nova aba (`window.open` com `noopener`). O caminho usa `import.meta.env.BASE_URL`.
+- **Arquivos `.txt`** redirecionam ao Notes com a transição `push`. O Notes mostra o texto e, no `do_not_open.txt`, um link do LinkedIn que abre em nova aba com `rel="noopener noreferrer"`.
+- PDFs são marcados como binários em `.gitattributes` para que a conversão de fim de linha não os corrompa.
 
-### 7. Acessibilidade
+### 7. Modos de exibição
 
-- Ícones de app são `button` com `aria-label`.
-- Contraste mínimo WCAG AA nas duas temas.
-- Respeitar `prefers-reduced-motion` desativando snap animado e transições de tela.
-- Navegação por teclado no desktop (setas no ProjTok, Tab nos apps).
+- **Desktop** (`min-width: 768px` e `pointer: fine`): aparelho centralizado com moldura. A cena POV com a mão ainda está planejada, junto com o menu discreto "Versão resumida" e "Baixar CV".
+- **Mobile** (`max-width: 767px` ou `pointer: coarse`): o aparelho ocupa a viewport (`100dvh`), sem moldura.
+- A troca é feita por media queries, com o mesmo componente `PhoneShell`.
 
-### 8. Identidade visual
+### 8. Performance e carregamento
+
+- Vídeos do ProjTok com `preload="metadata"`, `poster` e `playsInline`; apenas o vídeo do slide ativo toca.
+- Imagens com `loading="lazy"` no InstaMe.
+- Conteúdo textual renderizado imediatamente, sem animação de digitação bloqueante.
+
+### 9. Acessibilidade
+
+- Ícones de app são `button` com `aria-label`; a barra inferior é um `role="button"` focável.
+- Contraste mínimo WCAG AA, com rótulos sobre o wallpaper em fundo claro.
+- `prefers-reduced-motion` troca as transições por fade.
+- Teclado: Escape volta um passo; Tab percorre os apps.
+
+### 10. Identidade visual
 
 - Nomes e cores inspirados nos apps originais, mas com logotipos, ícones e tipografia próprios. Nenhum asset oficial é copiado.
 
-### 9. Formulário de contato
+### 11. Formulário de contato (planejado)
 
-- Opção preferida: serviço de formulário sem backend (ex.: Formspree ou Web3Forms) com chave pública, configurada via variável de ambiente.
-- Fallback: `mailto:` com assunto e corpo pré-preenchidos quando o serviço estiver indisponível.
+- Preferência: serviço de formulário sem backend (ex.: Formspree ou Web3Forms) com chave pública em variável de ambiente.
+- Fallback: `mailto:` com assunto e corpo pré-preenchidos.
 
 ## Riscos
 
 | Risco | Mitigação |
 |---|---|
-| Vídeos pesados atrasam a experiência | Vídeos curtos (≤ 15 s, ≤ 3 MB), versões comprimidas e poster |
-| Moldura POV ficar ilegível em telas pequenas | Corte automático para o modo mobile e teste em viewports reais |
-| Paródia de marca ser interpretada como cópia | Nomes, cores e ícones próprios; revisão antes do deploy |
-| Conteúdo de projetos ficar desatualizado | Conteúdo centralizado em `content/`, com checklist em `tasks.md` |
+| Vídeos pesados atrasam a experiência | Vídeos curtos (≤ 15 s, ≤ 3 MB), comprimidos e com poster |
+| Moldura POV ilegível em telas pequenas | Corte automático para o modo mobile e teste em viewports reais |
+| Paródia de marca interpretada como cópia | Nomes, cores e ícones próprios; revisão antes do deploy |
+| Gestos de borda atrapalharem cliques | Faixas laterais de só 14 px, menores que a margem do conteúdo |
+| Conteúdo desatualizado | Conteúdo centralizado em arquivos de dados, com checklist em `tasks.md` |
+| Currículo placeholder esquecido | Tarefa explícita para trocar `public/cv/resume.pdf` pelo real |

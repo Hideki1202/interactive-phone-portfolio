@@ -2,44 +2,50 @@
 
 ## 1. Base do projeto
 
-- [x] 1.1 Criar projeto Vite + React + TypeScript em `interactive-phone-portfolio`
-- [ ] 1.2 Configurar ESLint, Prettier e scripts `dev`, `build` e `preview`
-- [ ] 1.3 Definir tokens de design (cores, tipografia, espaçamento) e tema claro/escuro via variáveis CSS
-- [x] 1.4 Criar a estrutura de pastas definida em `design.md`
+- [x] 1.1 Criar projeto Vite + React + TypeScript com scripts `dev`, `build`, `preview` e `test` (Vitest)
+- [ ] 1.2 Configurar ESLint e Prettier
+- [ ] 1.3 Consolidar tokens de design (cores, tipografia, espaçamento) e tema claro/escuro via variáveis CSS
+- [x] 1.4 Criar a estrutura de pastas do shell e dos apps (`shell/`, `apps/`, `state/`)
 
 ## 2. Modelo de conteúdo
 
 - [ ] 2.1 Definir tipos TypeScript para `Project`, `Skill`, `Highlight`, `Post`, `Profile` e `Contact`
 - [ ] 2.2 Criar arquivos de conteúdo iniciais em `src/content/` com dados de exemplo
-- [ ] 2.3 Adicionar `public/cv/curriculo.pdf` e validar o link de download
+- [ ] 2.3 Substituir o placeholder `public/cv/resume.pdf` pelo currículo real e validar o download
 
 ## 3. Casca do aparelho (`phone-shell`)
 
-- [x] 3.1 Implementar `PhoneShell` com barra de status, área de apps e dock inferior
-- [x] 3.2 Implementar `HomeScreen` com ícones de ProjTok, TechZap, InstaMe e Arquivos
-- [x] 3.3 Implementar `AppHost` com transição entre home e app e botão de voltar
-- [x] 3.4 Preservar estado de cada app ao sair e voltar
+- [x] 3.1 Implementar `PhoneShell` com barra de status, área de conteúdo e dock inferior
+- [x] 3.2 Implementar `HomeScreen` com os apps fora do dock (Files)
+- [x] 3.3 Implementar `AppHost` com os apps de tela cheia (Files e Notes) e a barra genérica para os placeholders
+- [x] 3.4 Preservar estado de cada app (inclusive o local aberto no Files) ao sair e voltar
+- [x] 3.5 Barra de status com hora real, sinal, wifi, bateria (nível real quando disponível) e ilha da câmera frontal
+- [x] 3.6 Dock com Contacts, InstaMe, TechZap e ProjTok, exibido apenas na home
+- [x] 3.7 Gestos: arrastar para cima a partir da barra inferior volta à home; arrastar a partir das bordas volta um passo; tecla Escape
+- [x] 3.8 Transições animadas (abrir, home, entrar em sub-tela, voltar) com fade sob `prefers-reduced-motion`
+- [x] 3.9 Manter a largura do aparelho estável em todas as telas
+- [x] 3.10 Wallpaper autoral e bolinha que segue o ponteiro (change `phone-wallpaper-cursor-ball`)
 
 ## 4. Apps
 
 - [ ] 4.1 **ProjTok**: feed vertical com snap scroll, card de projeto com vídeo/animação, legenda, tags e links
 - [ ] 4.2 **TechZap**: lista de contatos (tecnologias), filtro por categoria, tela de conversa com roteiro objetivo
 - [ ] 4.3 **InstaMe**: bio, destaques por tema, grade de publicações e visualização de post com legenda
-- [ ] 4.4 **Contatos (dock)**: links de LinkedIn e GitHub, botão de e-mail e formulário de contato
-- [ ] 4.5 **Arquivos/Notas**: visualização do PDF do currículo, botão de download e nota com soft skills
+- [ ] 4.4 **Contacts (dock)**: links de LinkedIn e GitHub, botão de e-mail e formulário de contato
+- [x] 4.5 **Files e Notes**: Browse, listagem única, `resume.pdf` (baixa e abre em nova aba), arquivos `.txt` abrindo no Notes, tudo em inglês
 
 ## 5. Layout responsivo (`responsive-layout`)
 
 - [ ] 5.1 Criar cena POV (fundo, mão e moldura do aparelho) para desktop
-- [ ] 5.2 Implementar menu discreto fora do aparelho com "Versão resumida" e "Baixar CV"
-- [x] 5.3 Implementar detecção de modo (`matchMedia` + `pointer`) e ocultar a moldura no mobile
+- [ ] 5.2 Implementar menu discreto fora do aparelho com "Summary version" e "Download resume"
+- [x] 5.3 Ocultar moldura, ilha e barra de status simulada no mobile real (`matchMedia` e `pointer`)
 - [ ] 5.4 Validar em viewports de 375 px, 768 px e 1440 px sem rolagem horizontal da página
 
 ## 6. UX e acessibilidade (`ux-guidelines`)
 
 - [ ] 6.1 Garantir que conversas e vídeos carreguem sem animações de espera bloqueantes
-- [ ] 6.2 Verificar que CV e links de contato estejam a no máximo 2 toques da home
-- [ ] 6.3 Aplicar `aria-label` em ícones, foco visível e suporte a `prefers-reduced-motion`
+- [ ] 6.2 Verificar que o CV fique a no máximo 3 toques da home e o Contacts a no máximo 2 gestos de qualquer app
+- [ ] 6.3 Revisar `aria-label` em todos os ícones, foco visível e suporte a `prefers-reduced-motion` nos apps novos
 - [ ] 6.4 Conferir contraste WCAG AA nos dois temas
 
 ## 7. Conteúdo e identidade
@@ -57,6 +63,6 @@
 
 ## 9. Verificação
 
-- [ ] 9.1 Testar fluxo de recrutador: abrir, chegar ao CV e ao contato em até 2 toques
-- [ ] 9.2 Testar em Chrome, Edge, Safari iOS e Android Chrome
+- [ ] 9.1 Testar fluxo de recrutador: chegar ao CV em até 3 toques e ao Contacts em até 2 gestos
+- [ ] 9.2 Testar gestos e transições em toque real (Safari iOS e Android Chrome) e no desktop (Chrome e Edge)
 - [ ] 9.3 Rodar Lighthouse (desempenho e acessibilidade) e registrar resultados
