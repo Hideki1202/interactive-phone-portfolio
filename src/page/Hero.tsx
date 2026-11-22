@@ -4,7 +4,7 @@ import { mediaUrl } from '../content/media';
 
 export function Hero() {
   return (
-    <header className="hero" style={{ backgroundImage: `url(${mediaUrl('hero-bg.webp')})` }}>
+    <header className="hero" style={{ backgroundImage: `url(${mediaUrl('hero-bg.svg')})` }}>
       <div className="hero__inner">
         <h1 className="t-display">Matheus Hideki</h1>
         <p className="t-headline hero__subtitle">Interactive Phone Portfolio</p>
