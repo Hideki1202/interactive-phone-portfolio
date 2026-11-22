@@ -150,15 +150,7 @@ button:focus-visible {
 }
 
 /* Desktop: aparelho centralizado sobre fundo simples. */
-@media (min-width: 768px) and (pointer: fine) {
-  body {
-    min-height: 100dvh;
-    display: grid;
-    place-items: center;
-    padding: 24px;
-    box-sizing: border-box;
-  }
-}
+/* (o centro da página agora vem de .phone-section em page.css) */
 
 /* Mobile real: moldura oculta, shell ocupa a tela inteira. */
 @media (max-width: 767px), (pointer: coarse) {

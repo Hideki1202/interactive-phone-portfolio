@@ -4,7 +4,7 @@
 
 - [x] 1.1 Definir os tokens de cor (`surface`, `raised`, `content`, `content-secondary`, `accent`, `signal`, `border`) como variáveis CSS, com as aparências clara e escura por `prefers-color-scheme` e a variante de `prefers-contrast: more`. Verificar: um teste lê os pares de cor do CSS e confirma texto ≥ 4,5:1 e bordas ≥ 3:1 nas duas aparências.
 - [ ] 1.2 Definir os papéis tipográficos (`display`, `title`, `headline`, `body`, `secondary`, `caption`) em `rem`, com fonte do sistema. Verificar: nenhum texto computado abaixo de 12 px e texto corrido de 17 px, conferido no navegador em 100% e 200%.
-- [ ] 1.3 Criar a estrutura da página em três regiões (hero, `#phone`, resumo) com `header`, `main` e títulos em ordem, e ajustar `App.tsx` e o CSS do aparelho para o celular viver dentro da seção `#phone`. Verificar: o celular continua funcionando como hoje e a página tem um único `h1`.
+- [x] 1.3 Criar a estrutura da página em três regiões (hero, `#phone`, resumo) com `header`, `main` e títulos em ordem, e ajustar `App.tsx` e o CSS do aparelho para o celular viver dentro da seção `#phone`. Verificar: o celular continua funcionando como hoje e a página tem um único `h1`.
 
 ## 2. Dados compartilhados
 

@@ -92,3 +92,38 @@
   line-height: 1.4;
   color: var(--p-content-secondary);
 }
+
+/* Hero */
+.hero {
+  min-height: 100dvh;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 16px;
+  padding: 48px 24px;
+  max-width: 72rem;
+  margin: 0 auto;
+}
+
+.hero__line {
+  max-width: 34rem;
+  margin: 0;
+}
+
+/* Seção do celular: o aparelho fica centralizado e a seção ocupa a tela. */
+.phone-section {
+  min-height: 100dvh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  padding: 24px 0;
+  outline: none;
+}
+
+.summary {
+  max-width: 72rem;
+  margin: 0 auto;
+  padding: 64px 24px;
+}
