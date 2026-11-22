@@ -5,6 +5,7 @@ import { PROJECTS } from './projects';
 import { SKILLS } from './skills';
 import {
   selectAbout,
+  selectAboutCards,
   selectContact,
   selectExperience,
   selectProjects,
@@ -12,6 +13,15 @@ import {
 } from './summary';
 
 describe('summary selectors', () => {
+  it('About cards start with the bio and follow the posts', () => {
+    const cards = selectAboutCards(PROFILE, { bio: 'Changed bio' }, [
+      { id: 'pets', type: 'pets', date: '', caption: 'Changed caption', gradient: '' },
+    ]);
+    expect(cards[0].text).toBe('Changed bio');
+    expect(cards[1]).toMatchObject({ id: 'pets', text: 'Changed caption' });
+    expect(cards).toHaveLength(2);
+  });
+
   it('About follows the profile and the bio', () => {
     const about = selectAbout({ ...PROFILE, title: 'Changed title' }, { bio: 'Changed bio' });
     expect(about.title).toBe('Changed title');

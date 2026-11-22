@@ -4,7 +4,7 @@
  */
 import { CAREER, type CareerEntry } from './career';
 import { EMAIL, EMAIL_HREF, GITHUB_URL, LINKEDIN_URL, PROFILE, type Profile } from './contact';
-import { INSTA_PROFILE, type InstaProfile } from './instagram';
+import { INSTA_PROFILE, POSTS, type InstaProfile, type Post } from './instagram';
 import type { Photo } from './media';
 import { PROJECTS, type Project } from './projects';
 import { SKILLS, type Skill } from './skills';
@@ -23,6 +23,44 @@ export function selectAbout(
   insta: Pick<InstaProfile, 'bio'> = INSTA_PROFILE,
 ): AboutSummary {
   return { name: profile.name, title: profile.title, bio: insta.bio, photo: profile.photo };
+}
+
+export interface AboutCard {
+  id: string;
+  /** Título em destaque no início da legenda. */
+  lead: string;
+  text: string;
+  image?: Photo;
+}
+
+/** Título e foto de cada publicação do InstaMe quando ela vira um card do About. */
+const POST_CARDS: Record<string, { lead: string; image: number }> = {
+  school: { lead: 'Education.', image: 0 },
+  work: { lead: 'Work.', image: 1 },
+  events: { lead: 'Events.', image: 1 },
+  places: { lead: 'São Paulo.', image: 4 },
+  pets: { lead: 'Ozzy and Fred.', image: 1 },
+};
+
+/** Cards do carrossel do About: a apresentação do perfil e as publicações do InstaMe. */
+export function selectAboutCards(
+  profile: Profile = PROFILE,
+  insta: Pick<InstaProfile, 'bio'> = INSTA_PROFILE,
+  posts: readonly Post[] = POSTS,
+): AboutCard[] {
+  const intro: AboutCard = { id: 'intro', lead: `${profile.title}.`, text: insta.bio, image: profile.photo };
+  const fromPosts = posts
+    .filter((p) => POST_CARDS[p.id])
+    .map((p) => {
+      const meta = POST_CARDS[p.id];
+      return {
+        id: p.id,
+        lead: meta.lead,
+        text: p.caption,
+        image: p.images?.[meta.image] ?? p.images?.[0],
+      };
+    });
+  return [intro, ...fromPosts];
 }
 
 export interface ExperienceItem {

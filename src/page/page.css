@@ -573,3 +573,63 @@
 .timeline-title {
   margin: 48px 0 8px;
 }
+
+/* About: carrossel de cards com foto e legenda. */
+.carousel__track {
+  display: flex;
+  gap: 20px;
+  overflow-x: auto;
+  scroll-snap-type: x mandatory;
+  scrollbar-width: none;
+  padding-bottom: 4px;
+}
+
+.carousel__track::-webkit-scrollbar {
+  display: none;
+}
+
+.about-card {
+  flex: 0 0 min(20rem, 80%);
+  scroll-snap-align: start;
+}
+
+.about-card__image {
+  display: block;
+  width: 100%;
+  aspect-ratio: 4 / 5;
+  object-fit: cover;
+  border-radius: 24px;
+  background: var(--p-raised);
+}
+
+.about-card__text {
+  margin: 16px 4px 0;
+  font-size: var(--t-secondary);
+  line-height: 1.45;
+  color: var(--p-content-secondary);
+}
+
+.about-card__text strong {
+  color: var(--p-content);
+  font-weight: 600;
+}
+
+.carousel__nav {
+  display: flex;
+  justify-content: flex-end;
+  gap: 12px;
+  margin-top: 16px;
+}
+
+.carousel__btn {
+  width: 44px;
+  height: 44px;
+  border: 0;
+  border-radius: 50%;
+  background: var(--p-raised);
+  color: var(--p-content);
+  font: inherit;
+  font-size: 1.5rem;
+  line-height: 1;
+  cursor: pointer;
+}

@@ -1,16 +1,17 @@
 import {
   RESUME_URL,
-  selectAbout,
+  selectAboutCards,
   selectContact,
   selectExperience,
   selectProjects,
   selectSkills,
 } from '../content/summary';
+import { AboutCarousel } from './AboutCarousel';
 import { focusPhone } from './focusPhone';
 
 /** Resumo convencional depois do celular. Todo o conteúdo vem de content/summary.ts. */
 export function Summary() {
-  const about = selectAbout();
+  const aboutCards = selectAboutCards();
   const experience = selectExperience();
   const projects = selectProjects();
   const skills = selectSkills();
@@ -25,24 +26,7 @@ export function Summary() {
           <h2 id="about-title" className="t-title">
             About
           </h2>
-          <div className="about">
-            {about.photo && (
-              <img
-                className="about__photo"
-                src={about.photo.src}
-                alt={about.photo.alt}
-                width={160}
-                height={160}
-                loading="lazy"
-                decoding="async"
-              />
-            )}
-            <div>
-              <h3 className="t-headline">{about.name}</h3>
-              <p className="t-secondary">{about.title}</p>
-              <p>{about.bio}</p>
-            </div>
-          </div>
+          <AboutCarousel cards={aboutCards} />
         </section>
 
         <section className="summary__block" aria-labelledby="experience-title">
