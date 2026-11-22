@@ -10,14 +10,6 @@
   --safe-top: 64px;
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --screen-bg: #0d0d0f;
-    --screen-fg: #f2f2f4;
-    --dock-bg: rgba(30, 30, 34, 0.85);
-  }
-}
-
 * {
   box-sizing: border-box;
 }

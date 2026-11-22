@@ -1,6 +1,6 @@
 /*
  * Página convencional em volta do celular (change conventional-intro-page).
- * Visual limpo, neutro, sem degradês. Contrastes verificados em tokens.test.ts.
+ * Visual limpo, neutro, sem degradês, sempre na aparência clara. Contrastes verificados em tokens.test.ts.
  */
 :root {
   --p-surface: #ffffff;
@@ -11,19 +11,7 @@
   --p-on-accent: #ffffff;
   --p-signal: #c62f35;
   --p-border: #86868b;
-}
-
-@media (prefers-color-scheme: dark) {
-  :root {
-    --p-surface: #000000;
-    --p-raised: #1d1d1f;
-    --p-content: #f5f5f7;
-    --p-content-secondary: #a1a1a6;
-    --p-accent: #2997ff;
-    --p-on-accent: #000000;
-    --p-signal: #ff6961;
-    --p-border: #6e6e73;
-  }
+  color-scheme: light;
 }
 
 /* Contraste aumentado: texto secundário vira principal e bordas ficam mais fortes. */
@@ -31,12 +19,6 @@
   :root {
     --p-content-secondary: var(--p-content);
     --p-border: #4a4a4f;
-  }
-}
-
-@media (prefers-contrast: more) and (prefers-color-scheme: dark) {
-  :root {
-    --p-border: #a1a1a6;
   }
 }
 

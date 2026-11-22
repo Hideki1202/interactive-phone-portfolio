@@ -22,14 +22,9 @@ function tokens(block: string): Record<string, string> {
 }
 
 const lightBlock = css.slice(0, css.indexOf('@media'));
-const darkBlock = css.slice(
-  css.indexOf('(prefers-color-scheme: dark)'),
-  css.indexOf('/* Contraste aumentado'),
-);
 
 describe.each([
   ['light', tokens(lightBlock)],
-  ['dark', tokens(darkBlock)],
 ])('%s appearance', (_name, t) => {
   it('defines every token', () => {
     for (const k of ['surface', 'raised', 'content', 'content-secondary', 'accent', 'on-accent', 'signal', 'border']) {
