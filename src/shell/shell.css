@@ -548,3 +548,12 @@ body {
     animation-name: ms-fade-in;
   }
 }
+
+/* Apps escuros: barra de status e indicador de home claros. */
+.phone__screen[data-bar='light'] .status-bar {
+  color: #ffffff;
+}
+
+.phone__screen[data-bar='light'] .home-indicator {
+  background: #ffffff;
+}

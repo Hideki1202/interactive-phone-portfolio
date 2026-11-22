@@ -1,6 +1,6 @@
 import { INSTALLED_APPS } from '../state/apps';
 import { useNavigation } from '../state/navigation';
-import { DOCK_ICONS } from './DockIcons';
+import { AppGlyph } from './AppIcons';
 
 const DOCK_APPS = INSTALLED_APPS.filter((app) => app.placement === 'dock');
 
@@ -19,7 +19,7 @@ export function Dock() {
           aria-label={`Open ${app.label}`}
           onClick={() => nav.openApp(app.id)}
         >
-          {DOCK_ICONS[app.id]}
+          <AppGlyph id={app.id} size={30} />
         </button>
       ))}
     </nav>

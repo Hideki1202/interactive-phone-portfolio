@@ -1,0 +1,296 @@
+/* Estilos dos apps do dock: Browser, Messages e Music. */
+
+.bw-back,
+.ms-back,
+.mu-back {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  color: var(--accent);
+  font-size: 16px;
+}
+
+/* ---------- Browser ---------- */
+.browser-app {
+  background: #f2f2f7;
+  --accent: #1f5fd8;
+}
+
+.bw-nav,
+.mu-nav {
+  min-height: 40px;
+  display: flex;
+  align-items: center;
+}
+
+.bw-address {
+  margin: 6px 0 18px;
+  padding: 9px 14px;
+  border-radius: 12px;
+  background: rgba(118, 118, 128, 0.14);
+  text-align: center;
+  font-size: 14px;
+  color: #3c3c43;
+}
+
+.bw-title {
+  margin: 0 0 12px 4px;
+  font-size: 20px;
+}
+
+.bw-grid {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 16px 8px;
+}
+
+.bw-fav {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+  color: inherit;
+  text-decoration: none;
+}
+
+.bw-fav__tile {
+  width: 56px;
+  height: 56px;
+  display: grid;
+  place-items: center;
+  border-radius: 14px;
+  color: #ffffff;
+  font-size: 22px;
+  font-weight: 700;
+}
+
+.bw-fav__label {
+  max-width: 100%;
+  font-size: 12px;
+  text-align: center;
+}
+
+/* ---------- Messages ---------- */
+.messages-app {
+  display: flex;
+  flex-direction: column;
+  padding: 46px 0 32px;
+  background: #ffffff;
+  --accent: #1fa84a;
+}
+
+.ms-bar {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 8px 14px;
+  border-bottom: 1px solid rgba(60, 60, 67, 0.12);
+}
+
+.ms-avatar {
+  width: 34px;
+  height: 34px;
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  background: linear-gradient(135deg, #5b8fe0, #2fb59a);
+  color: #ffffff;
+  font-size: 13px;
+  font-weight: 700;
+}
+
+.ms-name {
+  font-size: 16px;
+  font-weight: 700;
+}
+
+.ms-thread {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding: 16px 14px;
+  overflow-y: auto;
+}
+
+.ms-bubble {
+  max-width: 80%;
+  margin: 0;
+  padding: 9px 13px;
+  border-radius: 18px;
+  font-size: 15px;
+  line-height: 1.35;
+  overflow-wrap: anywhere;
+}
+
+.ms-bubble--in {
+  align-self: flex-start;
+  background: #e9e9ee;
+}
+
+.ms-bubble--out {
+  align-self: flex-end;
+  background: #2f80ed;
+  color: #ffffff;
+}
+
+.ms-composer {
+  display: flex;
+  gap: 8px;
+  padding: 8px 12px;
+}
+
+.ms-composer input {
+  flex: 1;
+  min-width: 0;
+  height: 38px;
+  padding: 0 14px;
+  border: 1px solid rgba(60, 60, 67, 0.25);
+  border-radius: 19px;
+  font: inherit;
+  font-size: 15px;
+  outline: none;
+}
+
+.ms-composer button {
+  padding: 0 14px;
+  border-radius: 19px;
+  background: #2f80ed;
+  color: #ffffff;
+  font-weight: 700;
+}
+
+.ms-composer button:disabled {
+  opacity: 0.4;
+  cursor: default;
+}
+
+/* ---------- Music ---------- */
+.music-app {
+  background: linear-gradient(180deg, #1c2a3a 0%, #0b0b0d 42%);
+  color: #ffffff;
+  --accent: #1fd15a;
+}
+
+.mu-cover {
+  width: 150px;
+  height: 150px;
+  margin: 4px auto 14px;
+  border-radius: 8px;
+  box-shadow: 0 10px 28px rgba(0, 0, 0, 0.45);
+}
+
+.mu-title {
+  margin: 0;
+  font-size: 24px;
+  font-weight: 800;
+}
+
+.mu-sub {
+  margin: 2px 0 14px;
+  font-size: 13px;
+  color: #b3b3b8;
+}
+
+.mu-player {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.mu-player__info {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  min-width: 0;
+}
+
+.mu-player__info span {
+  font-size: 13px;
+  color: #b3b3b8;
+}
+
+.mu-play {
+  flex: none;
+  width: 48px;
+  height: 48px;
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  background: #1fd15a;
+  color: #0b0b0d;
+}
+
+.mu-progress {
+  height: 4px;
+  margin: 12px 0 16px;
+  border-radius: 2px;
+  background: rgba(255, 255, 255, 0.2);
+  overflow: hidden;
+}
+
+.mu-progress__bar {
+  display: block;
+  width: 0;
+  height: 100%;
+  background: #ffffff;
+}
+
+.mu-progress__bar--run {
+  animation: mu-progress 30s linear forwards;
+}
+
+@keyframes mu-progress {
+  to {
+    width: 100%;
+  }
+}
+
+.mu-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.mu-track {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 9px 4px;
+  text-align: left;
+}
+
+.mu-track__n {
+  width: 18px;
+  text-align: center;
+  font-size: 14px;
+  color: #b3b3b8;
+}
+
+.mu-track__text {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  min-width: 0;
+}
+
+.mu-track__artist {
+  font-size: 12px;
+  color: #b3b3b8;
+}
+
+.mu-track--on .mu-track__title,
+.mu-track--on .mu-track__n {
+  color: #1fd15a;
+}
+
+.mu-note {
+  margin: 14px 4px 0;
+  font-size: 12px;
+  color: #8a8a92;
+}

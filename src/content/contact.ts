@@ -1,4 +1,5 @@
 /** Perfil e links de contato exibidos no app Contacts e no Notes. */
+export const REPO_URL = 'https://github.com/Hideki1202/interactive-phone-portfolio';
 export const LINKEDIN_URL = 'https://www.linkedin.com/in/matheus-hideki-oshiro-ueno/';
 
 /**

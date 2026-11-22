@@ -20,6 +20,11 @@ export function PhoneShell({ children }: PhoneShellProps) {
   const { state } = useAppStore();
   const nav = useNavigation();
   const { motion, activeApp } = state;
+  // Apps de fundo escuro pedem barra de status e indicador claros.
+  const darkApp =
+    activeApp === 'music' ||
+    activeApp === 'projtok' ||
+    (activeApp === 'instame' && !!state.instameView?.startsWith('h:'));
 
   // Teclado: Escape volta um passo, como o gesto lateral.
   useEffect(() => {
@@ -32,7 +37,7 @@ export function PhoneShell({ children }: PhoneShellProps) {
 
   return (
     <div className="phone">
-      <div className="phone__screen">
+      <div className="phone__screen" data-bar={darkApp ? 'light' : undefined}>
         <Wallpaper />
         <div className="phone__island" aria-hidden="true">
           <span className="phone__camera" />

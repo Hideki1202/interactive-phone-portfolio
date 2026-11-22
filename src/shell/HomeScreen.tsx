@@ -1,4 +1,5 @@
 import { INSTALLED_APPS, type AppId } from '../state/apps';
+import { AppGlyph } from './AppIcons';
 
 interface HomeScreenProps {
   onOpenApp: (id: AppId) => void;
@@ -16,7 +17,7 @@ export function HomeScreen({ onOpenApp }: HomeScreenProps) {
             onClick={() => onOpenApp(app.id)}
           >
             <span className="app-icon__tile" style={{ background: app.color }} aria-hidden="true">
-              {app.label.charAt(0)}
+              <AppGlyph id={app.id} size={34} />
             </span>
             <span className="app-icon__label">{app.label}</span>
           </button>
