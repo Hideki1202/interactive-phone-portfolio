@@ -146,3 +146,27 @@ button:focus-visible {
   overflow: auto;
   padding: 16px;
 }
+
+/* Transição curta entre home e app. Desativada com movimento reduzido. */
+@keyframes screen-enter {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+.app-host,
+.home-grid {
+  animation: screen-enter 180ms ease-out;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .app-host,
+  .home-grid {
+    animation: none;
+  }
+}
