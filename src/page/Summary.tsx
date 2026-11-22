@@ -67,6 +67,19 @@ export function Summary() {
               );
             })}
           </ol>
+
+          <h3 className="t-headline timeline-title">Timeline</h3>
+          <ol className="experience">
+            {experience.map((e) => (
+              <li key={e.id} className="experience__item">
+                <h4 className="t-headline">
+                  {e.organization} · {e.role}
+                </h4>
+                {e.period && <p className="t-secondary">{e.period}</p>}
+                <p>{e.summary}</p>
+              </li>
+            ))}
+          </ol>
         </section>
       </div>
 

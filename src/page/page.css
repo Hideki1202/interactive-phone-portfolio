@@ -568,3 +568,8 @@
     grid-column: span 4;
   }
 }
+
+/* Linha do tempo logo abaixo do mosaico: a mesma experiência, em leitura linear. */
+.timeline-title {
+  margin: 48px 0 8px;
+}
