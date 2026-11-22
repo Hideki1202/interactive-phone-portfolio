@@ -6,7 +6,6 @@ import { CursorBall } from './CursorBall';
 
 interface PhoneShellProps {
   children: ReactNode;
-  onContactsClick?: () => void;
 }
 
 /**
@@ -14,7 +13,7 @@ interface PhoneShellProps {
  * dock fixo e bolinha que segue o ponteiro (só com ponteiro fino).
  * A exibição da moldura (desktop x mobile) é tratada em shell.css.
  */
-export function PhoneShell({ children, onContactsClick }: PhoneShellProps) {
+export function PhoneShell({ children }: PhoneShellProps) {
   return (
     <div className="phone">
       <div className="phone__screen">
@@ -24,7 +23,7 @@ export function PhoneShell({ children, onContactsClick }: PhoneShellProps) {
         </div>
         <StatusBar />
         <div className="screen-content">{children}</div>
-        <Dock onContactsClick={onContactsClick} />
+        <Dock />
         <CursorBall />
       </div>
     </div>

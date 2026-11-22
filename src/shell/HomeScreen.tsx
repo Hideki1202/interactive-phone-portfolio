@@ -7,7 +7,7 @@ interface HomeScreenProps {
 export function HomeScreen({ onOpenApp }: HomeScreenProps) {
   return (
     <ul className="home-grid" aria-label="Aplicativos">
-      {INSTALLED_APPS.map((app) => (
+      {INSTALLED_APPS.filter((app) => app.placement === 'home').map((app) => (
         <li key={app.id}>
           <button
             type="button"

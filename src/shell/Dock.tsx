@@ -1,22 +1,28 @@
-import type { ReactNode } from 'react';
+import { useAppStore } from '../state/appStore';
+import { INSTALLED_APPS } from '../state/apps';
+import { DOCK_ICONS } from './DockIcons';
 
-interface DockProps {
-  onContactsClick?: () => void;
-  children?: ReactNode;
-}
+const DOCK_APPS = INSTALLED_APPS.filter((app) => app.placement === 'dock');
 
-export function Dock({ onContactsClick, children }: DockProps) {
+/** Dock fixo com os quatro apps de acesso rápido. */
+export function Dock() {
+  const { state, dispatch } = useAppStore();
+
   return (
     <nav className="dock" aria-label="Acesso rápido">
-      {children}
-      <button
-        type="button"
-        className="dock__button"
-        aria-label="Contatos"
-        onClick={onContactsClick}
-      >
-        Contatos
-      </button>
+      {DOCK_APPS.map((app) => (
+        <button
+          key={app.id}
+          type="button"
+          className="dock__button"
+          style={{ background: app.color }}
+          aria-label={`Abrir ${app.label}`}
+          aria-current={state.activeApp === app.id ? 'page' : undefined}
+          onClick={() => dispatch({ type: 'open', id: app.id })}
+        >
+          {DOCK_ICONS[app.id]}
+        </button>
+      ))}
     </nav>
   );
 }

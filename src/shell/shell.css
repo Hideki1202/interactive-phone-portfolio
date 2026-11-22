@@ -379,3 +379,27 @@ body {
 .phone__screen:has(button:hover) .cursor-ball::after {
   scale: 1.6;
 }
+
+/* Dock com os quatro apps: ícones em blocos arredondados. */
+.dock {
+  justify-content: space-around;
+  padding: 10px 14px;
+}
+
+.dock__button {
+  width: 56px;
+  height: 56px;
+  min-height: 0;
+  padding: 0;
+  display: grid;
+  place-items: center;
+  border-radius: 15px;
+  box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.25);
+}
+
+/* Desktop: o aparelho nunca passa da altura da janela (sem rolagem vertical). */
+@media (min-width: 768px) and (pointer: fine) {
+  .phone {
+    height: min(var(--phone-height), calc(100dvh - 64px));
+  }
+}
