@@ -39,6 +39,17 @@ export function CommentsScreen({ project }: { project: Project }) {
               <p className="pc-text">
                 <strong>{comment.title}.</strong> {comment.text}
               </p>
+              {comment.links && comment.links.length > 0 && (
+                <ul className="pc-links">
+                  {comment.links.map((link) => (
+                    <li key={link.url}>
+                      <a href={link.url} target="_blank" rel="noopener noreferrer">
+                        {link.label}
+                      </a>
+                    </li>
+                  ))}
+                </ul>
+              )}
             </div>
           </li>
         ))}

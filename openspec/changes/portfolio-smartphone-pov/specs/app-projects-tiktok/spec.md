@@ -103,6 +103,10 @@ A descrição do card SHALL aparecer limitada a duas linhas, com um link "Read m
 - **THEN** a seção de comentários abre com uma animação de deslizar
 - **AND** exibe o nome do projeto, o número de comentários e cada texto do autor com o selo "Author"
 
+#### Scenario: Links em um comentário
+- **WHEN** um comentário tem links
+- **THEN** os links aparecem abaixo do texto e abrem em uma nova aba com `rel="noopener noreferrer"`
+
 #### Scenario: Voltar ao feed
 - **WHEN** o visitante aciona voltar na seção de comentários
 - **THEN** o feed volta no mesmo projeto em que estava

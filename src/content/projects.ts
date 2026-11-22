@@ -25,6 +25,8 @@ export interface ProjectComment {
   /** Título curto em destaque no início do comentário. */
   title: string;
   text: string;
+  /** Links opcionais exibidos abaixo do texto (abrem em nova aba). */
+  links?: { label: string; url: string }[];
 }
 
 export interface Project {
@@ -87,22 +89,29 @@ export const PROJECTS: readonly Project[] = [
       { src: mediaUrl('kronos-calendar.png'), alt: 'Kronos mobile attendance calendar' },
       { src: mediaUrl('kronos-web-tasks.png'), alt: 'Kronos web board to manage tasks' },
     ],
+    repoUrl: 'https://github.com/Systems-Kronos/kronos-app-mobile',
     comments: [
       {
         title: 'What it is',
-        text: 'Kronos is a task management platform. On mobile, each person sees their daily progress and the tasks to do, with priority, assignment date and estimated time, and can see which tasks were reallocated. A banner lets them report an absence for the day.',
+        text: 'Kronos is a task management platform for teams. It was a group project, and the work is split across several repositories: the Android app, the web platform, REST APIs, a chatbot, and data analysis and BI work. The goal is to help employees and managers distribute and follow tasks without depending on direct contact, even when someone is absent.',
+        links: [{ label: 'Systems-Kronos on GitHub', url: 'https://github.com/Systems-Kronos' }],
       },
       {
-        title: 'Attendance calendar',
-        text: 'A monthly calendar shows presence and absence days. A "Today" card asks whether you will be present and has a field for a short justification.',
+        title: 'My part: the mobile app',
+        text: 'I built the Android app that employees use every day. It is written in Java with Android Studio and talks to the REST APIs through Retrofit and OkHttp. The stack also includes AndroidX Navigation and RecyclerView, WorkManager, and MPAndroidChart for the monthly progress chart. The repository is public under the MIT license.',
+        links: [{ label: 'kronos-app-mobile repository', url: 'https://github.com/Systems-Kronos/kronos-app-mobile' }],
       },
       {
-        title: 'Web board',
-        text: 'On the web, managers get a task board with monthly counters (completed, in progress, pending and canceled), a search field and columns by status. Each card shows the assignee, priority and status.',
+        title: 'What the app does',
+        text: 'Employees log in (with password recovery by SMS) and see their daily progress and the tasks to do, with priority, assignment date and estimated time, and which ones were reallocated. They can report a problem in a task, schedule an absence with a short justification in an attendance calendar, follow a monthly progress chart, receive notifications, and ask a chatbot about the app.',
       },
       {
-        title: 'My role and challenges',
-        text: 'Sample text: add your role, the team, the challenges you faced and what you learned from this project.',
+        title: 'The web side',
+        text: 'Managers use the web platform: a task board with monthly counters (completed, in progress, pending and canceled), a search field and columns by status, where each card shows the assignee, priority and status. That part was handled by other people on the team.',
+      },
+      {
+        title: 'Before the code: discovery',
+        text: 'We started with value proposition canvases for two audiences. For employees, the product is an app to see assigned tasks, register absences with a justification, have tasks reallocated automatically and report problems. The main obstacles we mapped were resistance to adopting a new app and limited smartphone or internet access in some areas of the company. For managers, the focus is creating and assigning tasks, presence and progress statistics, and reliable data to decide. The main risk for both is wrong presence or progress data hurting trust in the system.',
       },
     ],
     gradient: 'linear-gradient(160deg, #2b0a52 0%, #e1b04a 100%)',
