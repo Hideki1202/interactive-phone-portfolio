@@ -7,6 +7,7 @@
  * (`image`) e em cada post (`images`, com várias fotos por post). Fotos fora da proporção
  * do espaço aparecem inteiras, com fundo sólido. Ex.: `images: [{ src: mediaUrl('foto.jpg'), alt: 'Descrição' }]`.
  */
+import { CAREER, careerSlideText } from './career';
 import { mediaUrl, type Photo } from './media';
 
 export interface InstaProfile {
@@ -70,30 +71,11 @@ export const HIGHLIGHTS: readonly Highlight[] = [
     id: "career",
     label: "Career",
     gradient: "linear-gradient(135deg, #2fb59a, #1f8a5b)",
-    slides: [
-      {
-        title: "PicPay · Ecosystem & Audiences",
-        text: "Jan 2026 to now. I build features for the PicPay app in the non-financial services ecosystem with React Native, such as travel, cinema, experiences and delivery.",
-        image: { src: mediaUrl("trabalho.jpeg"), alt: "A group of people sitting in front of the PicPay logo at the PicPay office" },
-      },
-      {
-        title: "PicPay · Internal Systems",
-        text: "Sep 2024 to Jan 2026. I built internal applications with Angular and TypeScript on the front end and NestJS on the back end, including business continuity management, internal tools for the team and systems related to anti-money laundering.",
-      },
-      {
-        title: "Athena · thesis project",
-        text: "An internal platform to manage the learning paths, assessments and questions used to grant access licenses to data platforms. Angular on the front end, a NestJS BFF layer and FastAPI services.",
-      },
-      {
-        title: "Travel Hub",
-        text: "I developed features of the Travel Hub integrated into PicPay's Shop, working with React Native on the mobile experience of accessing travel services inside the app.",
-      },
-      {
-        title: "Gazeta · volunteer designer",
-        text: "Apr 2024 to Dec 2025. I used Figma to lay out the monthly editions of the school gazette, organizing the articles and the visual hierarchy of the content.",
-        image: { src: mediaUrl("trabalho.png"), alt: "A Figma file with the covers designed for the school Gazeta videos" },
-      },
-    ],
+    slides: CAREER.map((e) => ({
+      title: e.slideTitle,
+      text: careerSlideText(e),
+      ...(e.image ? { image: e.image } : {}),
+    })),
   },
   {
     id: "setup",

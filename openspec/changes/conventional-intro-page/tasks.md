@@ -8,7 +8,7 @@
 
 ## 2. Dados compartilhados
 
-- [ ] 2.1 Extrair a experiência para `src/content/career.ts` (organização, cargo, período, resumo) e fazer o destaque Career do InstaMe montar seus slides a partir dele. Verificar: teste unitário dos dados e conferência no navegador de que os slides continuam iguais.
+- [x] 2.1 Extrair a experiência para `src/content/career.ts` (organização, cargo, período, resumo) e fazer o destaque Career do InstaMe montar seus slides a partir dele. Verificar: teste unitário dos dados e conferência no navegador de que os slides continuam iguais.
 - [ ] 2.2 Criar os seletores do resumo em `src/content/summary.ts`, que montam About, Experience, Projects, Skills e Contact a partir de `contact.ts`, `career.ts`, `projects.ts` e `skills.ts`. Verificar: testes unitários confirmando que alterar um dado de origem altera o resumo.
 
 ## 3. Hero
