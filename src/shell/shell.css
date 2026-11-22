@@ -263,3 +263,81 @@ body {
   transition: opacity 150ms ease-out;
   will-change: transform;
 }
+
+/* Barra de status: hora à esquerda, ícones à direita, ilha no centro. */
+.status-bar {
+  padding: 14px 26px 6px;
+  font-size: 15px;
+  font-weight: 600;
+  letter-spacing: 0.01em;
+}
+
+.status-bar__icons {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+/* Ilha com câmera frontal. */
+.phone__island {
+  position: absolute;
+  top: 10px;
+  left: 50%;
+  width: 92px;
+  height: 26px;
+  transform: translateX(-50%);
+  border-radius: 13px;
+  background: #050507;
+  z-index: 4;
+  pointer-events: none;
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  padding-right: 9px;
+}
+
+.phone__camera {
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background: radial-gradient(circle at 35% 35%, #3a4a7a 0%, #10162b 55%, #05070f 100%);
+  box-shadow: 0 0 0 1.5px #12121a;
+}
+
+/* Moldura do aparelho: só no desktop. */
+@media (min-width: 768px) and (pointer: fine) {
+  .phone {
+    box-shadow:
+      0 0 0 3px #3a3a42,
+      0 0 0 11px #0b0b0e,
+      0 30px 80px rgba(0, 0, 0, 0.55);
+  }
+}
+
+/* Mobile real: sem moldura, ilha nem barra de status falsa. */
+@media (max-width: 767px), (pointer: coarse) {
+  .phone__island,
+  .status-bar {
+    display: none;
+  }
+}
+
+/* Dock flutuante sobre o wallpaper, como em um smartphone. */
+.dock {
+  position: absolute;
+  left: 12px;
+  right: 12px;
+  bottom: 12px;
+  padding: 8px 12px;
+  border-radius: 26px;
+  border-top: 0;
+  background: rgba(255, 255, 255, 0.35);
+  -webkit-backdrop-filter: blur(16px);
+  backdrop-filter: blur(16px);
+  box-shadow: 0 0 0 1px rgba(255, 255, 255, 0.4);
+}
+
+.screen-content {
+  padding-bottom: 84px;
+  box-sizing: border-box;
+}

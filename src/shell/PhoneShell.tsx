@@ -19,11 +19,14 @@ export function PhoneShell({ children, onContactsClick }: PhoneShellProps) {
     <div className="phone">
       <div className="phone__screen">
         <Wallpaper />
+        <div className="phone__island" aria-hidden="true">
+          <span className="phone__camera" />
+        </div>
         <StatusBar />
         <div className="screen-content">{children}</div>
+        <Dock onContactsClick={onContactsClick} />
         <CursorBall />
       </div>
-      <Dock onContactsClick={onContactsClick} />
     </div>
   );
 }
