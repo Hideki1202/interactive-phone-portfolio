@@ -46,7 +46,7 @@ Ainda a criar: `scene/` (cena POV). Os apps `projtok`, `techzap`, `instame` e `c
 | Entidade | Campos principais |
 |---|---|
 | `Project` | `id`, `title`, `problem`, `solution`, `image` (capa), `repoUrl`, `liveUrl`, `tags[]` |
-| `Skill` | `id`, `name`, `category`, `level` (1–5), `summary`, `dailyUse`, `projectIds[]` |
+| `Skill` | `id`, `name`, `category`, `summary`, `messages[]`, `photo` (símbolo da tecnologia) |
 | `Highlight` | `id`, `label`, `cover`, `items[]` |
 | `Post` | `id`, `image`, `caption`, `date`, `type` |
 | `Profile` | `name`, `bio`, `currentRole`, `desiredRole`, `location` |

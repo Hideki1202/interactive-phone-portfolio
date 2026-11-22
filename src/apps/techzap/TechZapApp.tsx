@@ -78,9 +78,7 @@ function ChatList() {
                 <span className="tz-row__name">{skill.name}</span>
                 <span className="tz-row__preview">{skill.summary}</span>
               </span>
-              <span className="tz-row__level" aria-label={`Level ${skill.level} of 5`}>
-                {skill.level}/5
-              </span>
+              <span className="tz-row__level">{SKILL_CATEGORIES.find((c) => c.id === skill.category)?.label}</span>
             </button>
           </li>
         ))}

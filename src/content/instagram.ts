@@ -134,17 +134,7 @@ export interface Post {
 }
 
 export const POSTS: readonly Post[] = [
-  {
-    id: 'pets',
-    type: 'pets',
-    date: 'Nov 2026',
-    caption: 'Meet Ozzy and Fred, my two dogs. A little human touch behind all the code.',
-    images: [
-      { src: mediaUrl('ozzyandfred (1).jpeg'), alt: 'Two shih tzu dogs, one black and white and one brown and white with a small red bow, looking at the camera' },
-      { src: mediaUrl('ozzyandfred (2).jpeg'), alt: 'Two shih tzu dogs sitting side by side on a tiled step next to a blue wall' },
-    ],
-    gradient: 'linear-gradient(160deg, #8a5a2b, #f2c94c)',
-  },
+
   {
     id: 'work',
     type: 'work',
@@ -202,40 +192,16 @@ export const POSTS: readonly Post[] = [
     ],
     gradient: 'linear-gradient(160deg, #1d6b4a, #f2c94c)',
   },
-  {
-    id: 'launch',
-    type: 'milestone',
+    {
+    id: 'pets',
+    type: 'pets',
     date: 'Nov 2026',
-    caption: 'Started building this interactive phone portfolio. Every app is a section of my story.',
-    images: [{ src: mediaUrl('portfolio.svg'), alt: 'Illustration of the home screen of this interactive phone portfolio' }],
-    gradient: 'linear-gradient(160deg, #1f3c88, #2fb59a)',
+    caption: 'Meet Ozzy and Fred, my two dogs. A little human touch behind all the code.',
+    images: [
+      { src: mediaUrl('ozzyandfred (1).jpeg'), alt: 'Two shih tzu dogs, one black and white and one brown and white with a small red bow, looking at the camera' },
+      { src: mediaUrl('ozzyandfred (2).jpeg'), alt: 'Two shih tzu dogs sitting side by side on a tiled step next to a blue wall' },
+    ],
+    gradient: 'linear-gradient(160deg, #8a5a2b, #f2c94c)',
   },
-  {
-    id: 'behind',
-    type: 'behind the scenes',
-    date: 'Nov 2026',
-    caption: 'Behind the scenes: swipe gestures, transitions and a cursor ball that follows the pointer.',
-    gradient: 'linear-gradient(160deg, #3b1f6b, #d9467a)',
-  },
-  {
-    id: 'cert',
-    type: 'certificate',
-    date: 'Sample',
-    caption: 'Sample post. Replace it with a real certificate and tell the story behind it.',
-    gradient: 'linear-gradient(160deg, #0f4c5c, #f08a24)',
-  },
-  {
-    id: 'milestone-2',
-    type: 'milestone',
-    date: 'Sample',
-    caption: 'Sample post. Replace it with a career milestone and what you learned.',
-    gradient: 'linear-gradient(160deg, #1d6b4a, #9ff0dc)',
-  },
-  {
-    id: 'behind-2',
-    type: 'behind the scenes',
-    date: 'Sample',
-    caption: 'Sample post. Show how you work: sketches, boards, tests.',
-    gradient: 'linear-gradient(160deg, #7a2a3b, #f08a24)',
-  },
+  
 ];
