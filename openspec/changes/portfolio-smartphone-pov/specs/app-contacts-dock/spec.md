@@ -1,40 +1,49 @@
-# Capacidade: app-contacts-dock (Contatos)
+# Capacidade: app-contacts-dock (Contacts)
 
 ## ADDED Requirements
 
-### Requirement: Links diretos de contato
-O sistema SHALL oferecer links para LinkedIn e GitHub, abrindo em nova aba.
+### Requirement: Abre no cartão de contato do autor
+O app Contacts, aberto pelo dock, SHALL exibir direto o cartão de contato do próprio autor, com avatar, nome e cargo, em inglês.
 
-#### Scenario: Abrir LinkedIn
-- **WHEN** o visitante toca em "LinkedIn"
-- **THEN** o perfil é aberto em nova aba com `rel="noopener noreferrer"`
+#### Scenario: Abrir o Contacts
+- **WHEN** o visitante toca no ícone do Contacts no dock
+- **THEN** o cartão de contato do autor é exibido, sem tela de lista intermediária
 
-### Requirement: E-mail com um clique
-O sistema SHALL oferecer ação de e-mail que abre o cliente de e-mail com destinatário definido.
+### Requirement: Barra de ações abaixo do nome
+O cartão SHALL exibir, logo abaixo do nome e do cargo, uma barra de ícones de ação para e-mail, LinkedIn e GitHub.
 
-#### Scenario: Enviar e-mail
-- **WHEN** o visitante toca em "E-mail"
-- **THEN** é aberto um link `mailto:` com o endereço de contato
+#### Scenario: Ícone de e-mail
+- **WHEN** o visitante toca em "mail"
+- **THEN** o cliente de e-mail abre por um link `mailto:` com o endereço de contato e um assunto padrão
 
-### Requirement: Formulário de contato rápido
-O sistema SHALL oferecer formulário com nome, e-mail e mensagem, enviado por serviço externo sem backend próprio.
+#### Scenario: Ícones de LinkedIn e GitHub
+- **WHEN** o visitante toca em "linkedin" ou "github"
+- **THEN** o perfil correspondente abre em uma nova aba com `rel="noopener noreferrer"`
 
-#### Scenario: Envio com sucesso
-- **WHEN** o visitante preenche nome, e-mail válido e mensagem e envia
-- **THEN** o sistema exibe confirmação de envio
+### Requirement: Cartões de informação
+O cartão SHALL exibir o e-mail, o LinkedIn e o GitHub como cartões com rótulo e valor clicáveis, uma seção "Notes" e um link "Send Message" que abre o e-mail.
 
-#### Scenario: Falha no serviço
-- **WHEN** o envio falha
-- **THEN** o sistema exibe a mensagem de erro
-- **AND** oferece a alternativa de enviar pelo cliente de e-mail (`mailto:`) com os campos preenchidos
+#### Scenario: Link "Send Message"
+- **WHEN** o visitante toca em "Send Message"
+- **THEN** o cliente de e-mail abre por um link `mailto:`
 
-#### Scenario: Validação
-- **WHEN** o e-mail é inválido ou a mensagem está vazia
-- **THEN** o envio não é feito e o campo com erro recebe foco
+### Requirement: Contato apenas por mailto
+O sistema SHALL oferecer contato somente por links, incluindo `mailto:`, sem formulário nem serviço de terceiros.
 
-### Requirement: Dados pessoais mínimos
-O formulário SHALL coletar somente nome, e-mail e mensagem, sem campos opcionais de dados pessoais.
+#### Scenario: Sem formulário
+- **WHEN** o cartão de contato é exibido
+- **THEN** não há campos de digitação nem envio de dados a serviços externos
 
-#### Scenario: Campos do formulário
-- **WHEN** o formulário é exibido
-- **THEN** somente os três campos definidos são apresentados
+### Requirement: E-mail fora do repositório
+O endereço de e-mail e o link do GitHub SHALL vir de variáveis de ambiente de build, de modo que o e-mail real não fique versionado no repositório.
+
+#### Scenario: Variáveis ausentes
+- **WHEN** as variáveis de ambiente não estão definidas
+- **THEN** o cartão exibe valores de exemplo em vez de falhar
+
+### Requirement: Voltar para a home
+O botão "Home" e os gestos de voltar SHALL levar o visitante à tela inicial.
+
+#### Scenario: Voltar
+- **WHEN** o visitante aciona "Home" ou o gesto de voltar no Contacts
+- **THEN** a tela inicial é exibida

@@ -31,7 +31,7 @@
 - [ ] 4.1 **ProjTok**: feed vertical com snap scroll, card de projeto com vídeo/animação, legenda, tags e links
 - [ ] 4.2 **TechZap**: lista de contatos (tecnologias), filtro por categoria, tela de conversa com roteiro objetivo
 - [ ] 4.3 **InstaMe**: bio, destaques por tema, grade de publicações e visualização de post com legenda
-- [ ] 4.4 **Contacts (dock)**: links de LinkedIn e GitHub, botão de e-mail e formulário de contato
+- [x] 4.4 **Contacts (dock)**: cartão de contato do autor com barra de ícones (mail, linkedin, github), cartões de informação e `mailto:`
 - [x] 4.5 **Files e Notes**: Browse, listagem única, `resume.pdf` (baixa e abre em nova aba), arquivos `.txt` abrindo no Notes, tudo em inglês
 
 ## 5. Layout responsivo (`responsive-layout`)
@@ -56,8 +56,8 @@
 
 ## 8. Contato e publicação
 
-- [ ] 8.1 Integrar serviço de formulário com chave pública por variável de ambiente
-- [ ] 8.2 Implementar fallback `mailto:` quando o formulário falhar
+- [ ] 8.1 Definir `VITE_CONTACT_EMAIL` e `VITE_GITHUB_URL` no ambiente de build (veja `.env.example`)
+- [ ] 8.2 Revisar o cargo e o texto de Notes do cartão em `src/content/contact.ts`
 - [ ] 8.3 Configurar build estático e publicar em hospedagem estática
 - [ ] 8.4 Testar links externos (GitHub, LinkedIn, repositórios e demos) após o deploy
 

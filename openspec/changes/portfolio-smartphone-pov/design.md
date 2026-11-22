@@ -26,13 +26,14 @@ src/
   apps/
     files/        # FilesApp (Browse e listagem) e filesData
     notes/        # NotesApp
+    contacts/     # ContactsApp (cartão de contato)
     PlaceholderApp.tsx   # usado pelos apps ainda não implementados
   state/          # appStore (reducer), apps (definição dos apps), navigation (hook)
 public/
   cv/resume.pdf   # placeholder; substituir pelo currículo real
 ```
 
-Ainda a criar: `apps/projtok`, `apps/techzap`, `apps/instame`, `apps/contacts`, `scene/` (cena POV) e `content/`.
+Ainda a criar: `apps/projtok`, `apps/techzap`, `apps/instame`, `scene/` (cena POV) e os demais arquivos de `content/` (hoje só existe `content/contact.ts`).
 
 ### 3. Modelo de conteúdo (planejado)
 
@@ -96,10 +97,11 @@ No Files, o conteúdo já existe em `apps/files/filesData.ts`: locais, arquivos 
 
 - Nomes e cores inspirados nos apps originais, mas com logotipos, ícones e tipografia próprios. Nenhum asset oficial é copiado.
 
-### 11. Formulário de contato (planejado)
+### 11. App Contacts
 
-- Preferência: serviço de formulário sem backend (ex.: Formspree ou Web3Forms) com chave pública em variável de ambiente.
-- Fallback: `mailto:` com assunto e corpo pré-preenchidos.
+- Abre direto no cartão de contato do autor (avatar com iniciais, nome, cargo), com uma barra de ícones abaixo do nome (mail, linkedin, github) e cartões de informação.
+- Contato somente por links: `mailto:` com assunto padrão. Não há formulário nem serviço de terceiros.
+- O e-mail e o GitHub vêm de `VITE_CONTACT_EMAIL` e `VITE_GITHUB_URL` (arquivo `.env.local`, ignorado pelo git), para que o e-mail real não fique no repositório. Sem as variáveis, aparecem valores de exemplo. Os demais textos ficam em `src/content/contact.ts`.
 
 ## Riscos
 
