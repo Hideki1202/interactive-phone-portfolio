@@ -1,28 +1,28 @@
 /*
  * Página convencional em volta do celular (change conventional-intro-page).
- * Tokens de cor com papéis fixos; contrastes verificados em tokens.test.ts.
+ * Visual limpo, neutro, sem degradês. Contrastes verificados em tokens.test.ts.
  */
 :root {
-  --p-surface: #eef3f8;
-  --p-raised: #ffffff;
-  --p-content: #0b1b2b;
-  --p-content-secondary: #44566a;
-  --p-accent: #1a4fb8;
+  --p-surface: #ffffff;
+  --p-raised: #f5f5f7;
+  --p-content: #1d1d1f;
+  --p-content-secondary: #6e6e73;
+  --p-accent: #0066cc;
   --p-on-accent: #ffffff;
   --p-signal: #c62f35;
-  --p-border: #7c8ca0;
+  --p-border: #86868b;
 }
 
 @media (prefers-color-scheme: dark) {
   :root {
-    --p-surface: #0b1220;
-    --p-raised: #151e31;
-    --p-content: #eaf0f8;
-    --p-content-secondary: #a9b7ca;
-    --p-accent: #7fb0ff;
-    --p-on-accent: #0b1220;
-    --p-signal: #ff7a80;
-    --p-border: #5e6f86;
+    --p-surface: #000000;
+    --p-raised: #1d1d1f;
+    --p-content: #f5f5f7;
+    --p-content-secondary: #a1a1a6;
+    --p-accent: #2997ff;
+    --p-on-accent: #000000;
+    --p-signal: #ff6961;
+    --p-border: #6e6e73;
   }
 }
 
@@ -30,20 +30,20 @@
 @media (prefers-contrast: more) {
   :root {
     --p-content-secondary: var(--p-content);
-    --p-border: #4a5a70;
+    --p-border: #4a4a4f;
   }
 }
 
 @media (prefers-contrast: more) and (prefers-color-scheme: dark) {
   :root {
-    --p-border: #a9b7ca;
+    --p-border: #a1a1a6;
   }
 }
 
 /* Papéis tipográficos, em rem para crescer com a configuração do navegador. */
 :root {
   --t-display: clamp(2.5rem, 1.6rem + 4.4vw, 4.5rem);
-  --t-title: clamp(1.75rem, 1.5rem + 1vw, 2.125rem);
+  --t-title: clamp(1.75rem, 1.5rem + 1vw, 2.5rem);
   --t-headline: 1.25rem;
   --t-body: 1.0625rem;
   --t-secondary: 0.9375rem;
@@ -60,9 +60,9 @@
 
 .t-display {
   font-size: var(--t-display);
-  font-weight: 800;
+  font-weight: 700;
   line-height: 1.04;
-  letter-spacing: -0.02em;
+  letter-spacing: -0.03em;
   margin: 0;
 }
 
@@ -70,6 +70,7 @@
   font-size: var(--t-title);
   font-weight: 700;
   line-height: 1.15;
+  letter-spacing: -0.02em;
   margin: 0;
 }
 
@@ -100,76 +101,65 @@
   }
 }
 
-/* Hero */
+/* Hero: centralizado, só texto e dois botões. */
 .hero {
-  position: relative;
   min-height: 100dvh;
   display: flex;
-  overflow: hidden;
+  background: var(--p-surface);
 }
 
 .hero__inner {
-  position: relative;
-  z-index: 1;
   display: flex;
   flex-direction: column;
+  align-items: center;
   justify-content: center;
-  gap: 16px;
+  text-align: center;
+  gap: 12px;
   padding: 48px 24px;
   width: 100%;
-  max-width: 72rem;
+  max-width: 56rem;
   margin: 0 auto;
-}
-
-/* Formas de vidro do papel de parede, saindo do canto onde o celular nasce. */
-.hero__art {
-  position: absolute;
-  right: 0;
-  bottom: 0;
-  width: min(100%, 70vh);
-  height: 85%;
-  opacity: 0.4;
-  pointer-events: none;
-  -webkit-mask-image: linear-gradient(to top left, #000 45%, transparent 95%);
-  mask-image: linear-gradient(to top left, #000 45%, transparent 95%);
 }
 
 .hero__subtitle {
   margin: 0;
+  font-size: clamp(1.25rem, 1.1rem + 0.8vw, 1.75rem);
+  font-weight: 600;
 }
 
 .hero__line {
   max-width: 34rem;
   margin: 0;
+  color: var(--p-content-secondary);
 }
 
 .hero__actions {
   display: flex;
   flex-wrap: wrap;
+  justify-content: center;
   gap: 12px;
-  margin-top: 8px;
+  margin-top: 16px;
 }
 
-/* Botões */
+/* Botões em pílula */
 .btn {
   display: inline-flex;
   align-items: center;
   justify-content: center;
   min-height: 48px;
   min-width: 44px;
-  padding: 0 24px;
-  border-radius: 14px;
-  border: 2px solid var(--p-border);
+  padding: 0 28px;
+  border-radius: 980px;
+  border: 1px solid var(--p-accent);
   font: inherit;
-  font-weight: 600;
+  font-weight: 500;
   text-decoration: none;
-  color: var(--p-content);
-  background: var(--p-raised);
+  color: var(--p-accent);
+  background: transparent;
 }
 
 .btn--primary {
   background: var(--p-accent);
-  border-color: var(--p-accent);
   color: var(--p-on-accent);
 }
 
@@ -187,7 +177,7 @@
   left: 8px;
   z-index: 10;
   padding: 12px 16px;
-  border-radius: 10px;
+  border-radius: 980px;
   background: var(--p-raised);
   color: var(--p-content);
   font-weight: 600;
@@ -198,7 +188,7 @@
   transform: none;
 }
 
-/* Seção do celular: o aparelho fica centralizado e a seção ocupa a tela. */
+/* Seção do celular: o aparelho fica centralizado sobre cinza claro. */
 .phone-section {
   min-height: 100dvh;
   display: flex;
@@ -207,6 +197,7 @@
   justify-content: center;
   gap: 12px;
   padding: 24px 0;
+  background: var(--p-raised);
   outline: none;
 }
 
@@ -218,9 +209,8 @@
   min-height: 44px;
   min-width: 44px;
   padding: 0 16px;
-  border-radius: 12px;
   color: var(--p-accent);
-  font-weight: 600;
+  font-weight: 500;
   text-decoration: none;
 }
 
@@ -245,8 +235,7 @@
 
   .phone-section__summary {
     width: 100%;
-    border-radius: 0;
-    background: var(--p-surface);
+    background: var(--p-raised);
   }
 }
 
@@ -264,24 +253,24 @@
   }
 }
 
+/* Resumo */
 .summary {
-  max-width: 72rem;
-  margin: 0 auto;
-  padding: 64px 24px;
+  background: var(--p-surface);
+  padding: 32px 24px 8px;
 }
 
-/* Resumo */
 .summary__block {
-  margin-bottom: 64px;
+  max-width: 64rem;
+  margin: 0 auto;
+  padding: 64px 0;
 }
 
 .summary__block > .t-title {
-  margin-bottom: 24px;
+  margin-bottom: 32px;
 }
 
 .summary__grid {
-  display: grid;
-  gap: 0 48px;
+  display: block;
 }
 
 .sr-only {
@@ -310,14 +299,23 @@
   min-height: 44px;
   padding: 0 4px;
   color: var(--p-accent);
-  font-weight: 600;
+  font-weight: 500;
+  text-decoration: none;
+}
+
+.link:hover {
+  text-decoration: underline;
 }
 
 .about {
   display: flex;
   flex-wrap: wrap;
-  gap: 24px;
-  align-items: flex-start;
+  gap: 32px;
+  align-items: center;
+}
+
+.about > div {
+  flex: 1 1 18rem;
 }
 
 .about__photo {
@@ -325,31 +323,28 @@
   height: 160px;
   border-radius: 50%;
   object-fit: cover;
-  border: 2px solid var(--p-border);
 }
 
 .experience {
   display: grid;
-  gap: 24px;
 }
 
 .experience__item {
-  padding-left: 16px;
-  border-left: 3px solid var(--p-border);
+  padding: 24px 0;
+  border-top: 1px solid var(--p-border);
 }
 
 .projects {
   display: grid;
   grid-template-columns: 1fr;
-  gap: 24px;
+  gap: 20px;
 }
 
 .project {
   display: flex;
   flex-direction: column;
   background: var(--p-raised);
-  border: 1px solid var(--p-border);
-  border-radius: 16px;
+  border-radius: 20px;
   overflow: hidden;
 }
 
@@ -357,11 +352,11 @@
   width: 100%;
   aspect-ratio: 16 / 10;
   object-fit: cover;
-  background: var(--p-surface);
+  background: var(--p-border);
 }
 
 .project__body {
-  padding: 16px 20px 8px;
+  padding: 20px 24px 12px;
 }
 
 .project__links {
@@ -379,19 +374,19 @@
 
 .tag {
   padding: 2px 10px;
-  border: 1px solid var(--p-border);
-  border-radius: 999px;
+  border-radius: 980px;
+  background: var(--p-surface);
 }
 
 .skills {
   display: grid;
   grid-template-columns: 1fr;
-  gap: 16px;
+  gap: 20px;
 }
 
 .skill {
   display: flex;
-  gap: 12px;
+  gap: 14px;
   align-items: center;
 }
 
@@ -426,10 +421,6 @@
 }
 
 @media (min-width: 64rem) {
-  .summary__grid {
-    grid-template-columns: 1fr 1fr;
-  }
-
   .projects,
   .skills {
     grid-template-columns: repeat(3, 1fr);
