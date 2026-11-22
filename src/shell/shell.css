@@ -341,3 +341,20 @@ body {
   padding-bottom: 84px;
   box-sizing: border-box;
 }
+
+/* Com mouse, a bolinha substitui o cursor dentro da tela do aparelho. */
+@media (pointer: fine) {
+  .phone__screen,
+  .phone__screen * {
+    cursor: none !important;
+  }
+}
+
+/* A bolinha cresce sobre elementos clicáveis, para indicar que dá para clicar. */
+.cursor-ball {
+  transition: opacity 150ms ease-out, scale 120ms ease-out;
+}
+
+.phone__screen:has(button:hover) .cursor-ball {
+  scale: 1.6;
+}
