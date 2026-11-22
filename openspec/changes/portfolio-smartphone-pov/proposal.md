@@ -1,0 +1,32 @@
+# Proposta: Portfólio Interativo em Formato POV de Smartphone
+
+## Por quê
+
+O portfólio tradicional, com rolagem linear, não demonstra habilidades de UX/UI nem cria memória na visita do recrutador, tech lead ou cliente. Propomos uma experiência em primeira pessoa (POV) na qual o visitante explora trajetória, habilidades e projetos interagindo com aplicativos de uma tela de smartphone. A própria interface serve como prova de capacidade técnica e de experiência do usuário.
+
+## O que muda
+
+Criar a aplicação web do portfólio composta por:
+
+- **Casca do aparelho (`phone-shell`)**: tela de smartphone com barra de status, área de apps, dock inferior fixo e navegação entre apps.
+- **Quatro apps principais** com paródias visuais de marcas conhecidas (sem uso de marca registrada):
+  - **ProjTok** (inspirado no TikTok): feed vertical com *snap scroll* de projetos, cada um com demonstração, resumo do problema e links (GitHub / ao vivo) e tags de tecnologia.
+  - **TechZap** (inspirado no WhatsApp): lista de "contatos" = tecnologias, com conversa objetiva sobre domínio, uso no dia a dia e projetos relacionados; filtro por categoria (Front-end, Back-end, Design).
+  - **InstaMe** (inspirado no Instagram): bio, destaques (Formação, Carreira, Setup, Hobbies), grade de publicações com legendas que contam a história por trás de cada marco.
+  - **Contatos (dock)**: acesso rápido fixo com LinkedIn, GitHub, e-mail com um clique e formulário de contato.
+- **App complementar Arquivos/Notas**: visualização simples do currículo em PDF com botão de download direto e nota com soft skills e diferenciais.
+- **Layout responsivo**: no desktop, cena POV com fundo contextual e mão segurando o aparelho, mais um atalho discreto fora do celular para versão resumida ou download do CV. No mobile real, a moldura é ocultada e os apps ocupam 100% da tela.
+
+## Impacto
+
+- Novo código de front-end a partir do zero no repositório `interactive-phone-portfolio`.
+- Conteúdo (textos, imagens, vídeos, PDF do currículo) será alimentado por arquivos locais, sem backend.
+- Nenhuma integração com serviços externos além de links de saída (GitHub, LinkedIn, e-mail).
+
+## Fora do escopo
+
+- Backend próprio para o formulário de contato (o envio usa um serviço de formulário de terceiros ou `mailto:`; a escolha fica para o `design.md`).
+- Painel administrativo para editar conteúdo.
+- Autenticação, área restrita ou coleta de dados de analytics.
+- Versão em outros idiomas além do português nesta primeira entrega.
+- Reprodução de marcas, logotipos oficiais ou ícones protegidos por direitos de marca registrada.
