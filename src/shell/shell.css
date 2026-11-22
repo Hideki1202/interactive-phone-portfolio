@@ -663,3 +663,17 @@ body {
     font-size: 13px;
   }
 }
+
+/* Home: ícones abaixo da câmera, com o calendário logo depois deles. */
+.phone__screen .home .home-grid {
+  padding: calc(var(--safe-top) + 4px) 20px 0;
+}
+
+.phone__screen .home .cal-widget {
+  margin: 28px 20px auto;
+}
+
+/* A bolinha passa por cima do dock e das zonas de gesto. */
+.phone__screen .cursor-ball {
+  z-index: 6;
+}
