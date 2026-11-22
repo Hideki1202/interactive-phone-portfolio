@@ -78,7 +78,7 @@ export const HIGHLIGHTS: readonly Highlight[] = [
   },
 ];
 
-export type PostType = 'event' | 'certificate' | 'behind the scenes' | 'milestone' | 'places';
+export type PostType = 'event' | 'certificate' | 'behind the scenes' | 'milestone' | 'places' | 'school';
 
 export interface Post {
   id: string;
@@ -92,6 +92,20 @@ export interface Post {
 }
 
 export const POSTS: readonly Post[] = [
+  {
+    id: 'school',
+    type: 'school',
+    date: 'Nov 2026',
+    caption:
+      'I studied at Instituto J&F, where I had the opportunity and the encouragement to carry out many projects, present them at exhibitions, and take part in math and computing competitions.',
+    images: [
+      { src: mediaUrl('escola (1).jpeg'), alt: 'A large group of people dressed in black posing outdoors in front of a building' },
+      { src: mediaUrl('escola (2).jpeg'), alt: 'A team in blue shirts at a school exhibition with balloons and a stand, and a close-up of badges with QR codes' },
+      { src: mediaUrl('escola(4).jpeg'), alt: 'A team in black shirts at the Kronos stand during an exhibition' },
+      { src: mediaUrl('escola (3).jpeg'), alt: 'Two Canguru de Matemática medals, from 2024 and 2025, held in a hand' },
+    ],
+    gradient: 'linear-gradient(160deg, #1f3c88, #f2c94c)',
+  },
   {
     id: 'places',
     type: 'places',
