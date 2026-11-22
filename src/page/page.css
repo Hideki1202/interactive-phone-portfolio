@@ -89,7 +89,8 @@
   display: flex;
   position: relative;
   background-color: #051433;
-  background-size: cover;
+  overflow: hidden;
+
   background-position: center;
   color: #ffffff;
 }
@@ -603,7 +604,7 @@
 }
 
 .about-card__text {
-  margin: 16px 4px 0;
+  margin: 28px 4px 0;
   font-size: var(--t-secondary);
   line-height: 1.45;
   color: var(--p-content-secondary);
@@ -618,7 +619,7 @@
   display: flex;
   justify-content: flex-end;
   gap: 12px;
-  margin-top: 16px;
+  margin-top: 28px;
 }
 
 .carousel__btn {
@@ -632,4 +633,56 @@
   font-size: 1.5rem;
   line-height: 1;
   cursor: pointer;
+}
+
+/* Fundo do hero: o SVG cobre o hero e as formas deslizam devagar, sem movimento reduzido. */
+.hero__bg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .hero__shape {
+    will-change: transform;
+    animation: hero-drift 26s ease-in-out infinite alternate;
+  }
+
+  .hero__shape--glass {
+    animation-duration: 32s;
+    animation-name: hero-drift-glass;
+  }
+
+  .hero__shape--arc {
+    animation-duration: 38s;
+    animation-name: hero-drift-arc;
+  }
+}
+
+@keyframes hero-drift {
+  from {
+    transform: translate(0, 0);
+  }
+  to {
+    transform: translate(40px, -28px);
+  }
+}
+
+@keyframes hero-drift-glass {
+  from {
+    transform: translate(0, 0);
+  }
+  to {
+    transform: translate(-44px, 34px);
+  }
+}
+
+@keyframes hero-drift-arc {
+  from {
+    transform: translate(0, 0);
+  }
+  to {
+    transform: translate(-30px, -22px);
+  }
 }

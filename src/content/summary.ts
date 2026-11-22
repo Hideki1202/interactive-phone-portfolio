@@ -49,17 +49,13 @@ export function selectAboutCards(
   posts: readonly Post[] = POSTS,
 ): AboutCard[] {
   const intro: AboutCard = { id: 'intro', lead: `${profile.title}.`, text: insta.bio, image: profile.photo };
-  const fromPosts = posts
-    .filter((p) => POST_CARDS[p.id])
-    .map((p) => {
-      const meta = POST_CARDS[p.id];
-      return {
-        id: p.id,
-        lead: meta.lead,
-        text: p.caption,
-        image: p.images?.[meta.image] ?? p.images?.[0],
-      };
-    });
+  // A ordem dos cards segue POST_CARDS, não a ordem das publicações.
+  const fromPosts = Object.keys(POST_CARDS).flatMap((id) => {
+    const p = posts.find((post) => post.id === id);
+    if (!p) return [];
+    const meta = POST_CARDS[id];
+    return [{ id, lead: meta.lead, text: p.caption, image: p.images?.[meta.image] ?? p.images?.[0] }];
+  });
   return [intro, ...fromPosts];
 }
 

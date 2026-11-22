@@ -54,7 +54,8 @@ export const HIGHLIGHTS: readonly Highlight[] = [
     slides: [
       {
         title: "Instituto J&F",
-        text: "Integrated High School and Technical Course in Systems Analysis and Development, 2026.",
+        text: "A business education center (institutojef.org.br). I took the Integrated High School and Technical Course in Systems Analysis and Development, finishing in 2026.",
+        image: { src: mediaUrl("escola-instituto.jpeg"), alt: "The multi-floor atrium of Instituto J&F with a white spiral slide, students crossing the floor and blue screens inviting people to follow the institute on social media" },
       },
       {
         title: "Academic projects",
@@ -150,8 +151,9 @@ export const POSTS: readonly Post[] = [
     type: 'school',
     date: 'Nov 2026',
     caption:
-      'I studied at Instituto J&F, where I had the opportunity and the encouragement to carry out many projects, present them at exhibitions, and take part in math and computing competitions.',
+      'I studied at Instituto J&F (institutojef.org.br), a business education center where I had the opportunity and the encouragement to carry out many projects, present them at exhibitions, and take part in math and computing competitions.',
     images: [
+      { src: mediaUrl('escola-instituto.jpeg'), alt: 'The multi-floor atrium of Instituto J&F with a white spiral slide, students crossing the floor and blue screens inviting people to follow the institute on social media' },
       { src: mediaUrl('escola (1).jpeg'), alt: 'A large group of people dressed in black posing outdoors in front of a building' },
       { src: mediaUrl('escola (2).jpeg'), alt: 'A team in blue shirts at a school exhibition with balloons and a stand, and a close-up of badges with QR codes' },
       { src: mediaUrl('escola(4).jpeg'), alt: 'A team in black shirts at the Kronos stand during an exhibition' },

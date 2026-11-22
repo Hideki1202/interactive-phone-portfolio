@@ -1,10 +1,11 @@
 import { focusPhone } from './focusPhone';
 import { RESUME_URL } from '../content/summary';
-import { mediaUrl } from '../content/media';
+import { HeroBackground } from './HeroBackground';
 
 export function Hero() {
   return (
-    <header className="hero" style={{ backgroundImage: `url(${mediaUrl('hero-bg.svg')})` }}>
+    <header className="hero">
+      <HeroBackground />
       <div className="hero__inner">
         <h1 className="t-display">Matheus Hideki</h1>
         <p className="t-headline hero__subtitle">Interactive Phone Portfolio</p>
