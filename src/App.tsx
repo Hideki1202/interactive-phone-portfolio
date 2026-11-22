@@ -5,6 +5,7 @@ import { AppStoreProvider, useAppStore } from './state/appStore';
 import { useNavigation } from './state/navigation';
 import './shell/shell.css';
 import './apps/apps.css';
+import './apps/social.css';
 
 function Shell() {
   const { state } = useAppStore();

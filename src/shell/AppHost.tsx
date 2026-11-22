@@ -1,7 +1,10 @@
 import { ContactsApp } from '../apps/contacts/ContactsApp';
 import { FilesApp } from '../apps/files/FilesApp';
+import { InstaMeApp } from '../apps/instame/InstaMeApp';
 import { NotesApp } from '../apps/notes/NotesApp';
 import { PlaceholderApp } from '../apps/PlaceholderApp';
+import { ProjTokApp } from '../apps/projtok/ProjTokApp';
+import { TechZapApp } from '../apps/techzap/TechZapApp';
 import { useAppStore } from '../state/appStore';
 import { INSTALLED_APPS } from '../state/apps';
 import { useNavigation } from '../state/navigation';
@@ -16,6 +19,9 @@ export function AppHost() {
   if (app.id === 'contacts') return <ContactsApp />;
   if (app.id === 'files') return <FilesApp />;
   if (app.id === 'notes') return <NotesApp />;
+  if (app.id === 'techzap') return <TechZapApp />;
+  if (app.id === 'instame') return <InstaMeApp />;
+  if (app.id === 'projtok') return <ProjTokApp />;
 
   return (
     <div className="app-host">
