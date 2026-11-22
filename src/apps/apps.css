@@ -1,8 +1,8 @@
 /* Apps em tela cheia (Files e Notes): painel opaco que cobre o wallpaper, inclusive sob o dock. */
 .app-full {
   position: relative;
-  height: calc(100% + 84px);
-  padding: 46px 16px 100px;
+  height: 100%;
+  padding: 46px 16px 16px;
   box-sizing: border-box;
   overflow-y: auto;
   color: #111111;
@@ -291,7 +291,7 @@
   position: absolute;
   left: 0;
   right: 0;
-  bottom: 84px;
+  bottom: 0;
   display: flex;
   justify-content: space-around;
   align-items: center;

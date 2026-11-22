@@ -28,7 +28,7 @@ body {
 }
 
 .phone {
-  width: min(100%, var(--phone-width));
+  width: min(100vw, var(--phone-width));
   height: min(100dvh, var(--phone-height));
   margin: 0 auto;
   display: flex;
@@ -338,7 +338,7 @@ body {
 }
 
 .screen-content {
-  padding-bottom: 84px;
+  padding-bottom: 92px;
   box-sizing: border-box;
 }
 

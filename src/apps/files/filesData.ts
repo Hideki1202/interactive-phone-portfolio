@@ -24,9 +24,9 @@ export interface FileDefinition {
 }
 
 export const FILES: readonly FileDefinition[] = [
-  { id: 'resume', name: 'curriculo.pdf', kind: 'pdf', date: 'Nov 21, 2026', size: '1 KB' },
-  { id: 'wifi', name: 'senha_wifi.txt', kind: 'txt', date: 'Nov 21, 2026', size: '1 KB' },
-  { id: 'dont-open', name: 'não_abra.txt', kind: 'txt', date: 'Nov 21, 2026', size: '1 KB' },
+  { id: 'resume', name: 'resume.pdf', kind: 'pdf', date: 'Nov 21, 2026', size: '1 KB' },
+  { id: 'wifi', name: 'wifi_password.txt', kind: 'txt', date: 'Nov 21, 2026', size: '1 KB' },
+  { id: 'dont-open', name: 'do_not_open.txt', kind: 'txt', date: 'Nov 21, 2026', size: '1 KB' },
 ];
 
 export interface NoteDefinition {
@@ -37,7 +37,7 @@ export interface NoteDefinition {
 }
 
 export const NOTES: Record<string, NoteDefinition> = {
-  wifi: { paragraphs: ['meuscachorrinhosozzyefred'] },
+  wifi: { paragraphs: ['mylittledogsozzyandfred'] },
   'dont-open': {
     paragraphs: ['Hi! Since you opened it, now you have to follow me on LinkedIn:'],
     link: { label: LINKEDIN_URL, url: LINKEDIN_URL },
@@ -46,10 +46,10 @@ export const NOTES: Record<string, NoteDefinition> = {
 
 /** Abre o PDF do currículo: baixa o arquivo e o abre em uma nova aba. */
 export function openResume(): void {
-  const url = `${import.meta.env.BASE_URL}cv/curriculo.pdf`;
+  const url = `${import.meta.env.BASE_URL}cv/resume.pdf`;
   const anchor = document.createElement('a');
   anchor.href = url;
-  anchor.download = 'curriculo.pdf';
+  anchor.download = 'resume.pdf';
   document.body.appendChild(anchor);
   anchor.click();
   anchor.remove();
