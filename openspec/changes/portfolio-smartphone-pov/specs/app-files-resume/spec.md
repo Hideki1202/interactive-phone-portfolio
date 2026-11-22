@@ -1,28 +1,70 @@
-# Capacidade: app-files-resume (Arquivos/Notas)
+# Capacidade: app-files-resume (Files e Notes)
 
 ## ADDED Requirements
 
-### Requirement: Visualização do currículo em PDF
-O sistema SHALL exibir o currículo em PDF dentro do app Arquivos, com rolagem.
+### Requirement: Tela Browse
+O app Files SHALL abrir na tela Browse, com busca, a seção "Locations" e a seção "Tags", em inglês.
 
-#### Scenario: Abrir currículo
-- **WHEN** o visitante abre o app Arquivos
-- **THEN** o PDF de `public/cv/curriculo.pdf` é exibido
+#### Scenario: Abrir o Files
+- **WHEN** o visitante abre o app Files
+- **THEN** a tela Browse exibe os locais Cloud Drive, On My Phone, Shared Drive e Recently Deleted
 
-### Requirement: Download direto do currículo
-O sistema SHALL oferecer botão de download do PDF com um único toque.
+#### Scenario: Busca de locais
+- **WHEN** o visitante digita na busca da tela Browse
+- **THEN** somente os locais cujo nome contém o texto são exibidos
+- **AND** sem resultados, a mensagem "No locations found" é exibida
 
-#### Scenario: Baixar CV
-- **WHEN** o visitante toca em "Baixar CV"
-- **THEN** o arquivo `curriculo.pdf` é baixado sem abrir outra página
+### Requirement: Listagem única de arquivos
+Todos os locais SHALL abrir a mesma listagem de arquivos, que exibe `resume.pdf`, `wifi_password.txt` e `do_not_open.txt`, cada um com ícone, nome, data e tamanho.
+
+#### Scenario: Abrir qualquer local
+- **WHEN** o visitante abre qualquer um dos locais
+- **THEN** a listagem exibe os mesmos três arquivos
+- **AND** o título da listagem é o nome do local aberto
+
+#### Scenario: Busca de arquivos
+- **WHEN** o visitante digita na busca da listagem
+- **THEN** somente os arquivos cujo nome contém o texto são exibidos
+- **AND** sem resultados, a mensagem "No files found" é exibida
+
+### Requirement: Download e abertura do currículo
+Ao abrir `resume.pdf`, o sistema SHALL baixar o arquivo e abri-lo em uma nova aba.
+
+#### Scenario: Abrir o currículo
+- **WHEN** o visitante toca em `resume.pdf`
+- **THEN** o download de `resume.pdf` é iniciado
+- **AND** o PDF é aberto em uma nova aba do navegador
 
 #### Scenario: Caminho curto
 - **WHEN** o visitante está na tela inicial
-- **THEN** o download do CV é alcançado em no máximo 2 toques
+- **THEN** o currículo é alcançado em até três toques: Files, um local e `resume.pdf`
 
-### Requirement: Nota de soft skills
-O sistema SHALL exibir uma nota com soft skills e diferenciais comportamentais em formato de texto simples.
+### Requirement: Arquivos de texto abrem no Notes
+Ao abrir um arquivo `.txt`, o sistema SHALL redirecionar para o app Notes com a animação de deslizar, exibindo o texto do arquivo em inglês.
 
-#### Scenario: Ler nota
-- **WHEN** o visitante abre a nota dentro do app Arquivos
-- **THEN** a lista de soft skills e diferenciais é exibida
+#### Scenario: Abrir wifi_password.txt
+- **WHEN** o visitante toca em `wifi_password.txt`
+- **THEN** o Notes abre exibindo o texto `mylittledogsozzyandfred`
+
+#### Scenario: Abrir do_not_open.txt
+- **WHEN** o visitante toca em `do_not_open.txt`
+- **THEN** o Notes abre exibindo "Hi! Since you opened it, now you have to follow me on LinkedIn:" e o link do LinkedIn do autor
+- **AND** o link abre em uma nova aba com `rel="noopener noreferrer"`
+
+#### Scenario: Voltar ao Files
+- **WHEN** o visitante aciona "Files", "Done" ou o gesto de voltar no Notes
+- **THEN** a listagem de arquivos é exibida novamente
+
+### Requirement: Conteúdo em inglês
+Todo o texto visível do app Files e do app Notes, incluindo nomes de arquivos e conteúdo das notas, SHALL estar em inglês.
+
+#### Scenario: Revisão de textos
+- **WHEN** o conteúdo do Files ou do Notes é revisado
+- **THEN** não há texto visível em outro idioma
+
+### Requirement: Identidade visual própria
+Os nomes dos locais e dos apps SHALL ser genéricos ou próprios, sem usar nomes de marcas de terceiros.
+
+#### Scenario: Nomes dos locais
+- **WHEN** a tela Browse é exibida
+- **THEN** os nomes dos locais não usam marcas registradas de terceiros
