@@ -47,6 +47,11 @@ export function useNavigation() {
       /** Abre a conversa de uma skill no TechZap. */
       openSkill: (id: string) => run('push', () => ({ type: 'setTechzapSkill', id })),
       /** Abre um destaque ('h:<id>') ou post ('p:<id>') no InstaMe. */
+      /** Abre a seção de comentários de um projeto no ProjTok. */
+      openComments: (id: string) => run('push', () => ({ type: 'setProjtokComments', id })),
+      /** Troca para outro app estando dentro de um app (ex.: perfil do autor). */
+      switchApp: (id: AppId) =>
+        run('open', () => (getState().activeApp === id ? null : { type: 'open', id })),
       openInstaView: (view: string) => run('push', () => ({ type: 'setInstameView', view })),
     };
   }, [dispatch, getState]);

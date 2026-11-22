@@ -2,28 +2,28 @@ import { useCallback, useEffect, useRef, useState } from 'react';
 import { PROJECTS } from '../../content/projects';
 import { useAppStore } from '../../state/appStore';
 import { useNavigation } from '../../state/navigation';
+import { CommentsScreen } from './CommentsScreen';
 import { ProjectGallery } from './ProjectGallery';
-
-const railIcon = {
-  width: 22,
-  height: 22,
-  viewBox: '0 0 24 24',
-  fill: 'none',
-  stroke: 'currentColor',
-  strokeWidth: 1.9,
-  strokeLinecap: 'round',
-  strokeLinejoin: 'round',
-  'aria-hidden': true,
-} as const;
+import { ProjectRail } from './ProjectRail';
+import { useStoredIds } from './storedIds';
 
 const externalProps = { target: '_blank', rel: 'noopener noreferrer' } as const;
 
-/** App ProjTok: feed vertical de projetos com snap scroll. */
+/** App ProjTok: feed de projetos ou, se aberta, a seção de comentários de um projeto. */
 export function ProjTokApp() {
+  const { state } = useAppStore();
+  const project = PROJECTS.find((p) => p.id === state.projtokComments);
+  return project ? <CommentsScreen project={project} /> : <ProjTokFeed />;
+}
+
+/** Feed vertical de projetos com snap scroll. */
+function ProjTokFeed() {
   const { state, dispatch } = useAppStore();
   const nav = useNavigation();
   const feed = useRef<HTMLDivElement>(null);
   const active = state.projtokIndex;
+  const likes = useStoredIds('phone-portfolio:projtok:liked');
+  const saves = useStoredIds('phone-portfolio:projtok:saved');
   // Projetos cujas imagens falharam por completo voltam ao fundo em gradiente.
   const [noImages, setNoImages] = useState<ReadonlySet<string>>(new Set());
   const markNoImages = useCallback((id: string) => setNoImages((set) => new Set(set).add(id)), []);
@@ -94,33 +94,43 @@ export function ProjTokApp() {
               </div>
             )}
 
-            <div className="pt-rail">
-              {project.repoUrl && (
-                <a className="pt-rail__btn" href={project.repoUrl} {...externalProps} aria-label={`Source code of ${project.title}`}>
-                  <svg {...railIcon}>
-                    <path d="M8 7l-5 5 5 5M16 7l5 5-5 5M13.5 5l-3 14" />
-                  </svg>
-                  <span>Code</span>
-                </a>
-              )}
-              {project.liveUrl && (
-                <a className="pt-rail__btn" href={project.liveUrl} {...externalProps} aria-label={`Live demo of ${project.title}`}>
-                  <svg {...railIcon}>
-                    <path d="M14 4h6v6M20 4l-9 9M18 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h5" />
-                  </svg>
-                  <span>Live</span>
-                </a>
-              )}
-            </div>
+            <ProjectRail
+              project={project}
+              liked={likes.ids.includes(project.id)}
+              saved={saves.ids.includes(project.id)}
+              onProfile={() => nav.switchApp('contacts')}
+              onLike={() => likes.toggle(project.id)}
+              onComments={() => nav.openComments(project.id)}
+              onSave={() => saves.toggle(project.id)}
+            />
 
             <div className="pt-caption">
               <h2>{project.title}</h2>
-              <p>{project.problem}</p>
+              <p className="pt-desc">{project.problem}</p>
+              {project.comments && project.comments.length > 0 && (
+                <button type="button" className="pt-more" onClick={() => nav.openComments(project.id)}>
+                  Read more
+                </button>
+              )}
               <ul className="pt-tags" aria-label="Technologies">
                 {project.tags.map((tag) => (
                   <li key={tag}>#{tag}</li>
                 ))}
               </ul>
+              {(project.repoUrl || project.liveUrl) && (
+                <div className="pt-links">
+                  {project.repoUrl && (
+                    <a href={project.repoUrl} {...externalProps} aria-label={`Source code of ${project.title}`}>
+                      Code
+                    </a>
+                  )}
+                  {project.liveUrl && (
+                    <a href={project.liveUrl} {...externalProps} aria-label={`Live demo of ${project.title}`}>
+                      Live
+                    </a>
+                  )}
+                </div>
+              )}
             </div>
           </article>
           );

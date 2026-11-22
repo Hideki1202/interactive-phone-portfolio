@@ -39,6 +39,8 @@ export interface AppStoreState {
   instameView: string | null;
   /** Índice do projeto visível no feed do ProjTok. */
   projtokIndex: number;
+  /** Projeto cuja seção de comentários está aberta no ProjTok. */
+  projtokComments: string | null;
   /** Transição em andamento (null quando parado). */
   motion: MotionState | null;
 }
@@ -54,6 +56,7 @@ export type AppAction =
   | { type: 'setTechzapSkill'; id: string | null }
   | { type: 'setInstameView'; view: string | null }
   | { type: 'setProjtokIndex'; index: number }
+  | { type: 'setProjtokComments'; id: string | null }
   | { type: 'setMotion'; motion: MotionState | null };
 
 const initialAppState = Object.fromEntries(
@@ -69,6 +72,7 @@ export const initialAppStore: AppStoreState = {
   techzapSkill: null,
   instameView: null,
   projtokIndex: 0,
+  projtokComments: null,
   motion: null,
 };
 
@@ -102,6 +106,8 @@ export function appReducer(state: AppStoreState, action: AppAction): AppStoreSta
       return { ...state, instameView: action.view };
     case 'setProjtokIndex':
       return { ...state, projtokIndex: action.index };
+    case 'setProjtokComments':
+      return { ...state, projtokComments: action.id };
     case 'setMotion':
       return { ...state, motion: action.motion };
     default:
@@ -112,6 +118,7 @@ export function appReducer(state: AppStoreState, action: AppAction): AppStoreSta
 /**
  * Ação de "voltar um passo": Notes -> Files, lista de arquivos -> Browse,
  * conversa -> lista (TechZap), destaque/post -> perfil (InstaMe),
+ * comentários -> feed (ProjTok),
  * qualquer outro app -> home. Na home não há para onde voltar (null).
  */
 export function backAction(state: AppStoreState): AppAction | null {
@@ -121,6 +128,9 @@ export function backAction(state: AppStoreState): AppAction | null {
   }
   if (state.activeApp === 'techzap' && state.techzapSkill) {
     return { type: 'setTechzapSkill', id: null };
+  }
+  if (state.activeApp === 'projtok' && state.projtokComments) {
+    return { type: 'setProjtokComments', id: null };
   }
   if (state.activeApp === 'instame' && state.instameView) {
     return { type: 'setInstameView', view: null };

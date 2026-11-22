@@ -57,7 +57,7 @@ O sistema SHALL oferecer gestos de navegação no estilo de um smartphone: arras
 
 #### Scenario: Voltar um passo
 - **WHEN** o visitante arrasta para dentro a partir da borda esquerda ou direita
-- **THEN** o sistema volta um passo: de uma nota para a lista de arquivos, da lista de arquivos para a tela Browse, e de qualquer outro app para a home
+- **THEN** o sistema volta um passo: de uma nota para a lista de arquivos, da lista de arquivos para a tela Browse, da conversa para a lista (TechZap), de um destaque ou post para o perfil (InstaMe), dos comentários para o feed (ProjTok), e de qualquer outro app para a home
 
 #### Scenario: Sem passo anterior
 - **WHEN** o visitante executa um gesto de voltar na tela inicial

@@ -685,3 +685,232 @@
     animation: none;
   }
 }
+
+/* ProjTok: ações do card (perfil, curtir, comentários, salvar). */
+.pt-rail {
+  bottom: 230px;
+  gap: 14px;
+}
+
+.pt-card--image .pt-rail {
+  bottom: 240px;
+}
+
+.pt-rail__btn {
+  min-width: 48px;
+  font-size: 11px;
+  text-shadow: 0 1px 4px rgba(0, 0, 0, 0.5);
+}
+
+.pt-rail__btn svg {
+  width: 46px;
+  height: 46px;
+  padding: 10px;
+  background: rgba(11, 11, 13, 0.55);
+}
+
+.pt-rail__btn--liked svg {
+  color: #fe2c55;
+}
+
+.pt-rail__btn--saved svg {
+  color: #ffc83d;
+}
+
+.pt-avatar {
+  width: 46px;
+  height: 46px;
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  border: 2px solid #ffffff;
+  background: linear-gradient(135deg, #5b8fe0, #2fb59a);
+  color: #ffffff;
+  font-size: 15px;
+  font-weight: 700;
+}
+
+/* As setas das imagens ficam na linha das bolinhas, abaixo da barra de topo. */
+.pt-arrow {
+  top: 40px;
+  transform: none;
+  width: 34px;
+  height: 34px;
+}
+
+.pt-dots {
+  top: 50px;
+}
+
+/* Legenda: descrição curta com "Read more" e links. */
+.pt-desc {
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+.pt-more {
+  display: inline-block;
+  margin: -4px 0 8px;
+  color: #ffffff;
+  font-size: 13px;
+  font-weight: 700;
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+
+.pt-links {
+  display: flex;
+  gap: 8px;
+  margin-top: 8px;
+}
+
+.pt-links a {
+  padding: 4px 12px;
+  border-radius: 999px;
+  border: 1px solid rgba(255, 255, 255, 0.55);
+  color: #ffffff;
+  font-size: 12px;
+  font-weight: 700;
+  text-decoration: none;
+}
+
+/* ---------- ProjTok: seção de comentários ---------- */
+.projtok-comments {
+  background: #ffffff;
+  color: #111111;
+  --accent: #fe2c55;
+}
+
+.pc-bar {
+  display: grid;
+  grid-template-columns: 40px 1fr 40px;
+  align-items: center;
+  min-height: 40px;
+  border-bottom: 1px solid rgba(60, 60, 67, 0.12);
+  margin: 0 -16px;
+  padding: 0 16px 6px;
+}
+
+.pc-back {
+  display: inline-flex;
+  align-items: center;
+  color: #111111;
+}
+
+.pc-title {
+  margin: 0;
+  text-align: center;
+  font-size: 15px;
+  font-weight: 700;
+}
+
+.pc-project {
+  margin: 12px 0 4px;
+  font-size: 13px;
+  color: #6b6b73;
+  text-align: center;
+}
+
+.pc-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.pc-item {
+  display: flex;
+  gap: 10px;
+  padding: 12px 0;
+}
+
+.pc-avatar {
+  flex: none;
+  width: 36px;
+  height: 36px;
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  background: linear-gradient(135deg, #5b8fe0, #2fb59a);
+  color: #ffffff;
+  font-size: 13px;
+  font-weight: 700;
+}
+
+.pc-body {
+  min-width: 0;
+}
+
+.pc-meta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px;
+  font-size: 13px;
+  color: #6b6b73;
+}
+
+.pc-meta strong {
+  color: #111111;
+}
+
+.pc-badge,
+.pc-pinned {
+  padding: 1px 6px;
+  border-radius: 4px;
+  font-size: 11px;
+  font-weight: 700;
+}
+
+.pc-badge {
+  background: #fe2c55;
+  color: #ffffff;
+}
+
+.pc-pinned {
+  background: #f1f1f4;
+  color: #3c3c43;
+}
+
+.pc-text {
+  margin: 4px 0 0;
+  font-size: 15px;
+  line-height: 1.45;
+  overflow-wrap: anywhere;
+}
+
+.pc-compose {
+  display: block;
+  margin-top: 8px;
+  padding: 12px 14px;
+  border-radius: 12px;
+  background: #f1f1f4;
+  color: #6b6b73;
+  font-size: 14px;
+  text-decoration: none;
+}
+
+/* Telas baixas: ícones menores e sem rótulos, para a coluna não encostar no topo. */
+@media (max-height: 780px) {
+  .pt-rail,
+  .pt-card--image .pt-rail {
+    bottom: 196px;
+    gap: 8px;
+  }
+
+  .pt-rail__btn span:not(.pt-avatar) {
+    display: none;
+  }
+
+  .pt-rail__btn svg,
+  .pt-avatar {
+    width: 40px;
+    height: 40px;
+  }
+
+  .pt-rail__btn svg {
+    padding: 9px;
+  }
+}

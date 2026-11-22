@@ -23,7 +23,7 @@ export function PhoneShell({ children }: PhoneShellProps) {
   // Apps de fundo escuro pedem barra de status e indicador claros.
   const darkApp =
     activeApp === 'music' ||
-    activeApp === 'projtok' ||
+    (activeApp === 'projtok' && !state.projtokComments) ||
     (activeApp === 'instame' && !!state.instameView?.startsWith('h:'));
 
   // Teclado: Escape volta um passo, como o gesto lateral.

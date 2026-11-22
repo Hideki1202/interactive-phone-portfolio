@@ -79,6 +79,38 @@ A imagem do primeiro card SHALL carregar imediatamente e as demais sob demanda; 
 - **WHEN** todas as imagens de um projeto falham ao carregar
 - **THEN** o card exibe o gradiente com a animação em CSS
 
+### Requirement: Ações do card
+Cada card SHALL exibir uma coluna de ações com o perfil do autor, curtir, comentários e salvar; os botões "Code" e "Live" ficam na legenda, quando existirem.
+
+#### Scenario: Curtir e salvar
+- **WHEN** o visitante toca em curtir ou em salvar
+- **THEN** o ícone muda de estado (coração preenchido, marcador preenchido) e o rótulo muda para "Liked" ou "Saved"
+- **AND** a escolha é guardada no navegador do visitante e continua ao reabrir o app
+
+#### Scenario: Perfil do autor
+- **WHEN** o visitante toca no ícone de perfil
+- **THEN** o app Contacts abre no cartão do autor
+
+#### Scenario: Telas baixas
+- **WHEN** a altura da tela é pequena
+- **THEN** os ícones ficam menores e sem rótulos, sem encostar nos controles do topo
+
+### Requirement: Read more e seção de comentários
+A descrição do card SHALL aparecer limitada a duas linhas, com um link "Read more"; o link e o ícone de comentários SHALL abrir a seção de comentários do projeto, com os textos longos do autor como comentários, o primeiro fixado.
+
+#### Scenario: Abrir os comentários
+- **WHEN** o visitante toca em "Read more" ou no ícone de comentários
+- **THEN** a seção de comentários abre com uma animação de deslizar
+- **AND** exibe o nome do projeto, o número de comentários e cada texto do autor com o selo "Author"
+
+#### Scenario: Voltar ao feed
+- **WHEN** o visitante aciona voltar na seção de comentários
+- **THEN** o feed volta no mesmo projeto em que estava
+
+#### Scenario: Conversar sobre o projeto
+- **WHEN** o visitante toca em "Want to talk about this project? Message me"
+- **THEN** o cliente de e-mail abre por `mailto:` com o nome do projeto no corpo da mensagem
+
 ### Requirement: Respeita movimento reduzido
 O sistema SHALL respeitar `prefers-reduced-motion` desativando a animação do fundo dos cards.
 

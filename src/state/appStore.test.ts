@@ -77,6 +77,16 @@ describe('backAction for social apps', () => {
   });
 });
 
+describe('backAction for ProjTok comments', () => {
+  it('goes from comments back to the feed, then home', () => {
+    let state = appReducer(initialAppStore, { type: 'open', id: 'projtok' });
+    state = appReducer(state, { type: 'setProjtokComments', id: 'kronos' });
+    expect(backAction(state)).toEqual({ type: 'setProjtokComments', id: null });
+    state = appReducer(state, { type: 'setProjtokComments', id: null });
+    expect(backAction(state)).toEqual({ type: 'home' });
+  });
+});
+
 describe('motion', () => {
   it('stores and clears the transition state', () => {
     const moving = appReducer(initialAppStore, {
