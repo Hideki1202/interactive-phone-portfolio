@@ -51,6 +51,32 @@ describe('backAction', () => {
   });
 });
 
+describe('backAction for social apps', () => {
+  it('goes from a TechZap chat back to the list, then home', () => {
+    let state = appReducer(initialAppStore, { type: 'open', id: 'techzap' });
+    state = appReducer(state, { type: 'setTechzapSkill', id: 'react' });
+    expect(backAction(state)).toEqual({ type: 'setTechzapSkill', id: null });
+    state = appReducer(state, { type: 'setTechzapSkill', id: null });
+    expect(backAction(state)).toEqual({ type: 'home' });
+  });
+
+  it('goes from an InstaMe view back to the profile, then home', () => {
+    let state = appReducer(initialAppStore, { type: 'open', id: 'instame' });
+    state = appReducer(state, { type: 'setInstameView', view: 'p:one' });
+    expect(backAction(state)).toEqual({ type: 'setInstameView', view: null });
+    state = appReducer(state, { type: 'setInstameView', view: null });
+    expect(backAction(state)).toEqual({ type: 'home' });
+  });
+
+  it('keeps the filter and feed position across leaving the app', () => {
+    let state = appReducer(initialAppStore, { type: 'setTechzapFilter', filter: 'backend' });
+    state = appReducer(state, { type: 'setProjtokIndex', index: 2 });
+    state = appReducer(state, { type: 'home' });
+    expect(state.techzapFilter).toBe('backend');
+    expect(state.projtokIndex).toBe(2);
+  });
+});
+
 describe('motion', () => {
   it('stores and clears the transition state', () => {
     const moving = appReducer(initialAppStore, {

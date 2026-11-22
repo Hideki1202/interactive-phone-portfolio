@@ -31,6 +31,14 @@ export interface AppStoreState {
   filesLocation: string | null;
   /** Id da nota aberta no app Notes. */
   activeNote: string | null;
+  /** Categoria selecionada na lista do TechZap ('all' = todas). */
+  techzapFilter: string;
+  /** Skill com a conversa aberta no TechZap. */
+  techzapSkill: string | null;
+  /** Destaque ('h:<id>') ou post ('p:<id>') aberto no InstaMe; null = perfil. */
+  instameView: string | null;
+  /** Índice do projeto visível no feed do ProjTok. */
+  projtokIndex: number;
   /** Transição em andamento (null quando parado). */
   motion: MotionState | null;
 }
@@ -42,6 +50,10 @@ export type AppAction =
   | { type: 'setFilesLocation'; location: string | null }
   | { type: 'openNote'; id: string }
   | { type: 'closeNote' }
+  | { type: 'setTechzapFilter'; filter: string }
+  | { type: 'setTechzapSkill'; id: string | null }
+  | { type: 'setInstameView'; view: string | null }
+  | { type: 'setProjtokIndex'; index: number }
   | { type: 'setMotion'; motion: MotionState | null };
 
 const initialAppState = Object.fromEntries(
@@ -53,6 +65,10 @@ export const initialAppStore: AppStoreState = {
   appState: initialAppState,
   filesLocation: null,
   activeNote: null,
+  techzapFilter: 'all',
+  techzapSkill: null,
+  instameView: null,
+  projtokIndex: 0,
   motion: null,
 };
 
@@ -78,6 +94,14 @@ export function appReducer(state: AppStoreState, action: AppAction): AppStoreSta
       return { ...state, activeApp: 'notes', activeNote: action.id };
     case 'closeNote':
       return { ...state, activeApp: 'files', activeNote: null };
+    case 'setTechzapFilter':
+      return { ...state, techzapFilter: action.filter };
+    case 'setTechzapSkill':
+      return { ...state, techzapSkill: action.id };
+    case 'setInstameView':
+      return { ...state, instameView: action.view };
+    case 'setProjtokIndex':
+      return { ...state, projtokIndex: action.index };
     case 'setMotion':
       return { ...state, motion: action.motion };
     default:
@@ -87,12 +111,19 @@ export function appReducer(state: AppStoreState, action: AppAction): AppStoreSta
 
 /**
  * Ação de "voltar um passo": Notes -> Files, lista de arquivos -> Browse,
+ * conversa -> lista (TechZap), destaque/post -> perfil (InstaMe),
  * qualquer outro app -> home. Na home não há para onde voltar (null).
  */
 export function backAction(state: AppStoreState): AppAction | null {
   if (state.activeApp === 'notes') return { type: 'closeNote' };
   if (state.activeApp === 'files' && state.filesLocation) {
     return { type: 'setFilesLocation', location: null };
+  }
+  if (state.activeApp === 'techzap' && state.techzapSkill) {
+    return { type: 'setTechzapSkill', id: null };
+  }
+  if (state.activeApp === 'instame' && state.instameView) {
+    return { type: 'setInstameView', view: null };
   }
   if (state.activeApp) return { type: 'home' };
   return null;

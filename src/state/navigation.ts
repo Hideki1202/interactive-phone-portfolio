@@ -44,6 +44,10 @@ export function useNavigation() {
       openNote: (id: string) => run('push', () => ({ type: 'openNote', id })),
       openLocation: (location: string) =>
         run('push', () => ({ type: 'setFilesLocation', location })),
+      /** Abre a conversa de uma skill no TechZap. */
+      openSkill: (id: string) => run('push', () => ({ type: 'setTechzapSkill', id })),
+      /** Abre um destaque ('h:<id>') ou post ('p:<id>') no InstaMe. */
+      openInstaView: (view: string) => run('push', () => ({ type: 'setInstameView', view })),
     };
   }, [dispatch, getState]);
 }
