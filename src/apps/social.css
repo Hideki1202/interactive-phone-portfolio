@@ -596,3 +596,92 @@
   background: linear-gradient(180deg, rgba(0, 0, 0, 0.25) 0%, rgba(0, 0, 0, 0) 28%, rgba(0, 0, 0, 0) 52%, rgba(0, 0, 0, 0.72) 100%);
   pointer-events: none;
 }
+
+/* ProjTok: galeria de imagens do projeto. */
+/* A galeria começa abaixo da barra de status, que fica sobre o fundo escuro do app. */
+.pt-gallery {
+  position: absolute;
+  top: var(--safe-top);
+  left: 0;
+  right: 0;
+  bottom: 0;
+  overflow: hidden;
+}
+
+/* Com imagem, o texto ganha um painel escuro próprio: o fundo da imagem continua sólido. */
+.pt-card--image .pt-caption {
+  left: 12px;
+  right: 68px;
+  bottom: 40px;
+  padding: 12px 14px;
+  border-radius: 14px;
+  background: rgba(11, 11, 13, 0.7);
+  text-shadow: none;
+}
+
+.pt-card--image .pt-rail {
+  bottom: 200px;
+}
+
+.pt-top .pt-back,
+.pt-top .pt-count {
+  padding: 5px 12px;
+  border-radius: 999px;
+  background: rgba(11, 11, 13, 0.55);
+}
+
+.pt-image {
+  animation: ms-fade-in 220ms ease-out;
+}
+
+.pt-arrow {
+  position: absolute;
+  top: 50%;
+  z-index: 3;
+  width: 40px;
+  height: 40px;
+  transform: translateY(-50%);
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  background: rgba(0, 0, 0, 0.45);
+  color: #ffffff;
+}
+
+.pt-arrow--prev {
+  left: 18px;
+}
+
+.pt-arrow--next {
+  right: 18px;
+}
+
+.pt-dots {
+  position: absolute;
+  top: 44px;
+  left: 50%;
+  z-index: 3;
+  transform: translateX(-50%);
+  display: flex;
+  gap: 6px;
+  padding: 5px 8px;
+  border-radius: 999px;
+  background: rgba(0, 0, 0, 0.35);
+}
+
+.pt-dot {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.5);
+}
+
+.pt-dot--on {
+  background: #ffffff;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .pt-image {
+    animation: none;
+  }
+}

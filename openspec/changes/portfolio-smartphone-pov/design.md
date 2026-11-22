@@ -88,7 +88,7 @@ No Files, o conteúdo já existe em `apps/files/filesData.ts`: locais, arquivos 
 
 ### 8. Performance e carregamento
 
-- **Imagens no ProjTok**: cada projeto pode ter `image: { src, alt }`, com o arquivo em `public/media/` (helper `mediaUrl`). O card usa `object-fit: cover` e uma sombra na base para a legenda continuar legível. A imagem do primeiro card carrega logo (`loading="eager"`); as demais, sob demanda (`lazy`). Se o arquivo falhar, o card volta ao gradiente com a animação CSS. O primeiro projeto traz uma ilustração própria de exemplo (`public/media/portfolio.svg`), a ser trocada por prints reais.
+- **Galeria no ProjTok** (`apps/projtok/ProjectGallery.tsx`): cada projeto tem `images: [{ src, alt, background? }]`, com os arquivos em `public/media/` (helper `mediaUrl`). Com mais de uma imagem, o card ganha botões de anterior e próxima (com volta ao início/fim), indicadores e atalho pelas setas do teclado. A função `chooseFit` (`imageFit.ts`) compara a proporção e o tamanho da imagem com o card: se servem, usa `cover`; se a imagem é menor, `scale-down` (inteira, sem ampliar); senão `contain` (inteira, ajustada). Fora do `cover`, o resto do card é um fundo sólido, com a cor definida por `background` ou tirada dos cantos da imagem. A legenda e os controles ficam em painéis escuros próprios, e a galeria começa abaixo da barra de status. A imagem do primeiro card carrega logo; as demais, sob demanda; se nenhuma carregar, o card volta ao gradiente com a animação CSS.
 - Imagens com `loading="lazy"` no InstaMe.
 - Conteúdo textual renderizado imediatamente, sem animação de digitação bloqueante.
 

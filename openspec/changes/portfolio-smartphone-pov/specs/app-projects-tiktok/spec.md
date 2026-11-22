@@ -22,22 +22,62 @@ Cada card SHALL conter uma imagem de capa (ou, sem imagem, um fundo em gradiente
 - **WHEN** um projeto não possui `repoUrl` ou `liveUrl`
 - **THEN** o botão correspondente não é exibido
 
-### Requirement: Imagem de capa do projeto
-Quando um projeto tem imagem, o card SHALL exibi-la cobrindo toda a área do card, com texto alternativo, e SHALL escurecer a base da imagem para manter a legenda legível.
+### Requirement: Várias imagens por projeto
+Um projeto SHALL poder ter uma ou mais imagens no mesmo card; com mais de uma, o card SHALL exibir botões para voltar à imagem anterior e ir para a próxima, e indicadores da posição.
 
-#### Scenario: Projeto com imagem
-- **WHEN** um projeto possui `image` definida
-- **THEN** a imagem preenche o card sem distorção
-- **AND** a legenda e as tags continuam legíveis sobre a imagem
+#### Scenario: Trocar de imagem
+- **WHEN** o visitante toca em "Next image"
+- **THEN** a próxima imagem do projeto é exibida
+- **WHEN** toca em "Previous image"
+- **THEN** a imagem anterior é exibida
 
-#### Scenario: Carregamento
-- **WHEN** o ProjTok é aberto
-- **THEN** a imagem do primeiro card carrega imediatamente
-- **AND** as imagens dos demais cards carregam sob demanda
+#### Scenario: Fim da lista
+- **WHEN** o visitante avança a partir da última imagem
+- **THEN** o card volta à primeira imagem
+- **AND** o mesmo vale para voltar a partir da primeira
 
-#### Scenario: Imagem que não carrega
-- **WHEN** o arquivo da imagem falha ao carregar
-- **THEN** o card volta a exibir o fundo em gradiente com a animação em CSS
+#### Scenario: Teclado
+- **WHEN** o card está visível e o visitante pressiona as setas esquerda ou direita
+- **THEN** a imagem anterior ou a próxima é exibida
+
+#### Scenario: Imagem única
+- **WHEN** o projeto tem apenas uma imagem
+- **THEN** os botões e os indicadores não são exibidos
+
+### Requirement: Imagem inteira com fundo sólido
+O sistema SHALL preencher o card com a imagem somente quando a proporção e a resolução forem adequadas; caso contrário SHALL exibi-la inteira, sem cortes, e completar o restante do card com um fundo sólido.
+
+#### Scenario: Proporção e resolução adequadas
+- **WHEN** a proporção da imagem difere até 20% da do card e a largura é de pelo menos 85% da do card
+- **THEN** a imagem preenche todo o card
+
+#### Scenario: Proporção diferente
+- **WHEN** a imagem tem proporção muito diferente da do card, como uma tela de computador
+- **THEN** a imagem aparece inteira, sem cortes
+- **AND** o restante do card é completado com um fundo sólido
+
+#### Scenario: Imagem pequena
+- **WHEN** a imagem é menor que o card
+- **THEN** a imagem aparece inteira no tamanho original, sem ampliar
+- **AND** o restante do card é completado com um fundo sólido
+
+#### Scenario: Cor do fundo sólido
+- **WHEN** a imagem aparece inteira
+- **THEN** o fundo usa a cor definida para a imagem ou, se não houver, a cor média dos cantos da imagem
+
+### Requirement: Legibilidade sobre as imagens
+O texto do projeto e os controles SHALL ficar sobre painéis escuros próprios, de modo que o fundo da imagem continue sólido e o texto legível em qualquer imagem.
+
+#### Scenario: Imagem clara
+- **WHEN** a imagem do card é clara
+- **THEN** a legenda, a tag e os botões continuam legíveis
+
+### Requirement: Carregamento das imagens
+A imagem do primeiro card SHALL carregar imediatamente e as demais sob demanda; se nenhuma imagem de um projeto carregar, o card SHALL voltar ao fundo em gradiente com a animação em CSS.
+
+#### Scenario: Falha total
+- **WHEN** todas as imagens de um projeto falham ao carregar
+- **THEN** o card exibe o gradiente com a animação em CSS
 
 ### Requirement: Respeita movimento reduzido
 O sistema SHALL respeitar `prefers-reduced-motion` desativando a animação do fundo dos cards.

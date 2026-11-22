@@ -1,7 +1,8 @@
-import { useEffect, useRef, useState } from 'react';
+import { useCallback, useEffect, useRef, useState } from 'react';
 import { PROJECTS } from '../../content/projects';
 import { useAppStore } from '../../state/appStore';
 import { useNavigation } from '../../state/navigation';
+import { ProjectGallery } from './ProjectGallery';
 
 const railIcon = {
   width: 22,
@@ -23,8 +24,9 @@ export function ProjTokApp() {
   const nav = useNavigation();
   const feed = useRef<HTMLDivElement>(null);
   const active = state.projtokIndex;
-  // Imagens que falharam ao carregar voltam ao fundo em gradiente.
-  const [failed, setFailed] = useState<ReadonlySet<string>>(new Set());
+  // Projetos cujas imagens falharam por completo voltam ao fundo em gradiente.
+  const [noImages, setNoImages] = useState<ReadonlySet<string>>(new Set());
+  const markNoImages = useCallback((id: string) => setNoImages((set) => new Set(set).add(id)), []);
 
   // Restaura a posição do feed ao reabrir o app.
   useEffect(() => {
@@ -69,27 +71,21 @@ export function ProjTokApp() {
 
       <div className="pt-feed" ref={feed} tabIndex={0} aria-label="Projects feed">
         {PROJECTS.map((project, index) => {
-          const image = project.image && !failed.has(project.id) ? project.image : null;
+          const images = project.images && project.images.length > 0 && !noImages.has(project.id) ? project.images : null;
           return (
           <article
             key={project.id}
-            className={`pt-card${index === active ? ' pt-card--active' : ''}`}
+            className={`pt-card${index === active ? ' pt-card--active' : ''}${images ? ' pt-card--image' : ''}`}
             data-index={index}
             style={{ background: project.gradient }}
           >
-            {image ? (
-              <>
-                <img
-                  className="pt-image"
-                  src={image.src}
-                  alt={image.alt}
-                  loading={index === 0 ? 'eager' : 'lazy'}
-                  decoding="async"
-                  draggable={false}
-                  onError={() => setFailed((set) => new Set(set).add(project.id))}
-                />
-                <span className="pt-shade" aria-hidden="true" />
-              </>
+            {images ? (
+              <ProjectGallery
+                images={images}
+                active={index === active}
+                eager={index === 0}
+                onEmpty={() => markNoImages(project.id)}
+              />
             ) : (
               <div className="pt-demo" aria-hidden="true">
                 <span className="pt-demo__orb pt-demo__orb--a" />
