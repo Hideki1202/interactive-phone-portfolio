@@ -60,8 +60,16 @@ export const HIGHLIGHTS: readonly Highlight[] = [
     label: 'Career',
     gradient: 'linear-gradient(135deg, #2fb59a, #1f8a5b)',
     slides: [
-      { title: 'Career', text: 'Add your current role and what you work on.' },
-      { title: 'Next', text: 'Add the kind of role and team you are looking for.' },
+      {
+        title: 'PicPay',
+        text: 'My professional experience begins here: from internal web applications to the mobile products that make up PicPay\x27s Shop.',
+        image: { src: mediaUrl('trabalho.jpeg'), alt: 'A group of people sitting in front of the PicPay logo at the PicPay office' },
+      },
+      {
+        title: 'Gazeta',
+        text: 'Before that, I volunteered at my school\x27s Gazeta, where I developed my design skills.',
+        image: { src: mediaUrl('trabalho.png'), alt: 'A Figma file with the covers designed for the school Gazeta videos' },
+      },
     ],
   },
   {
@@ -78,7 +86,7 @@ export const HIGHLIGHTS: readonly Highlight[] = [
   },
 ];
 
-export type PostType = 'event' | 'certificate' | 'behind the scenes' | 'milestone' | 'places' | 'school';
+export type PostType = 'event' | 'certificate' | 'behind the scenes' | 'milestone' | 'places' | 'school' | 'work';
 
 export interface Post {
   id: string;
@@ -93,16 +101,30 @@ export interface Post {
 
 export const POSTS: readonly Post[] = [
   {
+    id: 'work',
+    type: 'work',
+    date: 'Nov 2026',
+    caption:
+      'My professional experience begins at PicPay, where I went from building internal web applications to developing the mobile products that make up PicPay\x27s Shop. Before that, I volunteered at my school\x27s Gazeta, where I developed my design skills.',
+    images: [
+      { src: mediaUrl('trabalho.jpeg'), alt: 'A group of people sitting in front of the PicPay logo at the PicPay office' },
+      { src: mediaUrl('trabalho (2).jpeg'), alt: 'A desk at PicPay with a laptop and a monitor showing a green PicPay slide about an award vote' },
+      { src: mediaUrl('trabalho (2).jpeg'), alt: 'A desk at PicPay with a laptop and a monitor showing a green PicPay slide about an award vote' },
+      { src: mediaUrl('trabalho.png'), alt: 'A Figma file with the covers designed for the school Gazeta videos' },
+    ],
+    gradient: 'linear-gradient(160deg, #0b3d2e, #21c25e)',
+  },
+  {
     id: 'events',
     type: 'event',
     date: 'Nov 2026',
     caption:
       'I really enjoy events and going to spaces where I can learn new things. From FIAP NEXT to Google Cloud Summit Brasil and MongoDB.local São Paulo, plus hands-on workshops, every one of them teaches me something and brings me closer to people who love technology.',
     images: [
-      { src: mediaUrl('events (1).jpeg'), alt: 'The FIAP NEXT 2026 stage with a large banner and colorful lights' },
+            { src: mediaUrl('events (3).jpeg'), alt: 'Event badges and lanyards, including MongoDB.local São Paulo, hanging in front of a keyboard and a code editor' },
       { src: mediaUrl('events (4).jpeg'), alt: 'A large hall at Google Cloud Summit Brasil with big screens and an audience at tables' },
-      { src: mediaUrl('events (3).jpeg'), alt: 'Event badges and lanyards, including MongoDB.local São Paulo, hanging in front of a keyboard and a code editor' },
       { src: mediaUrl('events (2).jpeg'), alt: 'Young people at wooden tables working with paper, rulers and materials in a hands-on workshop' },
+      { src: mediaUrl('events (1).jpeg'), alt: 'The FIAP NEXT 2026 stage with a large banner and colorful lights' },
     ],
     gradient: 'linear-gradient(160deg, #3b1f6b, #4aa8ff)',
   },
