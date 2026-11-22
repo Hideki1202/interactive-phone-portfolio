@@ -201,7 +201,6 @@ export const SKILLS: readonly Skill[] = [
       "Figma is where I do my design work. My first big use of it was the school Gazeta, as a volunteer editorial designer (Apr 2024 to Dec 2025).",
       "There I laid out the monthly editions: I organized the articles and built the visual hierarchy of content about technology, the financial market and school life, always aiming for pages that were consistent and easy to read.",
       "That experience taught me layout, visual hierarchy, consistency and working with a recurring deadline, and I carry all of it into my front-end work.",
-      "I also used Figma to prototype the screens of ConstruConecta, defining the interface and the user experience before the code.",
     ],
   },
 ];
