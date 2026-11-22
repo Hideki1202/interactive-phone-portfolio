@@ -1,12 +1,12 @@
-import { useAppStore } from '../state/appStore';
 import { INSTALLED_APPS } from '../state/apps';
+import { useNavigation } from '../state/navigation';
 import { DOCK_ICONS } from './DockIcons';
 
 const DOCK_APPS = INSTALLED_APPS.filter((app) => app.placement === 'dock');
 
-/** Dock fixo com os quatro apps de acesso rápido. */
+/** Dock com os quatro apps de acesso rápido; aparece só na tela inicial. */
 export function Dock() {
-  const { state, dispatch } = useAppStore();
+  const nav = useNavigation();
 
   return (
     <nav className="dock" aria-label="Quick access">
@@ -17,8 +17,7 @@ export function Dock() {
           className="dock__button"
           style={{ background: app.color }}
           aria-label={`Open ${app.label}`}
-          aria-current={state.activeApp === app.id ? 'page' : undefined}
-          onClick={() => dispatch({ type: 'open', id: app.id })}
+          onClick={() => nav.openApp(app.id)}
         >
           {DOCK_ICONS[app.id]}
         </button>

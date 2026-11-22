@@ -3,10 +3,12 @@ import { NotesApp } from '../apps/notes/NotesApp';
 import { PlaceholderApp } from '../apps/PlaceholderApp';
 import { useAppStore } from '../state/appStore';
 import { INSTALLED_APPS } from '../state/apps';
+import { useNavigation } from '../state/navigation';
 
 /** Renderiza o app ativo. Files e Notes têm tela cheia própria; os demais usam a barra genérica. */
 export function AppHost() {
-  const { state, dispatch } = useAppStore();
+  const { state } = useAppStore();
+  const nav = useNavigation();
   const app = INSTALLED_APPS.find((a) => a.id === state.activeApp);
   if (!app) return null;
 
@@ -16,7 +18,7 @@ export function AppHost() {
   return (
     <div className="app-host">
       <header className="app-host__bar">
-        <button type="button" onClick={() => dispatch({ type: 'home' })} aria-label="Back to home screen">
+        <button type="button" onClick={nav.goBack} aria-label="Back">
           ‹ Back
         </button>
         <span>{app.label}</span>

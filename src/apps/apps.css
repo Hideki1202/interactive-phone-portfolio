@@ -2,11 +2,10 @@
 .app-full {
   position: relative;
   height: 100%;
-  padding: 46px 16px 16px;
+  padding: 46px 16px 32px;
   box-sizing: border-box;
   overflow-y: auto;
   color: #111111;
-  animation: app-switch-in 320ms cubic-bezier(0.22, 0.8, 0.3, 1);
 }
 
 .files-app {
@@ -17,53 +16,6 @@
 .notes-app {
   background: #ffffff;
   --accent: #b97d00;
-}
-
-@keyframes app-switch-in {
-  from {
-    opacity: 0;
-    transform: translateX(32%) scale(0.96);
-  }
-  to {
-    opacity: 1;
-    transform: none;
-  }
-}
-
-/* Files "sai" para a esquerda antes de o Notes entrar pela direita. */
-.files-screen {
-  transition:
-    transform 240ms ease-in,
-    opacity 240ms ease-in;
-}
-
-.files-screen--leaving {
-  transform: translateX(-28%) scale(0.94);
-  opacity: 0;
-}
-
-@keyframes app-fade-in {
-  from {
-    opacity: 0;
-  }
-  to {
-    opacity: 1;
-  }
-}
-
-/* Movimento reduzido: sem deslizar nem escalar, só um fade para marcar a troca de app. */
-@media (prefers-reduced-motion: reduce) {
-  .app-full {
-    animation: app-fade-in 240ms ease-out;
-  }
-
-  .files-screen {
-    transition: opacity 240ms ease-in;
-  }
-
-  .files-screen--leaving {
-    transform: none;
-  }
 }
 
 /* Botões e campos dos apps. */
@@ -295,7 +247,7 @@
   display: flex;
   justify-content: space-around;
   align-items: center;
-  padding: 10px 8px;
+  padding: 10px 8px 26px;
   background: #e9e9ee;
   color: #1c1c1e;
 }

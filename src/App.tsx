@@ -2,19 +2,17 @@ import { AppHost } from './shell/AppHost';
 import { HomeScreen } from './shell/HomeScreen';
 import { PhoneShell } from './shell/PhoneShell';
 import { AppStoreProvider, useAppStore } from './state/appStore';
+import { useNavigation } from './state/navigation';
 import './shell/shell.css';
 import './apps/apps.css';
 
 function Shell() {
-  const { state, dispatch } = useAppStore();
+  const { state } = useAppStore();
+  const nav = useNavigation();
 
   return (
     <PhoneShell>
-      {state.activeApp ? (
-        <AppHost />
-      ) : (
-        <HomeScreen onOpenApp={(id) => dispatch({ type: 'open', id })} />
-      )}
+      {state.activeApp ? <AppHost /> : <HomeScreen onOpenApp={nav.openApp} />}
     </PhoneShell>
   );
 }

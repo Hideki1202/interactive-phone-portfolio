@@ -1,4 +1,5 @@
 import { useAppStore } from '../../state/appStore';
+import { useNavigation } from '../../state/navigation';
 import { NOTES } from '../files/filesData';
 
 function formatNow(): string {
@@ -42,11 +43,12 @@ function Toolbar() {
 
 /** App Notes: mostra o texto do arquivo aberto no Files. */
 export function NotesApp() {
-  const { state, dispatch } = useAppStore();
+  const { state } = useAppStore();
+  const nav = useNavigation();
   const note = state.activeNote ? NOTES[state.activeNote] : undefined;
   if (!note) return null;
 
-  const close = () => dispatch({ type: 'closeNote' });
+  const close = nav.goBack;
 
   return (
     <div className="app-full notes-app">

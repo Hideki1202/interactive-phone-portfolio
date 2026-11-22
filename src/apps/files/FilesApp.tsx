@@ -1,8 +1,7 @@
-import { useEffect, useRef, useState } from 'react';
+import { useState } from 'react';
 import { useAppStore } from '../../state/appStore';
+import { useNavigation } from '../../state/navigation';
 import { FILES, LOCATIONS, openResume, type FileDefinition } from './filesData';
-
-const LEAVE_MS = 240;
 
 function Chevron() {
   return (
@@ -64,7 +63,7 @@ function LocationIcon({ id, color }: { id: string; color: string }) {
 }
 
 function BrowseScreen() {
-  const { dispatch } = useAppStore();
+  const nav = useNavigation();
   const [query, setQuery] = useState('');
   const locations = LOCATIONS.filter((l) => l.label.toLowerCase().includes(query.trim().toLowerCase()));
 
@@ -80,7 +79,7 @@ function BrowseScreen() {
             <button
               type="button"
               className="files-row"
-              onClick={() => dispatch({ type: 'setFilesLocation', location: loc.label })}
+              onClick={() => nav.openLocation(loc.label)}
             >
               <LocationIcon id={loc.id} color={loc.color} />
               <span className="files-row__label">{loc.label}</span>
@@ -111,12 +110,8 @@ function FileIcon({ kind }: { kind: FileDefinition['kind'] }) {
 }
 
 function FileListScreen({ location }: { location: string }) {
-  const { dispatch } = useAppStore();
+  const nav = useNavigation();
   const [query, setQuery] = useState('');
-  const [leaving, setLeaving] = useState(false);
-  const timer = useRef<number>();
-
-  useEffect(() => () => window.clearTimeout(timer.current), []);
 
   const files = FILES.filter((f) => f.name.toLowerCase().includes(query.trim().toLowerCase()));
 
@@ -125,16 +120,14 @@ function FileListScreen({ location }: { location: string }) {
       openResume();
       return;
     }
-    // Animação de redirecionamento: Files sai para a esquerda e Notes entra pela direita.
-    // Com movimento reduzido, o CSS troca o deslize por um fade (sem movimento).
-    setLeaving(true);
-    timer.current = window.setTimeout(() => dispatch({ type: 'openNote', id: file.id }), LEAVE_MS);
+    // Redireciona para o Notes com a animação de deslizar.
+    nav.openNote(file.id);
   };
 
   return (
-    <div className={`files-screen${leaving ? ' files-screen--leaving' : ''}`}>
+    <div className="files-screen">
       <div className="files-nav">
-        <button type="button" className="files-back" onClick={() => dispatch({ type: 'setFilesLocation', location: null })}>
+        <button type="button" className="files-back" onClick={nav.goBack}>
           <svg width="10" height="16" viewBox="0 0 10 16" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
             <path d="M8 1L2 8l6 7" />
           </svg>

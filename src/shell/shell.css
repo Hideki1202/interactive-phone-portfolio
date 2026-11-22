@@ -147,30 +147,6 @@ button:focus-visible {
   padding: 16px;
 }
 
-/* Transição curta entre home e app. Desativada com movimento reduzido. */
-@keyframes screen-enter {
-  from {
-    opacity: 0;
-    transform: translateY(8px);
-  }
-  to {
-    opacity: 1;
-    transform: none;
-  }
-}
-
-.app-host,
-.home-grid {
-  animation: screen-enter 180ms ease-out;
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .app-host,
-  .home-grid {
-    animation: none;
-  }
-}
-
 /* Desktop: aparelho centralizado sobre fundo simples. */
 @media (min-width: 768px) and (pointer: fine) {
   body {
@@ -327,7 +303,7 @@ body {
   position: absolute;
   left: 12px;
   right: 12px;
-  bottom: 12px;
+  bottom: 24px;
   padding: 8px 12px;
   border-radius: 26px;
   border-top: 0;
@@ -337,10 +313,6 @@ body {
   box-shadow: 0 0 0 1px rgba(255, 255, 255, 0.4);
 }
 
-.screen-content {
-  padding-bottom: 92px;
-  box-sizing: border-box;
-}
 
 /* Com mouse, a bolinha substitui o cursor dentro da tela do aparelho. */
 @media (pointer: fine) {
@@ -401,5 +373,178 @@ body {
 @media (min-width: 768px) and (pointer: fine) {
   .phone {
     height: min(var(--phone-height), calc(100dvh - 64px));
+  }
+}
+
+/* Layout: o conteúdo ocupa a tela toda; o dock só existe na home e flutua sobre o conteúdo dela. */
+.home-grid {
+  padding-bottom: 120px;
+}
+
+.app-host__content {
+  padding-bottom: 32px;
+}
+
+.dock {
+  z-index: 4;
+  animation: ms-fade-in 260ms ease-out;
+}
+
+/* Gestos: bordas laterais (voltar) e barra inferior (home). */
+.gesture {
+  position: absolute;
+  z-index: 5;
+  touch-action: none;
+  user-select: none;
+}
+
+.gesture--left,
+.gesture--right {
+  top: 56px;
+  bottom: 28px;
+  width: 14px;
+}
+
+.gesture--left {
+  left: 0;
+}
+
+.gesture--right {
+  right: 0;
+}
+
+.gesture--bottom {
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 28px;
+  display: grid;
+  place-items: center;
+}
+
+.home-indicator {
+  width: 124px;
+  height: 5px;
+  border-radius: 3px;
+  background: #0b1b2b;
+  opacity: 0.8;
+}
+
+.gesture--bottom:focus-visible {
+  outline: 3px solid var(--focus-ring);
+  outline-offset: -3px;
+}
+
+/* Transições entre telas: a tela atual sai (exit) e a nova entra (enter). */
+.screen-content[data-phase='exit'] {
+  animation-duration: 180ms;
+  animation-timing-function: ease-in;
+  animation-fill-mode: forwards;
+}
+
+.screen-content[data-phase='enter'] {
+  animation-duration: 260ms;
+  animation-timing-function: cubic-bezier(0.22, 0.8, 0.3, 1);
+  animation-fill-mode: both;
+}
+
+/* Abrir app a partir da home: a home cresce e some, o app dá zoom a partir do centro. */
+.screen-content[data-phase='exit'][data-kind='open'] {
+  animation-name: ms-out-grow;
+}
+.screen-content[data-phase='enter'][data-kind='open'] {
+  animation-name: ms-in-zoom;
+}
+
+/* Voltar para a home: o app encolhe e some, a home volta de leve. */
+.screen-content[data-phase='exit'][data-kind='home'] {
+  animation-name: ms-out-shrink;
+}
+.screen-content[data-phase='enter'][data-kind='home'] {
+  animation-name: ms-in-grow;
+}
+
+/* Entrar em uma sub-tela: a atual sai para a esquerda, a nova vem da direita. */
+.screen-content[data-phase='exit'][data-kind='push'] {
+  animation-name: ms-out-left;
+}
+.screen-content[data-phase='enter'][data-kind='push'] {
+  animation-name: ms-in-right;
+}
+
+/* Voltar um passo: a atual sai para a direita, a anterior vem da esquerda. */
+.screen-content[data-phase='exit'][data-kind='back'] {
+  animation-name: ms-out-right;
+}
+.screen-content[data-phase='enter'][data-kind='back'] {
+  animation-name: ms-in-left;
+}
+
+@keyframes ms-out-grow {
+  to {
+    opacity: 0;
+    transform: scale(1.12);
+  }
+}
+@keyframes ms-in-zoom {
+  from {
+    opacity: 0;
+    transform: scale(0.8);
+  }
+}
+@keyframes ms-out-shrink {
+  to {
+    opacity: 0;
+    transform: scale(0.8);
+  }
+}
+@keyframes ms-in-grow {
+  from {
+    opacity: 0;
+    transform: scale(1.12);
+  }
+}
+@keyframes ms-out-left {
+  to {
+    opacity: 0;
+    transform: translateX(-30%);
+  }
+}
+@keyframes ms-in-right {
+  from {
+    opacity: 0;
+    transform: translateX(30%);
+  }
+}
+@keyframes ms-out-right {
+  to {
+    opacity: 0;
+    transform: translateX(30%);
+  }
+}
+@keyframes ms-in-left {
+  from {
+    opacity: 0;
+    transform: translateX(-30%);
+  }
+}
+@keyframes ms-fade-in {
+  from {
+    opacity: 0;
+  }
+}
+@keyframes ms-fade-out {
+  to {
+    opacity: 0;
+  }
+}
+
+/* Movimento reduzido: sem deslizar nem escalar, só um fade para marcar a troca. */
+@media (prefers-reduced-motion: reduce) {
+  .screen-content[data-phase='exit'][data-kind] {
+    animation-name: ms-fade-out;
+  }
+  .screen-content[data-phase='enter'][data-kind] {
+    animation-name: ms-fade-in;
   }
 }
