@@ -1,19 +1,38 @@
 /**
  * Conteúdo do InstaMe. ATENÇÃO: bio, destaques e publicações são EXEMPLOS;
- * substitua pelo seu conteúdo real (e por fotos) antes de publicar.
+ * substitua pelo seu conteúdo real antes de publicar.
+ *
+ * FOTOS: coloque os arquivos em `public/media/` e referencie com `mediaUrl`. Pode haver foto
+ * no avatar (`avatar`), na capa de cada destaque (`cover`), em cada slide de destaque
+ * (`image`) e em cada post (`images`, com várias fotos por post). Fotos fora da proporção
+ * do espaço aparecem inteiras, com fundo sólido. Ex.: `images: [{ src: mediaUrl('foto.jpg'), alt: 'Descrição' }]`.
  */
-export const INSTA_PROFILE = {
-  handle: 'matheus.hideki',
+import { mediaUrl, type Photo } from './media';
+
+export interface InstaProfile {
+  handle: string;
+  name: string;
+  role: string;
+  bio: string;
+  location: string;
+  /** Foto do perfil; sem ela, aparecem as iniciais. */
+  avatar?: Photo;
+}
+
+export const INSTA_PROFILE: InstaProfile = {
+  handle: '@hxdekygg',
   name: 'Matheus Hideki',
   role: 'Software Developer',
-  bio: 'I build interactive web experiences. Currently exploring React, TypeScript and good UX.',
+  bio: 'Mobile & Web Developer specializing in Angular, Nest Kotlin, and React Native. Passionate about building responsive, scalable, and user-centric applications across web and mobile platforms.',
   /** Preencha com a sua cidade e país. */
-  location: 'Your City, Country',
+  location: 'São Paulo, SP, Brazil',
 };
 
 export interface HighlightSlide {
   title: string;
   text: string;
+  /** Foto de fundo do slide (opcional). */
+  image?: Photo;
 }
 
 export interface Highlight {
@@ -21,6 +40,8 @@ export interface Highlight {
   label: string;
   /** Emoji-free glyph: first letter on a gradient. */
   gradient: string;
+  /** Foto da capa redonda do destaque; sem ela, aparece a inicial sobre o gradiente. */
+  cover?: Photo;
   slides: HighlightSlide[];
 }
 
@@ -64,6 +85,9 @@ export interface Post {
   type: PostType;
   date: string;
   caption: string;
+  /** Fotos do post, em ordem; com mais de uma, o post ganha botões de anterior e próxima. */
+  images?: Photo[];
+  /** Fundo do post quando não há fotos (ou se elas não carregarem). */
   gradient: string;
 }
 
@@ -73,6 +97,7 @@ export const POSTS: readonly Post[] = [
     type: 'milestone',
     date: 'Nov 2026',
     caption: 'Started building this interactive phone portfolio. Every app is a section of my story.',
+    images: [{ src: mediaUrl('portfolio.svg'), alt: 'Illustration of the home screen of this interactive phone portfolio' }],
     gradient: 'linear-gradient(160deg, #1f3c88, #2fb59a)',
   },
   {

@@ -1,5 +1,5 @@
 import { useCallback, useEffect, useRef, useState } from 'react';
-import type { ProjectImage } from '../../content/projects';
+import type { Photo } from '../../content/media';
 import { chooseFit } from './imageFit';
 
 /** Fundo sólido padrão quando não dá para descobrir a cor da imagem. */
@@ -43,7 +43,11 @@ function sampleCornerColor(img: HTMLImageElement): string | null {
 }
 
 interface ProjectGalleryProps {
-  images: readonly ProjectImage[];
+  images: readonly Photo[];
+  /** Classe extra no elemento raiz, para ajustar o layout em outros apps (ex.: posts do InstaMe). */
+  className?: string;
+  /** Onde ficam as imagens inteiras (não cortadas): `top` sobe um pouco; `center` centraliza. */
+  align?: 'top' | 'center';
   /** Só o card visível responde ao teclado. */
   active: boolean;
   /** Primeiro card: carrega a imagem logo; os demais, sob demanda. */
@@ -57,7 +61,7 @@ interface ProjectGalleryProps {
  * quando a proporção ou a resolução não serve para preencher o card, e o resto é
  * completado com um fundo sólido.
  */
-export function ProjectGallery({ images, active, eager, onEmpty }: ProjectGalleryProps) {
+export function ProjectGallery({ images, active, eager, onEmpty, className, align = 'top' }: ProjectGalleryProps) {
   const root = useRef<HTMLDivElement>(null);
   const [slide, setSlide] = useState(0);
   const [bad, setBad] = useState<ReadonlySet<string>>(new Set());
@@ -110,14 +114,14 @@ export function ProjectGallery({ images, active, eager, onEmpty }: ProjectGaller
   const fill = current.background ?? info?.fill ?? DEFAULT_FILL;
 
   return (
-    <div className="pt-gallery" ref={root} style={{ background: fill }}>
+    <div className={`pt-gallery${className ? ` ${className}` : ''}`} ref={root} style={{ background: fill }}>
       <img
         key={current.src}
         className="pt-image"
         src={current.src}
         alt={current.alt}
         // Imagens inteiras sobem um pouco, para ficar no espaço livre acima do painel da legenda.
-        style={{ objectFit: fit, objectPosition: fit === 'cover' ? 'center' : '50% 28%' }}
+        style={{ objectFit: fit, objectPosition: fit === 'cover' || align === 'center' ? 'center' : '50% 28%' }}
         loading={eager ? 'eager' : 'lazy'}
         decoding="async"
         draggable={false}
