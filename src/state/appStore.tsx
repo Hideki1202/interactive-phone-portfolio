@@ -10,12 +10,19 @@ export interface PerAppState {
 export interface AppStoreState {
   activeApp: AppId | null;
   appState: Record<AppId, PerAppState>;
+  /** Local aberto no app Files (null = tela Browse). Preservado ao ir ao Notes e voltar. */
+  filesLocation: string | null;
+  /** Id da nota aberta no app Notes. */
+  activeNote: string | null;
 }
 
 export type AppAction =
   | { type: 'open'; id: AppId }
   | { type: 'home' }
-  | { type: 'increment'; id: AppId };
+  | { type: 'increment'; id: AppId }
+  | { type: 'setFilesLocation'; location: string | null }
+  | { type: 'openNote'; id: string }
+  | { type: 'closeNote' };
 
 const initialAppState = Object.fromEntries(
   INSTALLED_APPS.map((app) => [app.id, { counter: 0 }]),
@@ -24,6 +31,8 @@ const initialAppState = Object.fromEntries(
 export const initialAppStore: AppStoreState = {
   activeApp: null,
   appState: initialAppState,
+  filesLocation: null,
+  activeNote: null,
 };
 
 export function appReducer(state: AppStoreState, action: AppAction): AppStoreState {
@@ -42,6 +51,12 @@ export function appReducer(state: AppStoreState, action: AppAction): AppStoreSta
         },
       };
     }
+    case 'setFilesLocation':
+      return { ...state, filesLocation: action.location };
+    case 'openNote':
+      return { ...state, activeApp: 'notes', activeNote: action.id };
+    case 'closeNote':
+      return { ...state, activeApp: 'files', activeNote: null };
     default:
       return state;
   }
