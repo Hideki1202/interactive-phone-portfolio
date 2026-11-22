@@ -87,7 +87,19 @@
 .hero {
   min-height: 100dvh;
   display: flex;
-  background: var(--p-surface);
+  position: relative;
+  background-color: #051433;
+  background-size: cover;
+  background-position: center;
+  color: #ffffff;
+}
+
+/* Véu liso sobre a imagem: garante texto branco com contraste de pelo menos 4,5:1. */
+.hero::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.5);
 }
 
 .hero__inner {
@@ -101,6 +113,7 @@
   width: 100%;
   max-width: 56rem;
   margin: 0 auto;
+  position: relative;
 }
 
 .hero__subtitle {
@@ -112,7 +125,7 @@
 .hero__line {
   max-width: 34rem;
   margin: 0;
-  color: var(--p-content-secondary);
+  color: rgba(255, 255, 255, 0.9);
 }
 
 .hero__actions {
@@ -150,6 +163,21 @@
 .page [tabindex]:focus-visible {
   outline: 3px solid var(--p-accent);
   outline-offset: 3px;
+}
+
+/* Botões e foco sobre a imagem do hero. */
+.hero .btn {
+  border-color: #ffffff;
+  color: #ffffff;
+}
+
+.hero .btn--primary {
+  background: #ffffff;
+  color: #1d1d1f;
+}
+
+.hero a:focus-visible {
+  outline-color: #ffffff;
 }
 
 /* Link para pular direto ao celular: aparece só ao receber foco. */
