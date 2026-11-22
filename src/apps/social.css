@@ -578,3 +578,21 @@
   font-size: 13px;
   font-weight: 600;
 }
+
+/* ProjTok: imagem de capa do projeto. */
+.pt-image {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  user-select: none;
+}
+
+/* Escurece a base do card para a legenda continuar legível sobre qualquer imagem. */
+.pt-shade {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(180deg, rgba(0, 0, 0, 0.25) 0%, rgba(0, 0, 0, 0) 28%, rgba(0, 0, 0, 0) 52%, rgba(0, 0, 0, 0.72) 100%);
+  pointer-events: none;
+}

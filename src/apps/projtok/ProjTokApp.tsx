@@ -1,4 +1,4 @@
-import { useEffect, useRef } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { PROJECTS } from '../../content/projects';
 import { useAppStore } from '../../state/appStore';
 import { useNavigation } from '../../state/navigation';
@@ -23,6 +23,8 @@ export function ProjTokApp() {
   const nav = useNavigation();
   const feed = useRef<HTMLDivElement>(null);
   const active = state.projtokIndex;
+  // Imagens que falharam ao carregar voltam ao fundo em gradiente.
+  const [failed, setFailed] = useState<ReadonlySet<string>>(new Set());
 
   // Restaura a posição do feed ao reabrir o app.
   useEffect(() => {
@@ -66,18 +68,35 @@ export function ProjTokApp() {
       </header>
 
       <div className="pt-feed" ref={feed} tabIndex={0} aria-label="Projects feed">
-        {PROJECTS.map((project, index) => (
+        {PROJECTS.map((project, index) => {
+          const image = project.image && !failed.has(project.id) ? project.image : null;
+          return (
           <article
             key={project.id}
             className={`pt-card${index === active ? ' pt-card--active' : ''}`}
             data-index={index}
             style={{ background: project.gradient }}
           >
-            <div className="pt-demo" aria-hidden="true">
-              <span className="pt-demo__orb pt-demo__orb--a" />
-              <span className="pt-demo__orb pt-demo__orb--b" />
-              <span className="pt-demo__orb pt-demo__orb--c" />
-            </div>
+            {image ? (
+              <>
+                <img
+                  className="pt-image"
+                  src={image.src}
+                  alt={image.alt}
+                  loading={index === 0 ? 'eager' : 'lazy'}
+                  decoding="async"
+                  draggable={false}
+                  onError={() => setFailed((set) => new Set(set).add(project.id))}
+                />
+                <span className="pt-shade" aria-hidden="true" />
+              </>
+            ) : (
+              <div className="pt-demo" aria-hidden="true">
+                <span className="pt-demo__orb pt-demo__orb--a" />
+                <span className="pt-demo__orb pt-demo__orb--b" />
+                <span className="pt-demo__orb pt-demo__orb--c" />
+              </div>
+            )}
 
             <div className="pt-rail">
               {project.repoUrl && (
@@ -108,7 +127,8 @@ export function ProjTokApp() {
               </ul>
             </div>
           </article>
-        ))}
+          );
+        })}
       </div>
     </div>
   );

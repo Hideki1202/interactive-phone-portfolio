@@ -28,7 +28,8 @@
 
 ## 4. Apps
 
-- [x] 4.1 **ProjTok**: feed vertical com snap scroll, cards com demonstração animada em CSS, legenda, tags e links de código/ao vivo (vídeos reais ainda pendentes)
+- [x] 4.1 **ProjTok**: feed vertical com snap scroll, cards com imagem de capa (ou gradiente animado em CSS quando não há imagem), legenda, tags e links de código/ao vivo
+- [ ] 4.8 Adicionar as imagens reais dos projetos em `public/media/` e referenciá-las em `src/content/projects.ts` (formato vertical ~720x1280, abaixo de ~300 KB)
 - [x] 4.2 **TechZap**: lista de skills como contatos, busca, filtro por categoria e conversa com mensagens exibidas de uma vez
 - [x] 4.3 **InstaMe**: bio, destaques que abrem como stories, grade de publicações e visualização de post com legenda
 - [x] 4.4 **Contacts (dock)**: cartão de contato do autor com barra de ícones (mail, linkedin, github), cartões de informação e `mailto:`
@@ -45,7 +46,7 @@
 
 ## 6. UX e acessibilidade (`ux-guidelines`)
 
-- [ ] 6.1 Garantir que conversas e vídeos carreguem sem animações de espera bloqueantes
+- [ ] 6.1 Garantir que conversas e imagens carreguem sem animações de espera bloqueantes
 - [ ] 6.2 Verificar que o CV fique a no máximo 3 toques da home e o Contacts a no máximo 2 gestos de qualquer app
 - [ ] 6.3 Revisar `aria-label` em todos os ícones, foco visível e suporte a `prefers-reduced-motion` nos apps novos
 - [ ] 6.4 Conferir contraste WCAG AA nos dois temas
@@ -54,7 +55,7 @@
 
 - [ ] 7.1 Revisar nomes, cores e ícones para garantir que são paródias próprias, sem assets oficiais
 - [ ] 7.2 Substituir o conteúdo de EXEMPLO por conteúdo real em `src/content/` (`skills.ts`, `projects.ts`, `instagram.ts`, `contact.ts`, `music.ts`)
-- [ ] 7.3 Comprimir vídeos (≤ 15 s, ≤ 3 MB) e gerar posters
+- [ ] 7.3 Otimizar as imagens dos projetos (tamanho e formato) antes de publicar
 
 ## 8. Contato e publicação
 

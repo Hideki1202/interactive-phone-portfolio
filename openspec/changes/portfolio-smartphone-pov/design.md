@@ -45,7 +45,7 @@ Ainda a criar: `scene/` (cena POV). Os apps `projtok`, `techzap`, `instame` e `c
 
 | Entidade | Campos principais |
 |---|---|
-| `Project` | `id`, `title`, `problem`, `solution`, `media` (vídeo/animação), `repoUrl`, `liveUrl`, `tags[]` |
+| `Project` | `id`, `title`, `problem`, `solution`, `image` (capa), `repoUrl`, `liveUrl`, `tags[]` |
 | `Skill` | `id`, `name`, `category`, `level` (1–5), `summary`, `dailyUse`, `projectIds[]` |
 | `Highlight` | `id`, `label`, `cover`, `items[]` |
 | `Post` | `id`, `image`, `caption`, `date`, `type` |
@@ -88,7 +88,7 @@ No Files, o conteúdo já existe em `apps/files/filesData.ts`: locais, arquivos 
 
 ### 8. Performance e carregamento
 
-- Vídeos do ProjTok com `preload="metadata"`, `poster` e `playsInline`; apenas o vídeo do slide ativo toca.
+- **Imagens no ProjTok**: cada projeto pode ter `image: { src, alt }`, com o arquivo em `public/media/` (helper `mediaUrl`). O card usa `object-fit: cover` e uma sombra na base para a legenda continuar legível. A imagem do primeiro card carrega logo (`loading="eager"`); as demais, sob demanda (`lazy`). Se o arquivo falhar, o card volta ao gradiente com a animação CSS. O primeiro projeto traz uma ilustração própria de exemplo (`public/media/portfolio.svg`), a ser trocada por prints reais.
 - Imagens com `loading="lazy"` no InstaMe.
 - Conteúdo textual renderizado imediatamente, sem animação de digitação bloqueante.
 
@@ -113,7 +113,7 @@ No Files, o conteúdo já existe em `apps/files/filesData.ts`: locais, arquivos 
 
 | Risco | Mitigação |
 |---|---|
-| Vídeos pesados atrasam a experiência | Vídeos curtos (≤ 15 s, ≤ 3 MB), comprimidos e com poster |
+| Imagens pesadas atrasam a experiência | Imagens ~720x1280 abaixo de ~300 KB, carregamento sob demanda |
 | Moldura POV ilegível em telas pequenas | Corte automático para o modo mobile e teste em viewports reais |
 | Paródia de marca interpretada como cópia | Nomes, cores e ícones próprios; revisão antes do deploy |
 | Gestos de borda atrapalharem cliques | Faixas laterais de só 14 px, menores que a margem do conteúdo |

@@ -1,0 +1,52 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 1280" width="720" height="1280" role="img" aria-label="Illustration of the interactive phone portfolio home screen">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#e9f3f7" />
+      <stop offset="0.55" stop-color="#c9dcea" />
+      <stop offset="1" stop-color="#7fb4e6" />
+    </linearGradient>
+    <linearGradient id="blue" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#5b8fe0" />
+      <stop offset="1" stop-color="#2a56c4" />
+    </linearGradient>
+    <linearGradient id="teal" x1="0" y1="1" x2="1" y2="0">
+      <stop offset="0" stop-color="#2fb59a" />
+      <stop offset="1" stop-color="#9ff0dc" />
+    </linearGradient>
+    <linearGradient id="insta" x1="0" y1="1" x2="1" y2="0">
+      <stop offset="0" stop-color="#f9a03f" />
+      <stop offset="0.55" stop-color="#e1306c" />
+      <stop offset="1" stop-color="#7a3cf0" />
+    </linearGradient>
+    <filter id="soft" x="-10%" y="-10%" width="120%" height="120%">
+      <feGaussianBlur stdDeviation="2.4" />
+    </filter>
+  </defs>
+
+  <rect width="720" height="1280" fill="url(#bg)" />
+  <path d="M-80 -40 H440 Q380 340 80 600 Q-120 760 -80 860 Z" fill="url(#blue)" filter="url(#soft)" />
+  <path d="M800 480 Q460 600 340 1000 Q360 1120 520 1200 L800 1280 Z" fill="url(#teal)" filter="url(#soft)" />
+  <path d="M-40 1360 Q280 1220 760 1400 V1520 H-40 Z" fill="#3f78d6" fill-opacity="0.55" filter="url(#soft)" />
+
+  <!-- App icons, as an illustration of the home screen -->
+  <g transform="translate(0 430)" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="22" fill="#0b1b2b" text-anchor="middle">
+    <rect x="60" y="150" width="120" height="120" rx="30" fill="#0b0b0d" />
+    <path d="M122 186v50M122 186c1 6 6 10 12 10" stroke="#fff" stroke-width="7" stroke-linecap="round" fill="none" />
+    <circle cx="112" cy="240" r="11" fill="#fff" />
+    <text x="120" y="304">ProjTok</text>
+
+    <rect x="210" y="150" width="120" height="120" rx="30" fill="#25c562" />
+    <circle cx="270" cy="208" r="32" fill="#fff" />
+    <text x="270" y="304">TechZap</text>
+
+    <rect x="360" y="150" width="120" height="120" rx="30" fill="url(#insta)" />
+    <rect x="396" y="186" width="48" height="48" rx="14" fill="none" stroke="#fff" stroke-width="6" />
+    <circle cx="420" cy="210" r="11" fill="none" stroke="#fff" stroke-width="6" />
+    <text x="420" y="304">InstaMe</text>
+
+    <rect x="510" y="150" width="120" height="120" rx="30" fill="#3b6fd8" />
+    <path d="M540 194a6 6 0 0 1 6-6h18l7 8h28a6 6 0 0 1 6 6v36a6 6 0 0 1-6 6h-53a6 6 0 0 1-6-6Z" fill="#fff" />
+    <text x="570" y="304">Files</text>
+  </g>
+
+</svg>
