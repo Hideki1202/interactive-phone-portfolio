@@ -1,16 +1,7 @@
-/** Vídeo curto de demonstração de um projeto (opcional). */
-export interface ProjectVideo {
-  /** Caminho do arquivo, normalmente em `public/media/` (veja `mediaUrl`). */
-  src: string;
-  /** Imagem exibida antes de o vídeo carregar; recomendado. */
-  poster?: string;
-}
-
-/** Monta a URL de um arquivo de `public/media/`, respeitando o `base` do Vite. */
-export function mediaUrl(file: string): string {
-  return `${import.meta.env.BASE_URL}media/${file}`;
-}
-
+/**
+ * Projetos exibidos no ProjTok. O primeiro é este próprio portfólio; os demais
+ * são EXEMPLOS. Troque pelos seus projetos reais (e preencha repoUrl/liveUrl).
+ */
 export interface Project {
   id: string;
   title: string;
@@ -18,20 +9,10 @@ export interface Project {
   tags: string[];
   repoUrl?: string;
   liveUrl?: string;
-  /**
-   * Vídeo de demonstração. Use MP4 (H.264), até ~15 s e ~3 MB, e coloque o arquivo
-   * em `public/media/`. Ex.: `video: { src: mediaUrl('demo.mp4'), poster: mediaUrl('demo.jpg') }`.
-   * Sem vídeo, o card mostra o gradiente com a demonstração animada em CSS.
-   */
-  video?: ProjectVideo;
-  /** Gradiente de fundo do card (fundo do vídeo enquanto carrega, ou da animação CSS). */
+  /** Gradiente de fundo do card, no lugar de um vídeo de demonstração. */
   gradient: string;
 }
 
-/**
- * Projetos exibidos no ProjTok. O primeiro é este próprio portfólio; os demais
- * são EXEMPLOS. Troque pelos seus projetos reais (e preencha repoUrl/liveUrl).
- */
 export const PROJECTS: readonly Project[] = [
   {
     id: 'portfolio',

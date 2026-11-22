@@ -28,8 +28,7 @@
 
 ## 4. Apps
 
-- [x] 4.1 **ProjTok**: feed vertical com snap scroll, cards com vídeo de demonstração (ou animação CSS quando não há vídeo), legenda, tags e links de código/ao vivo
-- [ ] 4.8 Adicionar os vídeos reais dos projetos em `public/media/` e referenciá-los em `src/content/projects.ts` (MP4, até ~15 s e ~3 MB, com poster)
+- [x] 4.1 **ProjTok**: feed vertical com snap scroll, cards com demonstração animada em CSS, legenda, tags e links de código/ao vivo (vídeos reais ainda pendentes)
 - [x] 4.2 **TechZap**: lista de skills como contatos, busca, filtro por categoria e conversa com mensagens exibidas de uma vez
 - [x] 4.3 **InstaMe**: bio, destaques que abrem como stories, grade de publicações e visualização de post com legenda
 - [x] 4.4 **Contacts (dock)**: cartão de contato do autor com barra de ícones (mail, linkedin, github), cartões de informação e `mailto:`
