@@ -20,7 +20,7 @@
 
 ## 4. Seção do celular
 
-- [ ] 4.1 Centralizar o aparelho na seção `#phone` e criar o link "Summary" abaixo dele. Verificar: em 1440 px o aparelho fica centralizado e o link leva ao resumo.
+- [x] 4.1 Centralizar o aparelho na seção `#phone` e criar o link "Summary" abaixo dele. Verificar: em 1440 px o aparelho fica centralizado e o link leva ao resumo.
 - [ ] 4.2 No celular real, ocupar `100dvh` com a faixa de 44 px do link "Summary" fora das zonas de gesto. Verificar: em dispositivo móvel real, é possível rolar da seção do celular até o resumo sem ficar preso.
 - [ ] 4.3 Criar a entrada do celular (aproximação curta ao entrar na tela), desligada com movimento reduzido. Verificar: captura da transição e confirmação de que não há animação com `prefers-reduced-motion`.
 

@@ -210,6 +210,60 @@
   outline: none;
 }
 
+.phone-section__summary {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  min-height: 44px;
+  min-width: 44px;
+  padding: 0 16px;
+  border-radius: 12px;
+  color: var(--p-accent);
+  font-weight: 600;
+  text-decoration: none;
+}
+
+/* Desktop: o aparelho cede espaço ao link logo abaixo dele. */
+@media (min-width: 768px) and (pointer: fine) {
+  .phone-section .phone {
+    height: min(var(--phone-height), calc(100dvh - 140px));
+  }
+}
+
+/* Celular real: o app ocupa a tela, com uma faixa de 44px fora dos gestos para seguir para o resumo. */
+@media (max-width: 767px), (pointer: coarse) {
+  .phone-section {
+    padding: 0;
+    gap: 0;
+    justify-content: flex-start;
+  }
+
+  .phone-section .phone {
+    height: calc(100dvh - 44px);
+  }
+
+  .phone-section__summary {
+    width: 100%;
+    border-radius: 0;
+    background: var(--p-surface);
+  }
+}
+
+/* Entrada do celular: aproximação curta, só sem movimento reduzido. */
+@media (prefers-reduced-motion: no-preference) {
+  .phone-section .phone {
+    transition:
+      opacity 400ms ease-out,
+      transform 400ms ease-out;
+  }
+
+  .phone-section[data-reveal='pending'] .phone {
+    opacity: 0;
+    transform: scale(0.96);
+  }
+}
+
 .summary {
   max-width: 72rem;
   margin: 0 auto;
