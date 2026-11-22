@@ -30,7 +30,7 @@
 
 - [x] 4.1 **ProjTok**: feed vertical com snap scroll, cards com várias imagens (botões de anterior e próxima), encaixe inteiro com fundo sólido quando a proporção não serve, legenda, tags e links de código/ao vivo
 - [x] 4.9 ProjTok: coluna de ações (perfil, curtir, comentários, salvar), "Read more" e seção de comentários com os textos longos do autor
-- [ ] 4.10 Escrever os comentários reais dos projetos em `src/content/projects.ts` (campo `comments`); o Kronos já está escrito, faltam os demais
+- [ ] 4.10 Escrever os comentários reais dos projetos em `src/content/projects.ts` (campo `comments`); o Kronos e o Constroo Conecta já estão escritos, faltam os projetos de exemplo
 - [ ] 4.8 Adicionar as imagens reais dos projetos em `public/media/` e referenciá-las em `src/content/projects.ts` (formato vertical ~720x1280, abaixo de ~300 KB)
 - [x] 4.2 **TechZap**: lista de skills como contatos, busca, filtro por categoria e conversa com mensagens exibidas de uma vez
 - [x] 4.3 **InstaMe**: bio, destaques que abrem como stories, grade de publicações e visualização de post com legenda

@@ -117,6 +117,44 @@ export const PROJECTS: readonly Project[] = [
     gradient: 'linear-gradient(160deg, #2b0a52 0%, #e1b04a 100%)',
   },
   {
+    id: 'constroo',
+    title: 'Constroo Conecta',
+    problem:
+      'A marketplace app for used construction materials, built around sustainable cities (SDG 11) and a more dignified home for people who cannot afford new materials. Professionals can also advertise their services.',
+    tags: ['Marketplace', 'SDG 11', 'Prototyping', 'Landing page', 'HTML', 'CSS'],
+    images: [
+      { src: mediaUrl('constroo-landing.png'), alt: 'Constroo landing page: the used construction materials marketplace and its advantages' },
+      { src: mediaUrl('constroo-login.png'), alt: 'Constroo app welcome screen with options to continue as a visitor, create an account or sign in' },
+      { src: mediaUrl('constroo-freelas.png'), alt: 'Constroo app services screen with professions and popular services' },
+    ],
+    repoUrl: 'https://github.com/ConstrooConecta/cc-dev1-landing-page-1o',
+    comments: [
+      {
+        title: 'What it is',
+        text: 'Constroo is an app to buy and sell used construction materials. People who have leftovers from a build can sell them instead of wasting them, and people who are building or renovating can find what they need at a lower price. On top of that, professionals can advertise their services in the same app.',
+        links: [{ label: 'ConstrooConecta on GitHub', url: 'https://github.com/ConstrooConecta' }],
+      },
+      {
+        title: 'Why it matters',
+        text: 'The idea is aligned with SDG 11, sustainable cities and communities. Reusing materials reduces waste, and cheaper materials give more people the chance to improve their homes and live with more dignity. The services side adds work opportunities for people in the construction field.',
+      },
+      {
+        title: 'My part: ideation and prototyping',
+        text: 'I took part in the ideation of the product and I did all of the prototyping, designing the screens before they were built. The images in this post are examples: the welcome screen, where you can continue as a visitor, create an account or sign in, and the services screen, with search by service or specialty, professions and popular services with average prices.',
+      },
+      {
+        title: 'My part: the landing page',
+        text: 'I also created the landing page, the first thing people see. It presents the app as a marketplace of used materials, with a sign-up call to action and three advantages: money held by the app until the buyer confirms the delivery, easier selling by paying a little extra to highlight a product, and a support chatbot available 24 hours a day. The landing page repository is written in HTML and CSS, and the README says it was also integrated with a Java servlet and a PostgreSQL database.',
+        links: [{ label: 'Landing page repository', url: 'https://github.com/ConstrooConecta/cc-dev1-landing-page-1o' }],
+      },
+      {
+        title: 'A team project',
+        text: 'Constroo was built by a team. The GitHub organization groups the landing page with a mobile app, SQL and NoSQL APIs, an automation (RPA) project, forms, and data models, each handled by different people.',
+      },
+    ],
+    gradient: 'linear-gradient(160deg, #0b2a2f 0%, #b79a5b 100%)',
+  },
+  {
     id: 'task-board',
     title: 'Sample Project: Task Board API',
     problem: 'Example entry. Replace it with a real project and describe the problem it solved.',
