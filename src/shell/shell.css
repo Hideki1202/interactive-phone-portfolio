@@ -116,3 +116,33 @@ button:focus-visible {
 .app-icon__label {
   font-size: 12px;
 }
+
+.app-host {
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+}
+
+.app-host__bar {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 8px 12px;
+  border-bottom: 1px solid rgba(0, 0, 0, 0.08);
+  font-weight: 600;
+}
+
+.app-host__bar button {
+  min-height: 44px;
+  border: 0;
+  background: transparent;
+  color: inherit;
+  font: inherit;
+  cursor: pointer;
+}
+
+.app-host__content {
+  flex: 1;
+  overflow: auto;
+  padding: 16px;
+}
