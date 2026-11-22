@@ -10,10 +10,10 @@ O sistema SHALL exibir no topo do perfil nome, bio resumida, cargo atual ou dese
 - **THEN** a bio mostra nome, resumo profissional, cargo atual/desejado e localização
 
 ### Requirement: Destaques por tema
-O sistema SHALL exibir destaques fixos divididos em Formação, Carreira, Setup e Hobbies.
+O sistema SHALL exibir destaques fixos divididos em Education, Career e Setup, com o conteúdo do currículo: formação, prêmios e projetos acadêmicos; experiência profissional e projetos; e linguagens, frameworks, bancos de dados e ferramentas.
 
 #### Scenario: Abrir destaque
-- **WHEN** o visitante toca no destaque "Carreira"
+- **WHEN** o visitante toca no destaque "Career"
 - **THEN** os itens desse tema são exibidos em sequência
 
 #### Scenario: Destaque sem itens

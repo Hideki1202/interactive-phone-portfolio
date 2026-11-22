@@ -47,46 +47,80 @@ export interface Highlight {
 
 export const HIGHLIGHTS: readonly Highlight[] = [
   {
-    id: 'education',
-    label: 'Education',
-    gradient: 'linear-gradient(135deg, #5b8fe0, #2a56c4)',
-    slides: [
-      { title: 'Education', text: 'Add your degree, school and years here.' },
-      { title: 'Courses', text: 'Add certificates and courses that shaped your path.' },
-    ],
-  },
-  {
-    id: 'career',
-    label: 'Career',
-    gradient: 'linear-gradient(135deg, #2fb59a, #1f8a5b)',
+    id: "education",
+    label: "Education",
+    gradient: "linear-gradient(135deg, #5b8fe0, #2a56c4)",
     slides: [
       {
-        title: 'PicPay',
-        text: 'My professional experience begins here: from internal web applications to the mobile products that make up PicPay\x27s Shop.',
-        image: { src: mediaUrl('trabalho.jpeg'), alt: 'A group of people sitting in front of the PicPay logo at the PicPay office' },
+        title: "Instituto J&F",
+        text: "Integrated High School and Technical Course in Systems Analysis and Development, 2026.",
       },
       {
-        title: 'Gazeta',
-        text: 'Before that, I volunteered at my school\x27s Gazeta, where I developed my design skills.',
-        image: { src: mediaUrl('trabalho.png'), alt: 'A Figma file with the covers designed for the school Gazeta videos' },
+        title: "Academic projects",
+        text: "ConstruConecta (2024), a marketplace for used construction materials, and Kronos (2025), a mobile solution to reduce the impact of industrial absenteeism. Both are in ProjTok.",
+      },
+      {
+        title: "Awards",
+        text: "Honorable mentions at OBMEP (2022 and 2023) and at Canguru de Matemática (2024 and 2025).",
+        image: { src: mediaUrl("escola (3).jpeg"), alt: "Two Canguru de Matemática medals, from 2024 and 2025, held in a hand" },
       },
     ],
   },
   {
-    id: 'setup',
-    label: 'Setup',
-    gradient: 'linear-gradient(135deg, #f08a24, #d9467a)',
-    slides: [{ title: 'Setup', text: 'Add your editor, tools and the gear you work with.' }],
+    id: "career",
+    label: "Career",
+    gradient: "linear-gradient(135deg, #2fb59a, #1f8a5b)",
+    slides: [
+      {
+        title: "PicPay · Ecosystem & Audiences",
+        text: "Jan 2026 to now. I build features for the PicPay app in the non-financial services ecosystem with React Native, such as travel, cinema, experiences and delivery.",
+        image: { src: mediaUrl("trabalho.jpeg"), alt: "A group of people sitting in front of the PicPay logo at the PicPay office" },
+      },
+      {
+        title: "PicPay · Internal Systems",
+        text: "Sep 2024 to Jan 2026. I built internal applications with Angular and TypeScript on the front end and NestJS on the back end, including business continuity management, internal tools for the team and systems related to anti-money laundering.",
+      },
+      {
+        title: "Athena · thesis project",
+        text: "An internal platform to manage the learning paths, assessments and questions used to grant access licenses to data platforms. Angular on the front end, a NestJS BFF layer and FastAPI services.",
+      },
+      {
+        title: "Travel Hub",
+        text: "I developed features of the Travel Hub integrated into PicPay's Shop, working with React Native on the mobile experience of accessing travel services inside the app.",
+      },
+      {
+        title: "Gazeta · volunteer designer",
+        text: "Apr 2024 to Dec 2025. I used Figma to lay out the monthly editions of the school gazette, organizing the articles and the visual hierarchy of the content.",
+        image: { src: mediaUrl("trabalho.png"), alt: "A Figma file with the covers designed for the school Gazeta videos" },
+      },
+    ],
   },
   {
-    id: 'hobbies',
-    label: 'Hobbies',
-    gradient: 'linear-gradient(135deg, #a855f7, #5b8fe0)',
-    slides: [{ title: 'Hobbies', text: 'Add what you enjoy outside of work.' }],
+    id: "setup",
+    label: "Setup",
+    gradient: "linear-gradient(135deg, #f08a24, #d9467a)",
+    slides: [
+      {
+        title: "Languages",
+        text: "Java, JavaScript, TypeScript, Python and Kotlin.",
+      },
+      {
+        title: "Frameworks",
+        text: "Angular, React, Spring, NestJS, React Native and FastAPI.",
+      },
+      {
+        title: "Databases and tools",
+        text: "PostgreSQL, MongoDB, Redis, Git, Docker, RabbitMQ, Figma and AWS.",
+      },
+      {
+        title: "Ways of working",
+        text: "Hands-on knowledge of agile methodologies, DevOps and SDD.",
+      },
+    ],
   },
 ];
 
-export type PostType = 'event' | 'certificate' | 'behind the scenes' | 'milestone' | 'places' | 'school' | 'work';
+export type PostType = 'event' | 'certificate' | 'behind the scenes' | 'milestone' | 'places' | 'school' | 'work' | 'pets';
 
 export interface Post {
   id: string;
@@ -101,15 +135,26 @@ export interface Post {
 
 export const POSTS: readonly Post[] = [
   {
+    id: 'pets',
+    type: 'pets',
+    date: 'Nov 2026',
+    caption: 'Meet Ozzy and Fred, my two dogs. A little human touch behind all the code.',
+    images: [
+      { src: mediaUrl('ozzyandfred (1).jpeg'), alt: 'Two shih tzu dogs, one black and white and one brown and white with a small red bow, looking at the camera' },
+      { src: mediaUrl('ozzyandfred (2).jpeg'), alt: 'Two shih tzu dogs sitting side by side on a tiled step next to a blue wall' },
+    ],
+    gradient: 'linear-gradient(160deg, #8a5a2b, #f2c94c)',
+  },
+  {
     id: 'work',
     type: 'work',
     date: 'Nov 2026',
     caption:
-      'My professional experience begins at PicPay, where I went from building internal web applications to developing the mobile products that make up PicPay\x27s Shop. Before that, I volunteered at my school\x27s Gazeta, where I developed my design skills.',
+      'My professional experience begins at PicPay, where I went from building internal web applications to developing the mobile products that make up PicPay\x27s Shop. I also volunteered at my school\x27s Gazeta, where I developed my design skills.',
     images: [
       { src: mediaUrl('trabalho.jpeg'), alt: 'A group of people sitting in front of the PicPay logo at the PicPay office' },
       { src: mediaUrl('trabalho (2).jpeg'), alt: 'A desk at PicPay with a laptop and a monitor showing a green PicPay slide about an award vote' },
-      { src: mediaUrl('trabalho (2).jpeg'), alt: 'A desk at PicPay with a laptop and a monitor showing a green PicPay slide about an award vote' },
+      { src: mediaUrl('trabalho (1).jpeg'), alt: 'A desk at PicPay with a laptop and a monitor showing a code' },
       { src: mediaUrl('trabalho.png'), alt: 'A Figma file with the covers designed for the school Gazeta videos' },
     ],
     gradient: 'linear-gradient(160deg, #0b3d2e, #21c25e)',
