@@ -58,12 +58,15 @@ export function Summary() {
           <h3 className="t-headline timeline-title">Timeline</h3>
           <ol className="experience">
             {experience.map((e) => (
-              <li key={e.id} className="experience__item">
-                <h4 className="t-headline">
-                  {e.organization} · {e.role}
-                </h4>
-                {e.period && <p className="t-secondary">{e.period}</p>}
-                <p>{e.summary}</p>
+              <li
+                key={e.id}
+                className="experience__item"
+                data-current={e.period && /\bnow\b/i.test(e.period) ? 'true' : undefined}
+              >
+                {e.period && <p className="experience__period">{e.period}</p>}
+                <h4 className="t-headline">{e.organization}</h4>
+                <p className="experience__role">{e.role}</p>
+                <p className="experience__summary">{e.summary}</p>
               </li>
             ))}
           </ol>
