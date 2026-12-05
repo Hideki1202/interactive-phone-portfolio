@@ -12,6 +12,7 @@ import { focusPhone } from './page/focusPhone';
 import { Hero } from './page/Hero';
 import { PhoneSection } from './page/PhoneSection';
 import { Summary } from './page/Summary';
+import { SiteNav } from './page/SiteNav';
 
 function Shell() {
   const { state } = useAppStore();
@@ -31,6 +32,7 @@ export function App() {
         <a className="skip-link" href="#phone" onClick={focusPhone}>
           Skip to the phone
         </a>
+        <SiteNav />
         <Hero />
         <main>
           <PhoneSection>

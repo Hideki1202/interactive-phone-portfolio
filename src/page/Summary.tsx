@@ -22,14 +22,14 @@ export function Summary() {
   return (
     <section id="summary" className="summary" aria-label="Summary">
       <div className="summary__grid">
-        <section className="summary__block" aria-labelledby="about-title">
+        <section id="about" className="summary__block" aria-labelledby="about-title">
           <h2 id="about-title" className="t-title">
             About
           </h2>
           <AboutCarousel cards={aboutCards} />
         </section>
 
-        <section className="summary__block" aria-labelledby="experience-title">
+        <section id="experience" className="summary__block" aria-labelledby="experience-title">
           <h2 id="experience-title" className="t-title">
             Experience
           </h2>
@@ -67,7 +67,7 @@ export function Summary() {
         </section>
       </div>
 
-      <section className="summary__block" aria-labelledby="projects-title">
+      <section id="projects" className="summary__block" aria-labelledby="projects-title">
         <h2 id="projects-title" className="t-title">
           Projects
         </h2>
@@ -111,7 +111,7 @@ export function Summary() {
         </ul>
       </section>
 
-      <section className="summary__block" aria-labelledby="skills-title">
+      <section id="skills" className="summary__block" aria-labelledby="skills-title">
         <h2 id="skills-title" className="t-title">
           Skills
         </h2>
@@ -130,7 +130,7 @@ export function Summary() {
         </ul>
       </section>
 
-      <section className="summary__block" aria-labelledby="contact-title">
+      <section id="contact" className="summary__block" aria-labelledby="contact-title">
         <h2 id="contact-title" className="t-title">
           Contact
         </h2>

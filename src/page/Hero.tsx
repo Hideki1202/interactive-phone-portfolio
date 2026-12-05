@@ -4,7 +4,7 @@ import { HeroBackground } from './HeroBackground';
 
 export function Hero() {
   return (
-    <header className="hero">
+    <header id="top" className="hero">
       <HeroBackground />
       <div className="hero__inner">
         <h1 className="t-display">Matheus Hideki</h1>
