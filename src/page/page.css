@@ -1421,7 +1421,7 @@
   }
 }
 
-/* Intro em tela cheia: o nome aparece por cerca de 2 s e some. Não é renderizada com movimento reduzido. */
+/* Intro: digita o nome, o cargo e "npm start", depois sobe a tela. Não é renderizada com movimento reduzido. */
 .intro {
   position: fixed;
   inset: 0;
@@ -1430,38 +1430,61 @@
   place-items: center;
   background: var(--p-surface);
   pointer-events: none;
-  animation: intro-fade 2.6s ease forwards;
+}
+
+.intro--lift {
+  animation: intro-lift 0.9s cubic-bezier(0.7, 0, 0.2, 1) forwards;
+}
+
+.intro p {
+  margin: 0;
+  color: var(--p-content);
+  text-align: center;
+  white-space: pre;
 }
 
 .intro__name {
-  margin: 0;
   font-size: clamp(2.5rem, 9vw, 6.5rem);
   font-weight: 700;
   letter-spacing: -0.02em;
-  color: var(--p-content);
-  text-align: center;
-  animation: intro-rise 0.9s cubic-bezier(0.2, 0.7, 0.2, 1) both;
 }
 
-@keyframes intro-rise {
-  from {
+.intro__role {
+  font-size: clamp(1.5rem, 4.5vw, 3rem);
+  font-weight: 500;
+  color: var(--p-content-secondary);
+}
+
+.intro__cmd {
+  font-family: ui-monospace, Consolas, monospace;
+  font-size: clamp(1.25rem, 3.5vw, 2.25rem);
+}
+
+.intro__prompt {
+  color: var(--p-content-secondary);
+}
+
+.intro__cursor {
+  display: inline-block;
+  width: 0.08em;
+  height: 0.95em;
+  margin-left: 0.08em;
+  vertical-align: -0.12em;
+  background: currentColor;
+  animation: intro-blink 0.8s steps(1) infinite;
+}
+
+@keyframes intro-blink {
+  50% {
     opacity: 0;
-    transform: translate3d(0, 24px, 0);
+  }
+}
+
+@keyframes intro-lift {
+  from {
+    transform: translate3d(0, 0, 0);
   }
   to {
-    opacity: 1;
-    transform: none;
-  }
-}
-
-@keyframes intro-fade {
-  0%,
-  77% {
-    opacity: 1;
-    visibility: visible;
-  }
-  100% {
-    opacity: 0;
-    visibility: hidden;
+    transform: translate3d(0, -100%, 0);
   }
 }
