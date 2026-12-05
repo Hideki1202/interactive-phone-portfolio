@@ -1,16 +1,14 @@
 import { useEffect, useState } from 'react';
 
-/** Velocidade de digitação, pausa entre as linhas e tempo do "subir" da tela. */
-const TYPE_MS = 70;
-const PAUSE_MS = 450;
+/** Tempos: o prompt aparece, o comando é digitado, uma pausa, e a tela sobe. */
+const BOOT_MS = 700;
+const TYPE_MS = 160;
+const PAUSE_MS = 1000;
 const LIFT_MS = 900;
 
-/** Sequência digitada: o nome, o cargo e um comando de terminal que faz a tela subir. */
-const LINES = [
-  { text: 'Matheus Hideki', className: 'intro__name', prompt: '' },
-  { text: 'Software Developer', className: 'intro__role', prompt: '' },
-  { text: 'npm start', className: 'intro__cmd', prompt: '$ ' },
-];
+/** Prompt de um cmd do Windows com o usuário matheus-hideki, e o comando que sobe o site. */
+const PROMPT = 'C:\\Users\\matheus-hideki>';
+const COMMAND = 'npm start';
 
 const prefersReducedMotion = () => window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
@@ -18,12 +16,12 @@ const prefersReducedMotion = () => window.matchMedia('(prefers-reduced-motion: r
 let shownThisLoad = false;
 
 /**
- * Digita cada linha, uma por vez, e no fim sobe a tela para revelar o site.
+ * Tela preta de cmd: aparece o prompt, digita "npm start" e sobe para revelar o site.
  * Com movimento reduzido não aparece.
  */
 export function Intro() {
   const [show, setShow] = useState(() => !shownThisLoad && !prefersReducedMotion());
-  const [line, setLine] = useState(0);
+  const [ready, setReady] = useState(false);
   const [chars, setChars] = useState(0);
   const [lifting, setLifting] = useState(false);
 
@@ -36,28 +34,23 @@ export function Intro() {
     let id: number;
     if (lifting) {
       id = window.setTimeout(() => setShow(false), LIFT_MS);
-    } else if (line >= LINES.length) {
-      id = window.setTimeout(() => setLifting(true), PAUSE_MS);
-    } else if (chars < LINES[line].text.length) {
+    } else if (!ready) {
+      id = window.setTimeout(() => setReady(true), BOOT_MS);
+    } else if (chars < COMMAND.length) {
       id = window.setTimeout(() => setChars((c) => c + 1), TYPE_MS);
     } else {
-      id = window.setTimeout(() => {
-        setLine((l) => l + 1);
-        setChars(0);
-      }, PAUSE_MS);
+      id = window.setTimeout(() => setLifting(true), PAUSE_MS);
     }
     return () => window.clearTimeout(id);
-  }, [show, line, chars, lifting]);
+  }, [show, ready, chars, lifting]);
 
   if (!show) return null;
-
-  const current = LINES[line];
   return (
     <div className={lifting ? 'intro intro--lift' : 'intro'} aria-hidden="true">
-      {current && (
-        <p className={current.className}>
-          {current.prompt && <span className="intro__prompt">{current.prompt}</span>}
-          {current.text.slice(0, chars)}
+      {ready && (
+        <p>
+          <span className="intro__prompt">{PROMPT}</span>
+          {COMMAND.slice(0, chars)}
           <span className="intro__cursor" />
         </p>
       )}

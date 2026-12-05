@@ -1421,14 +1421,17 @@
   }
 }
 
-/* Intro: digita o nome, o cargo e "npm start", depois sobe a tela. Não é renderizada com movimento reduzido. */
+/* Intro: janela de cmd preta com o prompt e "npm start" digitado; depois sobe para revelar o site. Não é renderizada com movimento reduzido. */
 .intro {
   position: fixed;
   inset: 0;
   z-index: 1000;
   display: grid;
   place-items: center;
-  background: var(--p-surface);
+  padding: clamp(1.25rem, 4vw, 3rem);
+  background: #0c0c0c;
+  color: #cccccc;
+  font-family: ui-monospace, Consolas, monospace;
   pointer-events: none;
 }
 
@@ -1438,39 +1441,23 @@
 
 .intro p {
   margin: 0;
-  color: var(--p-content);
+  font-size: clamp(2rem, 7vw, 5rem);
+  font-weight: 700;
   text-align: center;
   white-space: pre;
 }
 
-.intro__name {
-  font-size: clamp(2.5rem, 9vw, 6.5rem);
-  font-weight: 700;
-  letter-spacing: -0.02em;
-}
-
-.intro__role {
-  font-size: clamp(1.5rem, 4.5vw, 3rem);
-  font-weight: 500;
-  color: var(--p-content-secondary);
-}
-
-.intro__cmd {
-  font-family: ui-monospace, Consolas, monospace;
-  font-size: clamp(1.25rem, 3.5vw, 2.25rem);
-}
-
 .intro__prompt {
-  color: var(--p-content-secondary);
+  color: #cccccc;
 }
 
 .intro__cursor {
   display: inline-block;
-  width: 0.08em;
-  height: 0.95em;
-  margin-left: 0.08em;
+  width: 0.5em;
+  height: 1em;
+  margin-left: 0.1em;
   vertical-align: -0.12em;
-  background: currentColor;
+  background: #4ade80;
   animation: intro-blink 0.8s steps(1) infinite;
 }
 
