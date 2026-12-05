@@ -1420,3 +1420,48 @@
     }
   }
 }
+
+/* Intro em tela cheia: o nome aparece por cerca de 2 s e some. Não é renderizada com movimento reduzido. */
+.intro {
+  position: fixed;
+  inset: 0;
+  z-index: 1000;
+  display: grid;
+  place-items: center;
+  background: var(--p-surface);
+  pointer-events: none;
+  animation: intro-fade 2.6s ease forwards;
+}
+
+.intro__name {
+  margin: 0;
+  font-size: clamp(2.5rem, 9vw, 6.5rem);
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  color: var(--p-content);
+  text-align: center;
+  animation: intro-rise 0.9s cubic-bezier(0.2, 0.7, 0.2, 1) both;
+}
+
+@keyframes intro-rise {
+  from {
+    opacity: 0;
+    transform: translate3d(0, 24px, 0);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@keyframes intro-fade {
+  0%,
+  77% {
+    opacity: 1;
+    visibility: visible;
+  }
+  100% {
+    opacity: 0;
+    visibility: hidden;
+  }
+}

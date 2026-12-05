@@ -12,6 +12,7 @@ import './page/page.css';
 import { PROJECTS } from './content/projects';
 import { focusPhone } from './page/focusPhone';
 import { Hero } from './page/Hero';
+import { Intro } from './page/Intro';
 import { PhoneSection } from './page/PhoneSection';
 import { ProjectPage } from './page/ProjectPage';
 import { projectIdFromHash } from './page/route';
@@ -69,6 +70,7 @@ export function App() {
           </main>
         ) : (
           <>
+            <Intro />
             <Hero />
             <main>
               <PhoneSection>
