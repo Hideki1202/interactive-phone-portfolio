@@ -528,17 +528,31 @@
   gap: 12px;
 }
 
+/* Mosaico: imagens de altura fixa lado a lado, com quebra de linha; cabem na tela de uma vez. */
 .case__images {
-  display: grid;
-  gap: 20px;
-  margin-bottom: 48px;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  align-items: flex-start;
+  gap: 12px;
+  margin: 0 0 48px;
 }
 
-.case__image {
-  width: 100%;
-  height: auto;
+.case__tile {
+  display: flex;
+  height: clamp(200px, 34vh, 300px);
+  margin: 0;
+  overflow: hidden;
   border-radius: 20px;
   background: var(--p-raised);
+}
+
+.case__tile img {
+  display: block;
+  height: 100%;
+  width: auto;
+  max-width: 100%;
+  object-fit: contain;
 }
 
 .case__section {

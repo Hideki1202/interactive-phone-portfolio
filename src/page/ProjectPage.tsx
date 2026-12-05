@@ -50,7 +50,9 @@ export function ProjectPage({ project }: { project: Project | undefined }) {
       {project.images && project.images.length > 0 && (
         <div className="case__images">
           {project.images.map((img) => (
-            <img key={img.src} className="case__image" src={img.src} alt={img.alt} loading="lazy" decoding="async" />
+            <figure key={img.src} className="case__tile">
+              <img src={img.src} alt={img.alt} loading="lazy" decoding="async" />
+            </figure>
           ))}
         </div>
       )}
