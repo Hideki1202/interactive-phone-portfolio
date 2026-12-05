@@ -60,7 +60,7 @@ export function App() {
         <a className="skip-link" href="#phone" onClick={focusPhone}>
           Skip to the phone
         </a>
-        <SiteNav />
+        <SiteNav enabled={!projectId} />
         {projectId ? (
           <main>
             <ProjectPage project={project} />
