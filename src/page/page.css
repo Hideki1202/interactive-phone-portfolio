@@ -194,6 +194,13 @@
   position: relative;
 }
 
+.hero__eyebrow {
+  margin: 0;
+  font-size: var(--t-headline);
+  font-weight: 500;
+  color: rgba(255, 255, 255, 0.8);
+}
+
 .hero__subtitle {
   margin: 0;
   font-size: clamp(1.25rem, 1.1rem + 0.8vw, 1.75rem);

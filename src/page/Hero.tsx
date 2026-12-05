@@ -1,5 +1,3 @@
-import { focusPhone } from './focusPhone';
-import { RESUME_URL } from '../content/summary';
 import { HeroBackground } from './HeroBackground';
 
 export function Hero() {
@@ -7,17 +5,18 @@ export function Hero() {
     <header id="top" className="hero">
       <HeroBackground />
       <div className="hero__inner">
+        <p className="hero__eyebrow">Hi, I'm</p>
         <h1 className="t-display">Matheus Hideki</h1>
-        <p className="t-headline hero__subtitle">Interactive Phone Portfolio</p>
+        <p className="t-headline hero__subtitle">Software Developer</p>
         <p className="hero__line">
           I build mobile and web products. Explore my work the way you explore a phone.
         </p>
         <div className="hero__actions">
-          <a className="btn btn--primary" href="#phone" onClick={focusPhone}>
-            Open the phone
+          <a className="btn btn--primary" href="#projects">
+            View projects
           </a>
-          <a className="btn btn--secondary" href={RESUME_URL} download="resume.pdf">
-            Download resume
+          <a className="btn btn--secondary" href="#contact">
+            Get in touch
           </a>
         </div>
       </div>
