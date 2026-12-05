@@ -1,3 +1,4 @@
+import type { CSSProperties } from 'react';
 import type { Project } from '../content/projects';
 import { PROJECT_DIAGRAMS } from './diagrams';
 
@@ -52,8 +53,8 @@ export function ProjectPage({ project }: { project: Project | undefined }) {
 
       {project.images && project.images.length > 0 && (
         <div className="case__images">
-          {project.images.map((img) => (
-            <figure key={img.src} className="case__tile">
+          {project.images.map((img, i) => (
+            <figure key={img.src} className="case__tile" data-animate style={{ "--d": i } as CSSProperties}>
               <img src={img.src} alt={img.alt} loading="lazy" decoding="async" />
             </figure>
           ))}
@@ -61,7 +62,7 @@ export function ProjectPage({ project }: { project: Project | undefined }) {
       )}
 
       {project.comments?.map((c) => (
-        <section key={c.title} className="case__section" aria-labelledby={`case-${slug(c.title)}`}>
+        <section key={c.title} className="case__section" data-animate aria-labelledby={`case-${slug(c.title)}`}>
           <h2 id={`case-${slug(c.title)}`} className="t-headline">
             {c.title}
           </h2>

@@ -15,6 +15,7 @@ import { Hero } from './page/Hero';
 import { PhoneSection } from './page/PhoneSection';
 import { ProjectPage } from './page/ProjectPage';
 import { projectIdFromHash } from './page/route';
+import { useRevealOnScroll } from './page/reveal';
 import { SiteNav } from './page/SiteNav';
 import { Summary } from './page/Summary';
 
@@ -43,6 +44,7 @@ export function App() {
   const hash = useHash();
   const projectId = projectIdFromHash(hash);
   const project = projectId ? PROJECTS.find((p) => p.id === projectId) : undefined;
+  useRevealOnScroll(projectId ?? 'home');
 
   // Muda de visão: a página de projeto começa no topo; uma âncora leva à seção certa.
   useEffect(() => {

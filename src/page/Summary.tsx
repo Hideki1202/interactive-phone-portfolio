@@ -1,3 +1,4 @@
+import type { CSSProperties } from 'react';
 import {
   RESUME_URL,
   selectAboutCards,
@@ -9,6 +10,7 @@ import {
 import { EMAIL } from '../content/contact';
 import { AboutCarousel } from './AboutCarousel';
 import { ContactForm } from './ContactForm';
+import { SkillsCarousel } from './SkillsCarousel';
 import { focusPhone } from './focusPhone';
 import { projectHash } from './route';
 
@@ -25,7 +27,7 @@ export function Summary() {
   return (
     <section id="summary" className="summary" aria-label="Summary">
       <div className="summary__grid">
-        <section id="about" className="summary__block" aria-labelledby="about-title">
+        <section id="about" className="summary__block" data-animate aria-labelledby="about-title">
           <h2 id="about-title" className="t-title">
             About
           </h2>
@@ -40,7 +42,7 @@ export function Summary() {
             {experience.map((e, i) => {
               const tone = e.image ? 'photo' : (['accent', 'dark', 'light'] as const)[plain++ % 3];
               return (
-                <li key={e.id} className="tile" data-tone={tone} data-slot={i}>
+                <li key={e.id} className="tile" data-tone={tone} data-slot={i} data-animate style={{ "--d": i } as CSSProperties}>
                   {e.image && (
                     <img className="tile__image" src={e.image.src} alt={e.image.alt} loading="lazy" decoding="async" />
                   )}
@@ -78,8 +80,8 @@ export function Summary() {
           Projects
         </h2>
         <ul className="projects">
-          {projects.map((p) => (
-            <li key={p.id} className="project">
+          {projects.map((p, i) => (
+            <li key={p.id} className="project" data-animate style={{ "--d": i } as CSSProperties}>
               {p.image ? (
                 <img
                   className="project__image"
@@ -119,26 +121,14 @@ export function Summary() {
         </ul>
       </section>
 
-      <section id="skills" className="summary__block" aria-labelledby="skills-title">
+      <section id="skills" className="summary__block" data-animate aria-labelledby="skills-title">
         <h2 id="skills-title" className="t-title">
           Skills
         </h2>
-        <ul className="skills">
-          {skills.map((s) => (
-            <li key={s.id} className="skill">
-              {s.symbol && (
-                <img className="skill__symbol" src={s.symbol.src} alt="" width={40} height={40} loading="lazy" />
-              )}
-              <div>
-                <h3 className="t-headline skill__name">{s.name}</h3>
-                <p className="t-secondary">{s.summary}</p>
-              </div>
-            </li>
-          ))}
-        </ul>
+        <SkillsCarousel skills={skills} />
       </section>
 
-      <section id="contact" className="summary__block" aria-labelledby="contact-title">
+      <section id="contact" className="summary__block" data-animate aria-labelledby="contact-title">
         <div className="contact-card">
           <div className="contact-card__intro">
             <h2 id="contact-title" className="t-title">

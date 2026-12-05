@@ -967,31 +967,92 @@
   background: var(--p-surface);
 }
 
-.skills {
+/* Skills: carrossel com um cartão por skill (um por vez no celular, três no desktop). */
+.skill-carousel {
   display: grid;
-  grid-template-columns: 1fr;
   gap: 20px;
 }
 
-.skill {
+.skill-carousel__track {
   display: flex;
-  gap: 14px;
-  align-items: center;
+  gap: 16px;
+  position: relative;
+  overflow-x: auto;
+  scroll-snap-type: x mandatory;
+  scrollbar-width: none;
+  padding: 4px 4px 8px;
 }
 
-.skill__symbol {
-  width: 40px;
-  height: 40px;
-  flex: none;
-  border-radius: 10px;
+.skill-carousel__track::-webkit-scrollbar {
+  display: none;
 }
 
-.skill__name {
-  font-size: 1.0625rem;
+.skill-card {
+  flex: 0 0 min(78%, 300px);
+  display: grid;
+  align-content: start;
+  gap: 10px;
+  min-height: 220px;
+  padding: 28px;
+  border-radius: 24px;
+  background: var(--p-raised);
+  scroll-snap-align: start;
 }
 
-.skill .t-secondary {
+@media (min-width: 40rem) {
+  .skill-card {
+    flex-basis: calc((100% - 32px) / 3);
+    max-width: none;
+  }
+}
+
+.skill-card__symbol {
+  width: 56px;
+  height: 56px;
+  border-radius: 14px;
+  margin-bottom: 8px;
+}
+
+.skill-card .t-secondary {
   margin: 0;
+}
+
+.skill-carousel__nav {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+}
+
+.skill-carousel__dots {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+}
+
+.skill-carousel__dot {
+  width: 24px;
+  height: 24px;
+  padding: 0;
+  border: 0;
+  background: none;
+  cursor: pointer;
+}
+
+.skill-carousel__dot::before {
+  content: '';
+  display: block;
+  width: 8px;
+  height: 8px;
+  margin: 8px auto;
+  border-radius: 980px;
+  background: var(--p-border);
+  transition: width 300ms ease, background-color 300ms ease;
+}
+
+.skill-carousel__dot[aria-current='true']::before {
+  width: 22px;
+  background: var(--p-content);
 }
 
 .contact {
@@ -1266,5 +1327,96 @@
   }
   to {
     transform: translate(-30px, -22px);
+  }
+}
+
+/*
+ * Movimento: só com "movimento reduzido" desligado. Elementos com data-animate sobem e aparecem
+ * ao entrar na tela (classe is-in); o hero entra em sequência; cartões levantam ao passar o mouse.
+ */
+@media (prefers-reduced-motion: no-preference) {
+  [data-animate] {
+    opacity: 0;
+    transform: translate3d(0, 28px, 0);
+    transition:
+      opacity 700ms cubic-bezier(0.2, 0.7, 0.2, 1) calc(var(--d, 0) * 90ms),
+      transform 700ms cubic-bezier(0.2, 0.7, 0.2, 1) calc(var(--d, 0) * 90ms);
+  }
+
+  [data-animate].is-in {
+    opacity: 1;
+    transform: none;
+  }
+
+  /* Linhas dos diagramas se desenham quando o diagrama aparece. */
+  [data-animate] .dg-line:not(.dg-line--dashed) {
+    stroke-dasharray: 1;
+    stroke-dashoffset: 1;
+    transition: stroke-dashoffset 1100ms ease 350ms;
+  }
+
+  [data-animate].is-in .dg-line:not(.dg-line--dashed) {
+    stroke-dashoffset: 0;
+  }
+
+  .hero__inner > * {
+    animation: hero-rise 900ms cubic-bezier(0.2, 0.7, 0.2, 1) both;
+    animation-delay: calc(var(--d, 0) * 130ms + 120ms);
+  }
+
+  .hero__inner > :nth-child(1) {
+    --d: 0;
+  }
+  .hero__inner > :nth-child(2) {
+    --d: 1;
+  }
+  .hero__inner > :nth-child(3) {
+    --d: 2;
+  }
+  .hero__inner > :nth-child(4) {
+    --d: 3;
+  }
+  .hero__inner > :nth-child(5) {
+    --d: 4;
+  }
+
+  @keyframes hero-rise {
+    from {
+      opacity: 0;
+      transform: translate3d(0, 18px, 0);
+    }
+    to {
+      opacity: 1;
+      transform: none;
+    }
+  }
+
+  /* Hover: cartões e botões respondem com um pequeno movimento (só com ponteiro fino). */
+  @media (hover: hover) and (pointer: fine) {
+    .project,
+    .skill-card,
+    .case__tile,
+    .experience__item {
+      transition:
+        transform 300ms ease,
+        box-shadow 300ms ease;
+    }
+
+    .project:hover,
+    .skill-card:hover,
+    .case__tile:hover {
+      transform: translateY(-4px);
+      box-shadow: 0 14px 32px var(--p-shadow);
+    }
+
+    .btn {
+      transition:
+        transform 200ms ease,
+        background-color 200ms ease;
+    }
+
+    .btn:hover {
+      transform: scale(1.03);
+    }
   }
 }

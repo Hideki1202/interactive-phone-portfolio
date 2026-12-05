@@ -14,7 +14,7 @@ interface DiagramProps {
 /** Quadro do diagrama com seta de referência e legenda embaixo. */
 export function Diagram({ id, width = 960, height, title, caption, children }: DiagramProps) {
   return (
-    <figure className="diagram">
+    <figure className="diagram" data-animate>
       <svg viewBox={`0 0 ${width} ${height}`} role="img" aria-labelledby={`${id}-title`}>
         <title id={`${id}-title`}>{title}</title>
         <defs>
@@ -144,6 +144,7 @@ export function Arrow({ id, d, dashed, label, lx, ly, anchor = 'start' }: ArrowP
         className={dashed ? 'dg-line dg-line--dashed' : 'dg-line'}
         d={d}
         markerEnd={arrowMarker(id)}
+        pathLength={1}
       />
       {label?.map((line, i) => (
         <text key={line} className="dg-label" x={lx} y={ly + i * 14} textAnchor={anchor}>
