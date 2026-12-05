@@ -79,6 +79,18 @@ export const PROJECTS: readonly Project[] = [
         title: 'Before the code: discovery',
         text: 'We started with value proposition canvases for two audiences. For employees, the product is an app to see assigned tasks, register absences with a justification, have tasks reallocated automatically and report problems. The main obstacles we mapped were resistance to adopting a new app and limited smartphone or internet access in some areas of the company. For managers, the focus is creating and assigning tasks, presence and progress statistics, and reliable data to decide. The main risk for both is wrong presence or progress data hurting trust in the system.',
       },
+      {
+        title: 'Architecture overview',
+        text: 'The repository is one Android app written in Java, with about 70 source files split by layer. The ui folder has a Fragment and a ViewModel for each screen (home, calendar, chat, notifications, profile and others). Screens observe LiveData from their ViewModels, so the interface updates when the data arrives. The service folder wraps each backend call (tasks, calendar, authentication, users), config creates one Retrofit client per backend, and dto and Model hold the request, response and entity classes. The utils folder covers notifications, SMS and a small cache.',
+      },
+      {
+        title: 'Backends and external services',
+        text: 'The app talks to four services: a SQL Spring API and a NoSQL Spring API for the core data, both hosted on Render; a chatbot API that answers questions about the app; and Cloudinary for image uploads. Retrofit and OkHttp make the HTTP calls, and Gson converts the JSON into objects. The Android build also includes WorkManager, MPAndroidChart for the progress chart and Glide for images.',
+      },
+      {
+        title: 'Delivery',
+        text: 'A GitHub Actions workflow builds the app with JDK 17 on every push and pull request to the main and dev branches, so a broken build is caught before it is merged.',
+      },
     ],
     gradient: 'linear-gradient(160deg, #2b0a52 0%, #e1b04a 100%)',
   },
@@ -116,6 +128,14 @@ export const PROJECTS: readonly Project[] = [
       {
         title: 'A team project',
         text: 'Constroo was built by a team. The GitHub organization groups the landing page with a mobile app, SQL and NoSQL APIs, an automation (RPA) project, forms, and data models, each handled by different people.',
+      },
+      {
+        title: 'Architecture overview',
+        text: 'This repository holds the landing page, and it is built with plain static files: HTML pages (a download page and a second page), one stylesheet per page and an imagens folder. There is no build step; the browser opens the HTML files directly, and the pages share the same header and footer structure.',
+      },
+      {
+        title: 'What is outside this repository',
+        text: 'The README describes a Java servlet connected to a PostgreSQL database, so the landing page can be integrated with the rest of the product. Those backend files are not in this repository, so I only describe them as the README does. The wider organization keeps the mobile app, the SQL and NoSQL APIs, an automation project and the data models in separate repositories.',
       },
     ],
     gradient: 'linear-gradient(160deg, #0b2a2f 0%, #b79a5b 100%)',
