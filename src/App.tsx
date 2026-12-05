@@ -1,3 +1,4 @@
+import { useEffect, useState } from 'react';
 import { AppHost } from './shell/AppHost';
 import { HomeScreen } from './shell/HomeScreen';
 import { PhoneShell } from './shell/PhoneShell';
@@ -8,11 +9,14 @@ import './apps/apps.css';
 import './apps/social.css';
 import './apps/extras.css';
 import './page/page.css';
+import { PROJECTS } from './content/projects';
 import { focusPhone } from './page/focusPhone';
 import { Hero } from './page/Hero';
 import { PhoneSection } from './page/PhoneSection';
-import { Summary } from './page/Summary';
+import { ProjectPage } from './page/ProjectPage';
+import { projectIdFromHash } from './page/route';
 import { SiteNav } from './page/SiteNav';
+import { Summary } from './page/Summary';
 
 function Shell() {
   const { state } = useAppStore();
@@ -25,7 +29,31 @@ function Shell() {
   );
 }
 
+function useHash(): string {
+  const [hash, setHash] = useState(() => window.location.hash);
+  useEffect(() => {
+    const onChange = () => setHash(window.location.hash);
+    window.addEventListener('hashchange', onChange);
+    return () => window.removeEventListener('hashchange', onChange);
+  }, []);
+  return hash;
+}
+
 export function App() {
+  const hash = useHash();
+  const projectId = projectIdFromHash(hash);
+  const project = projectId ? PROJECTS.find((p) => p.id === projectId) : undefined;
+
+  // Muda de visão: a página de projeto começa no topo; uma âncora leva à seção certa.
+  useEffect(() => {
+    if (projectId) {
+      window.scrollTo(0, 0);
+      return;
+    }
+    const target = decodeURIComponent(hash.slice(1));
+    if (target) document.getElementById(target)?.scrollIntoView();
+  }, [hash, projectId]);
+
   return (
     <AppStoreProvider>
       <div className="page">
@@ -33,13 +61,21 @@ export function App() {
           Skip to the phone
         </a>
         <SiteNav />
-        <Hero />
-        <main>
-          <PhoneSection>
-            <Shell />
-          </PhoneSection>
-          <Summary />
-        </main>
+        {projectId ? (
+          <main>
+            <ProjectPage project={project} />
+          </main>
+        ) : (
+          <>
+            <Hero />
+            <main>
+              <PhoneSection>
+                <Shell />
+              </PhoneSection>
+              <Summary />
+            </main>
+          </>
+        )}
       </div>
     </AppStoreProvider>
   );

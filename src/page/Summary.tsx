@@ -8,6 +8,7 @@ import {
 } from '../content/summary';
 import { AboutCarousel } from './AboutCarousel';
 import { focusPhone } from './focusPhone';
+import { projectHash } from './route';
 
 /** Resumo convencional depois do celular. Todo o conteúdo vem de content/summary.ts. */
 export function Summary() {
@@ -95,16 +96,18 @@ export function Summary() {
                     </li>
                   ))}
                 </ul>
-                {p.links.length > 0 && (
-                  <div className="project__links">
-                    {p.links.map((l) => (
-                      <a key={l.url} className="link" href={l.url} target="_blank" rel="noreferrer noopener">
-                        {l.label}
-                        <span className="sr-only"> for {p.title}</span>
-                      </a>
-                    ))}
-                  </div>
-                )}
+                <div className="project__links">
+                  <a className="link" href={projectHash(p.id)}>
+                    View case
+                    <span className="sr-only"> for {p.title}</span>
+                  </a>
+                  {p.links.map((l) => (
+                    <a key={l.url} className="link" href={l.url} target="_blank" rel="noreferrer noopener">
+                      {l.label}
+                      <span className="sr-only"> for {p.title}</span>
+                    </a>
+                  ))}
+                </div>
               </div>
             </li>
           ))}
