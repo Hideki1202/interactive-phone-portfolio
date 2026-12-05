@@ -11,7 +11,39 @@
   --p-on-accent: #ffffff;
   --p-signal: #c62f35;
   --p-border: #86868b;
+  /* Superfícies translúcidas e detalhes que mudam com o tema. */
+  --p-glass: rgba(255, 255, 255, 0.78);
+  --p-glass-blur: rgba(255, 255, 255, 0.6);
+  --p-hairline: rgba(0, 0, 0, 0.08);
+  --p-shadow: rgba(0, 0, 0, 0.08);
+  --p-segment: #e8e8ed;
+  --p-hover: rgba(0, 0, 0, 0.06);
+  --p-field-border: #d2d2d7;
+  --p-diagram-mine: #eaf3fc;
+  --p-diagram-life: #c7c7cc;
   color-scheme: light;
+}
+
+/* Tema escuro: ativado pelo alternador da navbar (data-theme no <html>). Mantém os mesmos papéis. */
+:root[data-theme='dark'] {
+  --p-surface: #000000;
+  --p-raised: #1c1c1e;
+  --p-content: #f5f5f7;
+  --p-content-secondary: #a1a1a6;
+  --p-accent: #2997ff;
+  --p-on-accent: #000000;
+  --p-signal: #ff6961;
+  --p-border: #6e6e73;
+  --p-glass: rgba(28, 28, 30, 0.8);
+  --p-glass-blur: rgba(28, 28, 30, 0.6);
+  --p-hairline: rgba(255, 255, 255, 0.12);
+  --p-shadow: rgba(0, 0, 0, 0.5);
+  --p-segment: #2c2c2e;
+  --p-hover: rgba(255, 255, 255, 0.08);
+  --p-field-border: #3a3a3c;
+  --p-diagram-mine: #0b2a4a;
+  --p-diagram-life: #48484a;
+  color-scheme: dark;
 }
 
 /* Contraste aumentado: texto secundário vira principal e bordas ficam mais fortes. */
@@ -103,15 +135,15 @@
   align-items: center;
   gap: 8px;
   padding: 4px;
-  border: 1px solid rgba(0, 0, 0, 0.08);
+  border: 1px solid var(--p-hairline);
   border-radius: 980px;
-  background: rgba(255, 255, 255, 0.78);
-  box-shadow: 0 4px 24px rgba(0, 0, 0, 0.08);
+  background: var(--p-glass);
+  box-shadow: 0 4px 24px var(--p-shadow);
 }
 
 @supports (backdrop-filter: blur(1px)) {
   .site-nav__inner {
-    background: rgba(255, 255, 255, 0.6);
+    background: var(--p-glass-blur);
     -webkit-backdrop-filter: saturate(180%) blur(20px);
     backdrop-filter: saturate(180%) blur(20px);
   }
@@ -136,7 +168,7 @@
   gap: 2px;
   padding: 3px;
   border-radius: 980px;
-  background: #e8e8ed;
+  background: var(--p-segment);
   overflow-x: auto;
   scrollbar-width: none;
 }
@@ -160,7 +192,31 @@
 }
 
 .site-nav__segment a:hover {
-  background: rgba(0, 0, 0, 0.06);
+  background: var(--p-hover);
+}
+
+/* Alternador de tema: um botão circular com o ícone da lua ou do sol. */
+.site-nav__theme {
+  display: grid;
+  place-items: center;
+  flex: none;
+  width: 36px;
+  height: 36px;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  background: var(--p-segment);
+  color: var(--p-content);
+  cursor: pointer;
+}
+
+.site-nav__theme:hover {
+  background: var(--p-hover);
+}
+
+.site-nav__theme svg {
+  width: 18px;
+  height: 18px;
 }
 
 .site-nav__segment a[aria-current='true'] {
@@ -562,8 +618,8 @@
 }
 
 .dg-box--mine {
-  fill: #eaf3fc;
-  stroke: #0066cc;
+  fill: var(--p-diagram-mine);
+  stroke: var(--p-accent);
   stroke-width: 1.5;
 }
 
@@ -589,7 +645,7 @@
 
 .dg-line {
   fill: none;
-  stroke: #6e6e73;
+  stroke: var(--p-content-secondary);
   stroke-width: 1.5;
 }
 
@@ -598,11 +654,11 @@
 }
 
 .dg-tag-bg {
-  fill: #0066cc;
+  fill: var(--p-accent);
 }
 
 .dg-tag {
-  fill: #ffffff;
+  fill: var(--p-on-accent);
   font-size: 10px;
   font-weight: 700;
   letter-spacing: 0.05em;
@@ -621,12 +677,12 @@
 }
 
 .dg-life {
-  stroke: #c7c7cc;
+  stroke: var(--p-diagram-life);
   stroke-dasharray: 4 4;
 }
 
 .dg-band {
-  fill: #e8e8ed;
+  fill: var(--p-segment);
 }
 
 .dg-band-label {
@@ -640,7 +696,7 @@
 }
 
 .dg-step-text {
-  fill: #ffffff;
+  fill: var(--p-on-accent);
   font-size: 11px;
   font-weight: 700;
 }
@@ -752,7 +808,7 @@
 .field textarea {
   width: 100%;
   padding: 12px 16px;
-  border: 1px solid #d2d2d7;
+  border: 1px solid var(--p-field-border);
   border-radius: 14px;
   background: var(--p-surface);
   color: var(--p-content);
@@ -907,6 +963,10 @@
 .tile[data-tone='dark'] {
   background: #1d1d1f;
   color: #f5f5f7;
+}
+
+:root[data-theme='dark'] .tile[data-tone='dark'] {
+  background: #2c2c2e;
 }
 
 .tile[data-tone='photo'] {
