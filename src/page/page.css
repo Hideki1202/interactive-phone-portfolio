@@ -1475,3 +1475,33 @@
     transform: translate3d(0, -100%, 0);
   }
 }
+
+/* "What I've been up to": cartões com posts do LinkedIn, em grade que quebra em telas menores. */
+.recent {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 16px;
+  padding: 0;
+  margin: 0;
+  list-style: none;
+}
+
+@media (min-width: 40rem) {
+  .recent {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+.recent__card {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  padding: 22px;
+  border-radius: 18px;
+  background: var(--p-raised);
+}
+
+.recent__card .link {
+  margin-top: auto;
+  align-self: flex-start;
+}

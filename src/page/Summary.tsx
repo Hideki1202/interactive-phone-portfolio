@@ -8,6 +8,7 @@ import {
   selectSkills,
 } from '../content/summary';
 import { EMAIL } from '../content/contact';
+import { RECENT_POSTS } from '../content/recent';
 import { AboutCarousel } from './AboutCarousel';
 import { ContactForm } from './ContactForm';
 import { SkillsCarousel } from './SkillsCarousel';
@@ -74,6 +75,23 @@ export function Summary() {
           </ol>
         </section>
       </div>
+
+      <section id="recent" className="summary__block" data-animate aria-labelledby="recent-title">
+        <h2 id="recent-title" className="t-title">
+          What I've been up to
+        </h2>
+        <ul className="recent">
+          {RECENT_POSTS.map((post, i) => (
+            <li key={post.id} className="recent__card" data-animate style={{ "--d": i } as CSSProperties}>
+              <h3 className="t-headline">{post.title}</h3>
+              <p className="t-secondary">{post.summary}</p>
+              <a className="link" href={post.url} target="_blank" rel="noreferrer noopener">
+                Read the post on LinkedIn
+              </a>
+            </li>
+          ))}
+        </ul>
+      </section>
 
       <section id="projects" className="summary__block" aria-labelledby="projects-title">
         <h2 id="projects-title" className="t-title">
