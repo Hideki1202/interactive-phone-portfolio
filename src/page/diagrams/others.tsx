@@ -1,6 +1,6 @@
 import { Arrow, Box, Cylinder, Diagram, Group } from './primitives';
 
-/** Constroo: a landing page estática do repositório e o que o README descreve fora dele. */
+/** Constroo: a landing page estática do repositório e as partes citadas no README sem código aqui. */
 export function ConstrooDiagrams() {
   return (
     <>
@@ -8,22 +8,22 @@ export function ConstrooDiagrams() {
       <Diagram
         id="constroo-landing"
         height={240}
-        title="Constroo landing page: static files in the repository, backend described only in the README"
+        title="Constroo landing page: static files in the repository, backend named in the README without code here"
         caption={
           <>
             <strong>Static first.</strong> The landing page is plain HTML and CSS: the browser opens the pages
-            directly and there is no build step. The dashed boxes are the Java servlet and PostgreSQL described in
-            the README. Their code is not in this repository, so the diagram does not show how they connect. Blue boxes are the pages I built.
+            directly and there is no build step. The dashed boxes are the Java servlet and PostgreSQL that the README
+            names. The repository has no code for them, so the diagram cannot show how they are wired. Blue boxes are the pages I built.
           </>
         }
       >
         <Box x={30} y={70} w={200} h={90} title="Visitor's browser" sub={['HTML + CSS, no build step']} />
         <Box x={300} y={60} w={290} h={110} title="Static landing pages" sub={['baixar.html · sla.html', 'baixar.css · sla.css · imagens/']} mine />
-        <Box x={660} y={30} w={270} h={76} title="Java servlet" sub={['described in the README only']} external />
-        <Cylinder x={660} y={130} w={270} h={90} title="PostgreSQL" sub={['described in the README only']} external />
+        <Box x={660} y={30} w={270} h={76} title="Java servlet" sub={['named in the README', 'no code in this repository']} external />
+        <Cylinder x={660} y={130} w={270} h={90} title="PostgreSQL" sub={['named in the README', 'no code in this repository']} external />
         <Arrow id="constroo-landing" d="M230,115 L300,115" lx={265} ly={106} anchor="middle" label={['GET']} />
         <Arrow id="constroo-landing" d="M590,95 L660,68" dashed lx={598} ly={50} label={['integration (README)']} />
-        <Arrow id="constroo-landing" d="M795,106 L795,130" dashed lx={805} ly={122} label={['database access (README)']} />
+        <Arrow id="constroo-landing" d="M795,106 L795,130" dashed lx={805} ly={122} label={['database (README)']} />
       </Diagram>
     </>
   );

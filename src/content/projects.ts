@@ -135,7 +135,7 @@ export const PROJECTS: readonly Project[] = [
       },
       {
         title: 'What is outside this repository',
-        text: 'The README describes a Java servlet connected to a PostgreSQL database, so the landing page can be integrated with the rest of the product. Those backend files are not in this repository, so I only describe them as the README does. The wider organization keeps the mobile app, the SQL and NoSQL APIs, an automation project and the data models in separate repositories.',
+        text: 'The README says this repository is meant to integrate a Java servlet with the landing page and a PostgreSQL database, and it lists Java and PostgreSQL in its stack. The servlet and database code are not in this repository. The wider organization keeps the mobile app, the SQL and NoSQL APIs, an automation project and the data models in separate repositories.',
       },
     ],
     gradient: 'linear-gradient(160deg, #0b2a2f 0%, #b79a5b 100%)',
