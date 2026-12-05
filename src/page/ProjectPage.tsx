@@ -1,7 +1,10 @@
 import type { Project } from '../content/projects';
+import { PROJECT_DIAGRAMS } from './diagrams';
 
 /** Página de um projeto, aberta pelo resumo fora do celular. Todo o texto vem de content/projects.ts. */
 export function ProjectPage({ project }: { project: Project | undefined }) {
+  const Diagrams = project ? PROJECT_DIAGRAMS[project.id] : undefined;
+
   if (!project) {
     return (
       <article className="case">
@@ -74,6 +77,15 @@ export function ProjectPage({ project }: { project: Project | undefined }) {
           )}
         </section>
       ))}
+
+      {Diagrams && (
+        <section className="case__diagrams" aria-labelledby="case-diagrams">
+          <h2 id="case-diagrams" className="t-title">
+            System diagrams
+          </h2>
+          <Diagrams />
+        </section>
+      )}
     </article>
   );
 }

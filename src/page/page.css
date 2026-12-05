@@ -503,9 +503,146 @@
 
 /* Página de projeto (rota #/projects/<id>): texto em coluna e imagens grandes, sem decoração. */
 .case {
-  max-width: 48rem;
+  max-width: 64rem;
   margin: 0 auto;
   padding: 88px 24px 96px;
+}
+
+/* Texto em coluna de leitura; os diagramas usam a largura toda para ficar legíveis. */
+.case > * {
+  max-width: 48rem;
+  margin-left: auto;
+  margin-right: auto;
+}
+
+.case__diagrams {
+  max-width: 64rem;
+}
+
+.diagram {
+  margin: 0 0 40px;
+  padding: 16px;
+  border-radius: 20px;
+  background: var(--p-raised);
+  overflow-x: auto;
+}
+
+.diagram svg {
+  display: block;
+  width: 100%;
+  min-width: 640px;
+  height: auto;
+}
+
+.diagram__caption {
+  margin-top: 12px;
+  max-width: 48rem;
+  color: var(--p-content-secondary);
+  font-size: var(--t-secondary);
+  line-height: 1.55;
+}
+
+.diagram__caption strong {
+  color: var(--p-content);
+  font-weight: 600;
+}
+
+.diagram__caption code {
+  font-size: 0.85em;
+}
+
+.diagram-group__title {
+  margin: 32px 0 12px;
+}
+
+.dg-box {
+  fill: var(--p-surface);
+  stroke: var(--p-border);
+  stroke-width: 1;
+}
+
+.dg-box--mine {
+  fill: #eaf3fc;
+  stroke: #0066cc;
+  stroke-width: 1.5;
+}
+
+.dg-box--external {
+  stroke-dasharray: 6 5;
+}
+
+.dg-title {
+  fill: var(--p-content);
+  font-size: 14px;
+  font-weight: 600;
+}
+
+.dg-sub {
+  fill: var(--p-content-secondary);
+  font-size: 12px;
+}
+
+.dg-label {
+  fill: var(--p-content-secondary);
+  font-size: 12px;
+}
+
+.dg-line {
+  fill: none;
+  stroke: #6e6e73;
+  stroke-width: 1.5;
+}
+
+.dg-line--dashed {
+  stroke-dasharray: 6 5;
+}
+
+.dg-tag-bg {
+  fill: #0066cc;
+}
+
+.dg-tag {
+  fill: #ffffff;
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 0.05em;
+}
+
+.dg-group {
+  fill: none;
+  stroke: var(--p-border);
+  stroke-dasharray: 6 5;
+}
+
+.dg-group-label {
+  fill: var(--p-content-secondary);
+  font-size: 12px;
+  font-weight: 600;
+}
+
+.dg-life {
+  stroke: #c7c7cc;
+  stroke-dasharray: 4 4;
+}
+
+.dg-band {
+  fill: #e8e8ed;
+}
+
+.dg-band-label {
+  fill: var(--p-content-secondary);
+  font-size: 12px;
+  font-weight: 600;
+}
+
+.dg-step {
+  fill: var(--p-content);
+}
+
+.dg-step-text {
+  fill: #ffffff;
+  font-size: 11px;
+  font-weight: 700;
 }
 
 .case__header {
@@ -535,7 +672,7 @@
   justify-content: center;
   align-items: flex-start;
   gap: 12px;
-  margin: 0 0 48px;
+  margin: 0 auto 48px;
 }
 
 .case__tile {
