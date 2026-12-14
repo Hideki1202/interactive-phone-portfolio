@@ -904,6 +904,11 @@
   font-size: 1.125rem;
 }
 
+/* No tema escuro, o texto de apoio do contato usa o texto principal (branco), não o cinza. */
+:root[data-theme='dark'] .contact-card__lead {
+  color: var(--p-content);
+}
+
 .contact-form {
   display: grid;
   gap: 18px;
