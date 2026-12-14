@@ -1,4 +1,5 @@
 import { useEffect, useRef, useState, type ReactNode } from 'react';
+import { PhoneHints } from './PhoneHints';
 
 /**
  * Seção do celular: aparelho centralizado, link "Summary" fora das zonas de gesto
@@ -37,6 +38,7 @@ export function PhoneSection({ children }: { children: ReactNode }) {
       tabIndex={-1}
     >
       {children}
+      <PhoneHints visible={revealed} />
       <a className="phone-section__summary" href="#summary">
         Summary <span aria-hidden="true">↓</span>
       </a>

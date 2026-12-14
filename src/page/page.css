@@ -1510,3 +1510,110 @@
   margin-top: auto;
   align-self: flex-start;
 }
+
+/* Avisos do celular: explicam como navegar e giram sozinhos. */
+.phone-hints {
+  width: min(92vw, 380px);
+  padding: 18px 20px;
+  border-radius: 18px;
+  background: var(--p-surface);
+  color: var(--p-content);
+  box-shadow: 0 12px 32px var(--p-shadow);
+}
+
+.phone-hints__head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 6px;
+}
+
+.phone-hints__kicker {
+  margin: 0;
+  color: var(--p-accent);
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+}
+
+.phone-hints__close {
+  min-width: 44px;
+  min-height: 44px;
+  margin: -10px -10px -10px 0;
+  border: 0;
+  background: none;
+  color: var(--p-content-secondary);
+  font-size: 1.5rem;
+  line-height: 1;
+  cursor: pointer;
+}
+
+.phone-hints__body {
+  animation: hint-in 420ms ease-out;
+}
+
+.phone-hints__body h3 {
+  margin: 0 0 6px;
+}
+
+.phone-hints__body p {
+  margin: 0;
+}
+
+.phone-hints__dots {
+  display: flex;
+  justify-content: center;
+  gap: 4px;
+  margin-top: 10px;
+}
+
+.phone-hints__dot {
+  width: 44px;
+  height: 24px;
+  border: 0;
+  background: none;
+  cursor: pointer;
+}
+
+.phone-hints__dot::before {
+  content: '';
+  display: block;
+  width: 8px;
+  height: 8px;
+  margin: 8px auto;
+  border-radius: 50%;
+  background: var(--p-border);
+  transition: background-color 200ms ease;
+}
+
+.phone-hints__dot[aria-current='true']::before {
+  background: var(--p-accent);
+}
+
+@keyframes hint-in {
+  from {
+    opacity: 0;
+    transform: translate3d(0, 8px, 0);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+/* Celular real: o aviso vira uma faixa fixa sobre a parte de baixo, para aparecer sem rolar. */
+@media (max-width: 767px), (pointer: coarse) {
+  .phone-hints {
+    position: fixed;
+    left: 50%;
+    bottom: 56px;
+    z-index: 60;
+    transform: translateX(-50%);
+    width: min(92vw, 360px);
+    padding: 14px 16px;
+  }
+}
+
+/* Tema escuro: o link "Back to the phone" do contato fica branco, como o resto do texto. */
+:root[data-theme='dark'] .contact-card .link {
+  color: var(--p-content);
+}
