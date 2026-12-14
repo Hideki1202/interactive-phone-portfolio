@@ -28,14 +28,14 @@ export function Summary() {
   return (
     <section id="summary" className="summary" aria-label="Summary">
       <div className="summary__grid">
-        <section id="about" className="summary__block" data-animate aria-labelledby="about-title">
+        <section id="about" className="summary__block bg-glow" data-animate aria-labelledby="about-title">
           <h2 id="about-title" className="t-title">
             About
           </h2>
           <AboutCarousel cards={aboutCards} />
         </section>
 
-        <section id="experience" className="summary__block" aria-labelledby="experience-title">
+        <section id="experience" className="summary__block bg-grid" aria-labelledby="experience-title">
           <h2 id="experience-title" className="t-title">
             Experience
           </h2>
@@ -76,7 +76,7 @@ export function Summary() {
         </section>
       </div>
 
-      <section id="recent" className="summary__block" data-animate aria-labelledby="recent-title">
+      <section id="recent" className="summary__block bg-dots" data-animate aria-labelledby="recent-title">
         <h2 id="recent-title" className="t-title">
           What I've been up to
         </h2>
@@ -139,14 +139,14 @@ export function Summary() {
         </ul>
       </section>
 
-      <section id="skills" className="summary__block" data-animate aria-labelledby="skills-title">
+      <section id="skills" className="summary__block bg-glow" data-animate aria-labelledby="skills-title">
         <h2 id="skills-title" className="t-title">
           Skills
         </h2>
         <SkillsCarousel skills={skills} />
       </section>
 
-      <section id="contact" className="summary__block" data-animate aria-labelledby="contact-title">
+      <section id="contact" className="summary__block bg-grid" data-animate aria-labelledby="contact-title">
         <div className="contact-card">
           <div className="contact-card__intro">
             <h2 id="contact-title" className="t-title">

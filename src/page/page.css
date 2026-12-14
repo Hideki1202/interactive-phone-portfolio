@@ -1617,3 +1617,25 @@
 :root[data-theme='dark'] .contact-card .link {
   color: var(--p-content);
 }
+
+/* Fundos diferentes nas seções do resumo: linhas, brilho e pontos, usando os tokens de cor do tema. */
+.summary__block.bg-grid {
+  background-image:
+    linear-gradient(var(--p-hairline) 1px, transparent 1px),
+    linear-gradient(90deg, var(--p-hairline) 1px, transparent 1px);
+  background-size: 56px 56px;
+  background-position: center top;
+}
+
+.summary__block.bg-glow {
+  background-image: radial-gradient(
+    60% 55% at 92% 0%,
+    color-mix(in srgb, var(--p-accent) 16%, transparent),
+    transparent 70%
+  );
+}
+
+.summary__block.bg-dots {
+  background-image: radial-gradient(var(--p-hairline) 1.2px, transparent 1.2px);
+  background-size: 22px 22px;
+}
