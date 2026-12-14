@@ -24,7 +24,7 @@ export interface FileDefinition {
 }
 
 export const FILES: readonly FileDefinition[] = [
-  { id: 'resume', name: 'resume.pdf', kind: 'pdf', date: 'Nov 22, 2026', size: '6 KB' },
+  { id: 'resume', name: 'resume.pdf', kind: 'pdf', date: 'Dec 14, 2026', size: '72 KB' },
   { id: 'wifi', name: 'wifi_password.txt', kind: 'txt', date: 'Nov 21, 2026', size: '1 KB' },
   { id: 'dont-open', name: 'do_not_open.txt', kind: 'txt', date: 'Nov 21, 2026', size: '1 KB' },
 ];

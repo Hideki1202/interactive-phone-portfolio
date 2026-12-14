@@ -1,0 +1,213 @@
+<!doctype html>
+<!--
+  Fonte do currículo em inglês servido em public/cv/resume.pdf.
+  Tradução do currículo geral em português (dezembro de 2026). Para gerar o PDF:
+  chrome --headless=new --no-pdf-header-footer --print-to-pdf=public/cv/resume.pdf resume/resume.en.html
+-->
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <title>Matheus Hideki Oshiro Ueno — Resume</title>
+    <style>
+      @page {
+        size: A4;
+        margin: 13mm 15mm 11mm;
+      }
+
+      * {
+        box-sizing: border-box;
+      }
+
+      body {
+        margin: 0;
+        font-family: Arial, Helvetica, sans-serif;
+        font-size: 9.6pt;
+        line-height: 1.34;
+        color: #1d1d1f;
+      }
+
+      h1 {
+        margin: 0;
+        font-size: 22pt;
+        line-height: 1.1;
+      }
+
+      .role {
+        margin: 2px 0 2px;
+        font-size: 12pt;
+        color: #2a4aa0;
+      }
+
+      .contact {
+        margin: 0 0 10px;
+        color: #555;
+      }
+
+      h2 {
+        margin: 14px 0 6px;
+        padding-bottom: 3px;
+        border-bottom: 1px solid #2a4aa0;
+        font-size: 11pt;
+        letter-spacing: 0.04em;
+        text-transform: uppercase;
+        color: #2a4aa0;
+      }
+
+      .item {
+        margin-bottom: 8px;
+        break-inside: avoid;
+      }
+
+      .item__head {
+        display: flex;
+        justify-content: space-between;
+        gap: 12px;
+      }
+
+      .item__title {
+        font-weight: 700;
+      }
+
+      .item__when {
+        color: #555;
+        white-space: nowrap;
+      }
+
+      .item__sub {
+        color: #555;
+      }
+
+      ul {
+        margin: 3px 0 0;
+        padding-left: 16px;
+      }
+
+      li {
+        margin-bottom: 2px;
+      }
+
+      p {
+        margin: 0;
+      }
+
+      .skills p {
+        margin-bottom: 2px;
+      }
+    </style>
+  </head>
+  <body>
+    <h1>Matheus Hideki Oshiro Ueno</h1>
+    <p class="role">Full Stack Developer</p>
+    <p class="contact">São Paulo, SP &nbsp;|&nbsp; linkedin.com/in/matheus-hideki-oshiro-ueno &nbsp;|&nbsp; github.com/Hideki1202</p>
+
+    <h2>Professional summary</h2>
+    <p>
+      Full Stack Developer with production experience at PicPay, where I build the mobile front end of the Shop in React
+      Native and internal systems with Angular and TypeScript. I build REST APIs and microservices with NestJS and FastAPI,
+      write unit tests and ship with Docker, AWS and CI/CD. Graduate in systems analysis and development, with
+      certifications in modern AI, Azure, Angular and DevOps.
+    </p>
+
+    <h2>Professional experience</h2>
+    <div class="item">
+      <div class="item__head">
+        <span class="item__title">IT Analyst | PicPay</span>
+        <span class="item__when">January 2026 – Present</span>
+      </div>
+      <ul>
+        <li>
+          Expanded the non-financial services in the PicPay app (travel, cinema, events and delivery) by building the
+          mobile front end in React Native, including the Travel Hub integrated into the Shop, which generates about 150
+          thousand in TPV per day.
+        </li>
+        <li>
+          Built Athena, a platform for learning paths and assessments, with Angular, NestJS (BFF) and FastAPI, cutting the
+          time to grant access licenses to data platforms such as Databricks from weeks of SLA to days.
+        </li>
+        <li>
+          Implemented REST APIs between the front end, the BFF and FastAPI services, with a CI/CD pipeline on every
+          delivery, in a microservices environment.
+        </li>
+      </ul>
+    </div>
+    <div class="item">
+      <div class="item__head">
+        <span class="item__title">IT Analyst (Internal Systems) | PicPay</span>
+        <span class="item__when">September 2024 – January 2026</span>
+      </div>
+      <ul>
+        <li>
+          Automated operational and administrative processes with internal applications in Angular, TypeScript and NestJS,
+          replacing manual steps with automated flows.
+        </li>
+        <li>Wrote unit tests in a monorepo of internal systems, helping stop failures before they reached production.</li>
+        <li>
+          Worked on anti-money laundering (AML) systems and business continuity tools, with a CI/CD pipeline on every
+          delivery.
+        </li>
+      </ul>
+    </div>
+
+    <h2>Relevant projects</h2>
+    <div class="item">
+      <div class="item__head">
+        <span class="item__title">Kronos — Academic project</span>
+        <span class="item__when">2025</span>
+      </div>
+      <ul>
+        <li>
+          A mobile app to reduce the impact of industrial absenteeism, with task redistribution and indicator tracking. I
+          built the Android app.
+        </li>
+      </ul>
+    </div>
+    <div class="item">
+      <div class="item__head">
+        <span class="item__title">Constroo — School project</span>
+        <span class="item__when">2024</span>
+      </div>
+      <ul>
+        <li>
+          A marketplace for the construction industry, connecting customers with independent professionals. I built the
+          admin area in JSP and the landing page in HTML and CSS.
+        </li>
+      </ul>
+    </div>
+    <div class="item">
+      <div class="item__head">
+        <span class="item__title">Aquarela and Indicai — Personal prototypes</span>
+      </div>
+      <ul>
+        <li>
+          Aquarela: an app for caregivers of elderly people with Alzheimer's, using AI and reminiscence therapy. Indicai:
+          an app that promotes small businesses through matching.
+        </li>
+      </ul>
+    </div>
+
+    <h2>Education</h2>
+    <div class="item">
+      <div class="item__head">
+        <span class="item__title">Technical Course in Systems Analysis and Development (full scholarship)</span>
+        <span class="item__when">2024 – 2026</span>
+      </div>
+      <p class="item__sub">Instituto J&amp;F</p>
+    </div>
+
+    <h2>Technical skills</h2>
+    <div class="skills">
+      <p><strong>Languages:</strong> TypeScript, JavaScript, Python, Java, Kotlin</p>
+      <p><strong>Front end:</strong> Angular, React Native, HTML5, CSS3, Figma</p>
+      <p><strong>Back end and architecture:</strong> NestJS, FastAPI, Spring, microservices, REST APIs, RabbitMQ</p>
+      <p><strong>Data and infrastructure:</strong> PostgreSQL, MongoDB, Redis, Docker, AWS, Git</p>
+      <p><strong>Practices:</strong> unit testing, CI/CD, Scrum, generative AI (LLMs and agents)</p>
+    </div>
+
+    <h2>Certifications</h2>
+    <p>
+      Angular Developer Training (DIO, 37 hours, December 2026) · DevOps and Software Development Processes (DIO, 1 hour,
+      December 2026) · Advanced Scrum · Azure Fundamentals · Fundamentals of Modern AI (Machine Learning, LLMs, Generative
+      AI and Agents)
+    </p>
+  </body>
+</html>
