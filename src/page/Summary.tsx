@@ -35,7 +35,7 @@ export function Summary() {
           <AboutCarousel cards={aboutCards} />
         </section>
 
-        <section id="experience" className="summary__block bg-grid" aria-labelledby="experience-title">
+        <section id="experience" className="summary__block bg-grid-glow" aria-labelledby="experience-title">
           <h2 id="experience-title" className="t-title">
             Experience
           </h2>
@@ -93,7 +93,7 @@ export function Summary() {
         </ul>
       </section>
 
-      <section id="projects" className="summary__block" aria-labelledby="projects-title">
+      <section id="projects" className="summary__block bg-grid-glow bg-grid-glow--right" aria-labelledby="projects-title">
         <h2 id="projects-title" className="t-title">
           Projects
         </h2>
@@ -146,7 +146,7 @@ export function Summary() {
         <SkillsCarousel skills={skills} />
       </section>
 
-      <section id="contact" className="summary__block bg-grid" data-animate aria-labelledby="contact-title">
+      <section id="contact" className="summary__block bg-grid-glow" data-animate aria-labelledby="contact-title">
         <div className="cta-card">
           <div className="cta-card__intro">
             <h2 id="contact-title" className="t-title">

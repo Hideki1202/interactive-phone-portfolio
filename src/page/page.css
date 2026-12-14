@@ -1584,3 +1584,28 @@
     min-width: 0;
   }
 }
+
+/* Malha quadriculada com iluminação azul por cima. --glow-x muda o lado da luz. */
+.summary__block.bg-grid-glow {
+  --glow-x: 12%;
+  background-image:
+    radial-gradient(
+      60% 55% at var(--glow-x) 0%,
+      color-mix(in srgb, var(--p-accent) 22%, transparent),
+      transparent 72%
+    ),
+    linear-gradient(var(--p-pattern) 1px, transparent 1px),
+    linear-gradient(90deg, var(--p-pattern) 1px, transparent 1px);
+  background-size:
+    100% 100%,
+    56px 56px,
+    56px 56px;
+  background-position:
+    center,
+    center top,
+    center top;
+}
+
+.summary__block.bg-grid-glow--right {
+  --glow-x: 88%;
+}
