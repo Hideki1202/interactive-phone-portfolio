@@ -147,12 +147,12 @@ export function Summary() {
       </section>
 
       <section id="contact" className="summary__block bg-grid" data-animate aria-labelledby="contact-title">
-        <div className="contact-card">
-          <div className="contact-card__intro">
+        <div className="cta-card">
+          <div className="cta-card__intro">
             <h2 id="contact-title" className="t-title">
               Let's build something together.
             </h2>
-            <p className="t-secondary contact-card__lead">
+            <p className="t-secondary cta-card__lead">
               Have a project, an opportunity or just a question in mind? Send a message and I will get back to you.
             </p>
             <ul className="contact">

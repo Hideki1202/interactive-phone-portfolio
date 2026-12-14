@@ -879,7 +879,7 @@
 }
 
 /* Contato: cartão claro com a chamada à esquerda e o formulário ao lado no desktop. */
-.contact-card {
+.cta-card {
   display: grid;
   gap: 40px;
   padding: 40px 28px;
@@ -888,24 +888,24 @@
 }
 
 @media (min-width: 64rem) {
-  .contact-card {
+  .cta-card {
     grid-template-columns: 1fr 1.1fr;
     align-items: start;
     padding: 56px 48px;
   }
 }
 
-.contact-card__intro > .t-title {
+.cta-card__intro > .t-title {
   margin-bottom: 16px;
 }
 
-.contact-card__lead {
+.cta-card__lead {
   margin-bottom: 28px;
   font-size: 1.125rem;
 }
 
 /* No tema escuro, o texto de apoio do contato usa o texto principal (branco), não o cinza. */
-:root[data-theme='dark'] .contact-card__lead {
+:root[data-theme='dark'] .cta-card__lead {
   color: var(--p-content);
 }
 
@@ -1512,7 +1512,7 @@
 }
 
 /* Tema escuro: o link "Back to the phone" do contato fica branco, como o resto do texto. */
-:root[data-theme='dark'] .contact-card .link {
+:root[data-theme='dark'] .cta-card .link {
   color: var(--p-content);
 }
 
