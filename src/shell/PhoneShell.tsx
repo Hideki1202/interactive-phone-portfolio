@@ -4,6 +4,7 @@ import { useNavigation } from '../state/navigation';
 import { CursorBall } from './CursorBall';
 import { Dock } from './Dock';
 import { Gestures } from './Gestures';
+import { NoticeBanner } from './notices';
 import { StatusBar } from './StatusBar';
 import { Wallpaper } from './Wallpaper';
 
@@ -51,6 +52,7 @@ export function PhoneShell({ children }: PhoneShellProps) {
           {children}
         </div>
         {activeApp === null && <Dock />}
+        <NoticeBanner />
         <Gestures />
         <CursorBall />
       </div>

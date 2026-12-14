@@ -14,6 +14,8 @@ import { focusPhone } from './page/focusPhone';
 import { Hero } from './page/Hero';
 import { Intro } from './page/Intro';
 import { PhoneSection } from './page/PhoneSection';
+import { FOLLOW_QUERY, useMediaQuery, usePhoneFollow } from './page/phoneFollow';
+import { NoticesProvider } from './shell/notices';
 import { ProjectPage } from './page/ProjectPage';
 import { projectIdFromHash } from './page/route';
 import { useRevealOnScroll } from './page/reveal';
@@ -28,6 +30,28 @@ function Shell() {
     <PhoneShell>
       {state.activeApp ? <AppHost /> : <HomeScreen onOpenApp={nav.openApp} />}
     </PhoneShell>
+  );
+}
+
+/**
+ * Página inicial. Em telas largas o celular fica fixo ao lado do resumo e acompanha a rolagem;
+ * nas outras, ele vem antes do resumo, como antes.
+ */
+function Home() {
+  const follows = useMediaQuery(FOLLOW_QUERY);
+  usePhoneFollow(follows);
+
+  return (
+    <>
+      <Intro />
+      <Hero />
+      <main className="home-main">
+        <PhoneSection follows={follows}>
+          <Shell />
+        </PhoneSection>
+        <Summary />
+      </main>
+    </>
   );
 }
 
@@ -59,28 +83,21 @@ export function App() {
 
   return (
     <AppStoreProvider>
-      <div className="page">
-        <a className="skip-link" href="#phone" onClick={focusPhone}>
-          Skip to the phone
-        </a>
-        <SiteNav enabled={!projectId} />
-        {projectId ? (
-          <main>
-            <ProjectPage project={project} />
-          </main>
-        ) : (
-          <>
-            <Intro />
-            <Hero />
+      <NoticesProvider>
+        <div className="page">
+          <a className="skip-link" href="#phone" onClick={focusPhone}>
+            Skip to the phone
+          </a>
+          <SiteNav enabled={!projectId} />
+          {projectId ? (
             <main>
-              <PhoneSection>
-                <Shell />
-              </PhoneSection>
-              <Summary />
+              <ProjectPage project={project} />
             </main>
-          </>
-        )}
-      </div>
+          ) : (
+            <Home />
+          )}
+        </div>
+      </NoticesProvider>
     </AppStoreProvider>
   );
 }
