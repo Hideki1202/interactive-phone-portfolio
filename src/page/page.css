@@ -1616,3 +1616,48 @@
 :is(.summary__block, .blog-band).bg-grid-glow--right {
   --glow-x: 88%;
 }
+
+/*
+ * Chamada para o blog, perto do fim do resumo: título enorme que acompanha a largura da própria
+ * seção (unidades cqi), então cabe tanto sozinho quanto ao lado do celular fixo.
+ */
+.blog-callout {
+  container-type: inline-size;
+  padding-top: 96px;
+  padding-bottom: 96px;
+}
+
+.page .blog-callout__eyebrow {
+  margin-bottom: 16px;
+  color: var(--p-accent);
+  font-weight: 600;
+  letter-spacing: 0.02em;
+  text-transform: uppercase;
+}
+
+.blog-callout__title {
+  margin: 0;
+  font-size: clamp(3rem, 13cqi, 9.5rem);
+  font-weight: 800;
+  line-height: 0.95;
+  letter-spacing: -0.045em;
+  overflow-wrap: break-word;
+}
+
+.blog-callout__accent {
+  color: var(--p-accent);
+}
+
+.page .blog-callout__lead {
+  max-width: 36rem;
+  margin: 28px 0 32px;
+  color: var(--p-content-secondary);
+  font-weight: 400;
+}
+
+.blog-callout__actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 12px 20px;
+}

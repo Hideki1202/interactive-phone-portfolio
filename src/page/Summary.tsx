@@ -9,7 +9,8 @@ import { RECENT_POSTS } from '../content/recent';
 import { AboutCarousel } from './AboutCarousel';
 import { ContactCard } from './ContactCard';
 import { SkillsCarousel } from './SkillsCarousel';
-import { projectHash } from './route';
+import { listPosts } from '../content/blog';
+import { blogHash, postHash, projectHash } from './route';
 
 /** Resumo convencional depois do celular. Todo o conteúdo vem de content/summary.ts. */
 export function Summary() {
@@ -17,6 +18,7 @@ export function Summary() {
   const experience = selectExperience();
   const projects = selectProjects();
   const skills = selectSkills();
+  const latestPost = listPosts()[0];
   // Cartões sem foto alternam entre azul, escuro e claro.
   let plain = 0;
 
@@ -139,6 +141,26 @@ export function Summary() {
           Skills
         </h2>
         <SkillsCarousel skills={skills} />
+      </section>
+
+      <section id="blog-callout" className="summary__block blog-callout bg-grid-glow bg-grid-glow--right" data-animate aria-labelledby="blog-callout-title">
+        <p className="t-caption blog-callout__eyebrow">Blog</p>
+        <h2 id="blog-callout-title" className="blog-callout__title">
+          Hey, I also have a <span className="blog-callout__accent">blog.</span>
+        </h2>
+        <p className="t-headline blog-callout__lead">
+          Case studies, lessons learned and technical notes from my projects.
+        </p>
+        <div className="blog-callout__actions">
+          <a className="btn btn--primary" href={blogHash()}>
+            Read the blog
+          </a>
+          {latestPost && (
+            <a className="link" href={postHash(latestPost.slug)}>
+              Latest: {latestPost.title}
+            </a>
+          )}
+        </div>
       </section>
 
       <section id="contact" className="summary__block bg-grid-glow" data-animate aria-labelledby="contact-title">
