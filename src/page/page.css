@@ -1586,10 +1586,45 @@
     gap: 12px;
   }
 
-  /* Solto: o celular fica no topo do resumo e rola junto com a página. */
+  /*
+   * Solto: uma coluna só. O celular fica no topo, centralizado como nas telas menores, e as seções
+   * do resumo ocupam a largura toda embaixo dele, sem a coluna vazia à direita.
+   */
+  .home-main[data-pinned='false'] {
+    display: block;
+  }
+
   .home-main[data-pinned='false'] > .phone-section {
-    position: relative;
-    top: 0;
+    position: static;
+    height: auto;
+    min-height: 100dvh;
+    padding: 24px 0;
+    background: var(--p-raised);
+  }
+
+  .home-main[data-pinned='false'] > .phone-section .phone {
+    height: min(var(--phone-height), calc(100dvh - 76px - 140px));
+  }
+
+  .home-main[data-pinned='false'] .phone-pin {
+    align-self: center;
+    margin-right: 0;
+  }
+
+  .home-main[data-pinned='false'] .phone-section__summary {
+    display: inline-flex;
+  }
+
+  /* As seções vão de borda a borda (fundos inteiros) e o conteúdo usa mais largura, centralizado. */
+  .home-main[data-pinned='false'] > .summary {
+    padding-left: 0;
+    padding-right: 0;
+  }
+
+  .home-main[data-pinned='false'] .summary__block {
+    max-width: none;
+    padding-left: max(24px, calc((100% - 76rem) / 2));
+    padding-right: max(24px, calc((100% - 76rem) / 2));
   }
 
   /* O resumo já está ao lado do celular: o atalho "Summary" perde o sentido. */

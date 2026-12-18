@@ -28,6 +28,41 @@ function PinIcon() {
   );
 }
 
+/**
+ * Trocar entre fixado e solto muda o layout inteiro (duas colunas ↔ uma). Para o visitante não
+ * perder o lugar, a seção que está no alto da tela volta para a mesma altura depois da troca.
+ */
+function keepingScrollAnchor(change: () => void) {
+  // Âncora: o primeiro bloco de conteúdo do resumo (título, lista, cartão) que ainda aparece abaixo
+  // da navbar. Peças pequenas, porque uma seção inteira muda de altura quando a largura muda.
+  // O celular fixado nunca serve: ele está sempre na tela.
+  // Prefere o que começa logo abaixo da navbar; se um bloco grande cobre a tela toda, usa ele.
+  const line = 76;
+  const blocks = Array.from(document.querySelectorAll<HTMLElement>('.summary__block > *'));
+  const below = blocks.find((el) => {
+    const top = el.getBoundingClientRect().top;
+    return top >= line && top < window.innerHeight;
+  });
+  const anchor =
+    below ??
+    blocks.find((el) => {
+      const r = el.getBoundingClientRect();
+      return r.top < line && r.bottom > line;
+    });
+  const before = anchor?.getBoundingClientRect().top;
+  change();
+  if (!anchor || before === undefined) return;
+  // Dois quadros: o primeiro aplica o novo layout; no segundo as medidas já estão estáveis.
+  requestAnimationFrame(() =>
+    requestAnimationFrame(() => {
+      // Posição absoluta: o navegador também corrige a rolagem sozinho (scroll anchoring), e um
+      // ajuste relativo somaria as duas correções.
+      const top = anchor.getBoundingClientRect().top + window.scrollY - before;
+      window.scrollTo({ top, behavior: 'instant' });
+    }),
+  );
+}
+
 /** Fixar ou soltar o celular (só no layout em que ele fica ao lado do resumo). */
 export interface PhonePin {
   pinned: boolean;
@@ -78,7 +113,7 @@ export function PhoneSection({ children, follows, pin }: { children: ReactNode; 
         <button
           type="button"
           className="phone-pin"
-          onClick={pin.toggle}
+          onClick={() => keepingScrollAnchor(pin.toggle)}
           aria-pressed={pin.pinned}
           title={pin.pinned ? 'The phone follows the scroll. Click to leave it at the top.' : 'Click to keep the phone beside the page as you scroll.'}
         >
