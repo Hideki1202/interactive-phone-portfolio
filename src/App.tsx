@@ -96,7 +96,7 @@ export function App() {
           <a className="skip-link" href="#phone" onClick={focusPhone}>
             Skip to the phone
           </a>
-          <SiteNav enabled={view.kind === 'home'} />
+          <SiteNav view={view} />
           {view.kind === 'home' ? (
             <Home />
           ) : (

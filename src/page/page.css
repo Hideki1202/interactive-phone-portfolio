@@ -225,7 +225,8 @@
   height: 18px;
 }
 
-.segmented a[aria-current='true'] {
+.segmented a[aria-current='true'],
+.segmented a[aria-current='page'] {
   background: var(--p-content);
   color: var(--p-on-accent);
 }
