@@ -8,6 +8,7 @@ import {
 import { RECENT_POSTS } from '../content/recent';
 import { AboutCarousel } from './AboutCarousel';
 import { ContactCard } from './ContactCard';
+import { Hl, SectionHeader } from './SectionHeader';
 import { SkillsCarousel } from './SkillsCarousel';
 import { listPosts } from '../content/blog';
 import { blogHash, postHash, projectHash } from './route';
@@ -26,16 +27,35 @@ export function Summary() {
     <section id="summary" className="summary" aria-label="Summary">
       <div className="summary__grid">
         <section id="about" className="summary__block bg-glow" data-animate aria-labelledby="about-title">
-          <h2 id="about-title" className="t-title">
-            About
-          </h2>
+          <SectionHeader
+            id="about-title"
+            index={1}
+            label="About"
+            ghost="hello"
+            title={
+              <>
+                The person behind the <Hl>phone.</Hl>
+              </>
+            }
+            lead="Where I studied, where I work and what I care about."
+          />
           <AboutCarousel cards={aboutCards} />
         </section>
 
         <section id="experience" className="summary__block bg-grid-glow" aria-labelledby="experience-title">
-          <h2 id="experience-title" className="t-title">
-            Experience
-          </h2>
+          <SectionHeader
+            id="experience-title"
+            index={2}
+            label="Experience"
+            ghost="work"
+            align="end"
+            title={
+              <>
+                Where I've been <Hl>building.</Hl>
+              </>
+            }
+            lead="The teams, the products and the stacks I worked with."
+          />
           <ol className="mosaic">
             {experience.map((e, i) => {
               const tone = e.image ? 'photo' : (['accent', 'dark', 'light'] as const)[plain++ % 3];
@@ -74,9 +94,18 @@ export function Summary() {
       </div>
 
       <section id="recent" className="summary__block bg-dots" data-animate aria-labelledby="recent-title">
-        <h2 id="recent-title" className="t-title">
-          What I've been up to
-        </h2>
+        <SectionHeader
+          id="recent-title"
+          index={3}
+          label="Lately"
+          ghost="news"
+          title={
+            <>
+              What I've been <Hl>up to.</Hl>
+            </>
+          }
+          lead="Recent milestones, first shared on LinkedIn."
+        />
         <ul className="recent">
           {RECENT_POSTS.map((post, i) => (
             <li key={post.id} className="recent__card" data-animate style={{ "--d": i } as CSSProperties}>
@@ -91,9 +120,19 @@ export function Summary() {
       </section>
 
       <section id="projects" className="summary__block bg-grid-glow bg-grid-glow--right" aria-labelledby="projects-title">
-        <h2 id="projects-title" className="t-title">
-          Projects
-        </h2>
+        <SectionHeader
+          id="projects-title"
+          index={4}
+          label="Projects"
+          ghost="made"
+          align="end"
+          title={
+            <>
+              Things I <Hl>made.</Hl>
+            </>
+          }
+          lead="Each one with the problem it solves and how it is built."
+        />
         <ul className="projects">
           {projects.map((p, i) => (
             <li key={p.id} className="project" data-animate style={{ "--d": i } as CSSProperties}>
@@ -137,14 +176,27 @@ export function Summary() {
       </section>
 
       <section id="skills" className="summary__block bg-glow" data-animate aria-labelledby="skills-title">
-        <h2 id="skills-title" className="t-title">
-          Skills
-        </h2>
+        <SectionHeader
+          id="skills-title"
+          index={5}
+          label="Skills"
+          ghost="stack"
+          title={
+            <>
+              My <Hl>toolbox.</Hl>
+            </>
+          }
+          lead="The languages and tools I use, and how I use each one."
+        />
         <SkillsCarousel skills={skills} />
       </section>
 
       <section id="blog-callout" className="summary__block blog-callout bg-grid-glow bg-grid-glow--right" data-animate aria-labelledby="blog-callout-title">
-        <p className="t-caption blog-callout__eyebrow">Blog</p>
+        <p className="section-head__eyebrow">
+          <span className="section-head__index">06</span>
+          <span className="section-head__rule" aria-hidden="true" />
+          Blog
+        </p>
         <h2 id="blog-callout-title" className="blog-callout__title">
           Hey, I also have a <span className="blog-callout__accent">blog.</span>
         </h2>

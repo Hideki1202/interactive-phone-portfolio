@@ -2,6 +2,7 @@ import { EMAIL } from '../content/contact';
 import { RESUME_URL, selectContact } from '../content/summary';
 import { ContactForm } from './ContactForm';
 import { focusPhone } from './focusPhone';
+import { Hl } from './SectionHeader';
 
 /**
  * Cartão de contato: chamada, botões de contato, currículo e formulário. Usado no fim do resumo
@@ -12,8 +13,8 @@ export function ContactCard({ titleId, backToPhone = true }: { titleId: string; 
   return (
     <div className="cta-card">
       <div className="cta-card__intro">
-        <h2 id={titleId} className="t-title">
-          Let's build something together.
+        <h2 id={titleId} className="cta-card__title">
+          Let's build something <Hl>together.</Hl>
         </h2>
         <p className="t-secondary cta-card__lead">
           Have a project, an opportunity or just a question in mind? Send a message and I will get back to you.
