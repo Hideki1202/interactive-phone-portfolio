@@ -191,3 +191,48 @@
     box-shadow: 0 14px 32px var(--p-shadow);
   }
 }
+
+/* Leitura de um post: cabeçalho sobre pontos, como a página de projeto, e texto em coluna. */
+.post__header {
+  display: grid;
+  justify-items: start;
+  padding-top: 32px;
+  padding-bottom: 48px;
+}
+
+.post__title {
+  max-width: 48rem;
+  margin: 16px 0 20px;
+}
+
+.blog .post__lead {
+  max-width: 44rem;
+  margin-bottom: 20px;
+  color: var(--p-content-secondary);
+  font-weight: 400;
+}
+
+.post__cover {
+  display: block;
+  width: 100%;
+  margin-top: 8px;
+  aspect-ratio: 16 / 9;
+  object-fit: cover;
+  border-radius: 20px;
+  background: var(--p-border);
+}
+
+.post__layout {
+  padding-top: 40px;
+  padding-bottom: 64px;
+}
+
+/* Cerca de 70 caracteres por linha. */
+.prose {
+  max-width: 68ch;
+  min-width: 0;
+}
+
+.prose[aria-busy='true'] {
+  min-height: 40vh;
+}
