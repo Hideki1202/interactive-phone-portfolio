@@ -82,7 +82,8 @@ export function App() {
   // Trocar só a tag do blog não volta ao topo, porque a chave da visão é a mesma.
   useEffect(() => {
     if (key !== 'home') {
-      window.scrollTo(0, 0);
+      // Página nova começa no topo de imediato, sem a rolagem suave do html.
+      window.scrollTo({ top: 0, left: 0, behavior: 'instant' });
       return;
     }
     const target = decodeURIComponent(anchor.slice(1));

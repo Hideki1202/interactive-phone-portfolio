@@ -34,7 +34,7 @@
 ## 6. Atalho no celular
 
 - [x] 6.1 Adicionar `blog.txt` ao Files e o campo `links` às notas, montando a nota "Blog" com os três posts mais recentes e "All posts". Verificar: teste dos dados da nota com um, dois e quatro posts.
-- [ ] 6.2 Fazer o Notes tratar links internos (`#/...`) trocando o hash sem abrir nova aba. Verificar: no navegador, tocar em um post da nota abre a leitura no topo; em 375 px, o post ocupa a tela com o link de volta.
+- [x] 6.2 Fazer o Notes tratar links internos (`#/...`) trocando o hash sem abrir nova aba. Verificar: no navegador, tocar em um post da nota abre a leitura no topo; em 375 px, o post ocupa a tela com o link de volta.
 
 ## 7. Integração
 

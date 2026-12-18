@@ -71,6 +71,22 @@ export function NotesApp() {
         {note.paragraphs.map((text) => (
           <p key={text}>{text}</p>
         ))}
+        {note.links && (
+          <ul className="notes-links">
+            {note.links.map((l) => {
+              // Links `#/...` são rotas da página (um post do blog): abrem fora do celular, na mesma aba.
+              const internal = l.url.startsWith('#/');
+              return (
+                <li key={l.url}>
+                  <a href={l.url} {...(internal ? {} : { target: '_blank', rel: 'noopener noreferrer' })}>
+                    {l.label}
+                  </a>
+                  {l.detail && <span className="notes-links__detail">{l.detail}</span>}
+                </li>
+              );
+            })}
+          </ul>
+        )}
         {note.link && (
           <p>
             <a href={note.link.url} target="_blank" rel="noopener noreferrer">
