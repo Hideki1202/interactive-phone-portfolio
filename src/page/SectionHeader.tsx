@@ -1,8 +1,8 @@
 import type { ReactNode } from 'react';
 
 /**
- * Cabeçalho das seções do resumo: linha pequena numerada, título grande com um destaque em azul,
- * um subtítulo médio e uma palavra gigante vazada ao fundo (decorativa). `align` alterna o lado
+ * Cabeçalho das seções do resumo: linha pequena numerada, título grande com um destaque em azul
+ * e um subtítulo médio. `align` alterna o lado
  * entre seções para dar ritmo à página.
  */
 export function SectionHeader({
@@ -11,7 +11,6 @@ export function SectionHeader({
   label,
   title,
   lead,
-  ghost,
   align = 'start',
 }: {
   /** id do h2, usado no aria-labelledby da seção. */
@@ -20,15 +19,10 @@ export function SectionHeader({
   label: string;
   title: ReactNode;
   lead?: ReactNode;
-  /** Palavra do fundo; sem ela, usa o label. */
-  ghost?: string;
   align?: 'start' | 'end';
 }) {
   return (
     <header className={`section-head section-head--${align}`}>
-      <span className="section-head__ghost" aria-hidden="true">
-        {ghost ?? label}
-      </span>
       <p className="section-head__eyebrow">
         <span className="section-head__index">{String(index).padStart(2, '0')}</span>
         <span className="section-head__rule" aria-hidden="true" />

@@ -299,12 +299,8 @@
 }
 
 .hero {
-  /*
-   * Destaques do hero: texto branco sobre uma faixa azul sólida (6,6:1), porque o fundo tem formas
-   * claras (o círculo verde, o vidro azul) onde um texto azul ficaria ilegível.
-   */
+  /* Azul só em detalhes gráficos (o traço do "Hi, I'm"); o texto do hero fica branco. */
   --hero-accent: #5cadff;
-  --hero-marker: #1a56c4;
 }
 
 /* "Hi, I'm": itálico azul com um traço antes. */
@@ -326,7 +322,7 @@
   background: var(--hero-accent);
 }
 
-/* Nome enorme em duas linhas: o primeiro cheio, o segundo só com o contorno. */
+/* Nome enorme em duas linhas: o primeiro pesado, o segundo fino. Contraste de peso, sem contorno. */
 .hero__name {
   display: grid;
   margin: 4px 0 8px;
@@ -337,15 +333,8 @@
 }
 
 .hero__last {
-  color: transparent;
-  -webkit-text-stroke: clamp(1.5px, 0.25vw, 3px) #ffffff;
-}
-
-/* Sem suporte a contorno, o sobrenome fica cheio (continua legível). */
-@supports not (-webkit-text-stroke: 1px #fff) {
-  .hero__last {
-    color: #ffffff;
-  }
+  font-weight: 300;
+  letter-spacing: -0.04em;
 }
 
 /* "Software Developer": versalete espaçado entre dois traços. */
@@ -380,30 +369,6 @@
   color: rgba(255, 255, 255, 0.9);
   font-size: clamp(1.125rem, 1rem + 0.5vw, 1.375rem);
   line-height: 1.45;
-}
-
-/* Marca-texto: faixa azul atrás da palavra, que continua certa se a linha quebrar. */
-.hero__hl {
-  padding: 0.02em 0.28em 0.06em;
-  border-radius: 0.3em;
-  background: var(--hero-marker);
-  color: #ffffff;
-  font-weight: 700;
-  -webkit-box-decoration-break: clone;
-  box-decoration-break: clone;
-}
-
-.hero__hl--italic {
-  padding-right: 0.36em;
-  font-style: italic;
-}
-
-.hero__actions {
-  display: flex;
-  flex-wrap: wrap;
-  justify-content: center;
-  gap: 12px;
-  margin-top: 16px;
 }
 
 /* Botões em pílula */
@@ -1825,16 +1790,13 @@
 
 /*
  * Cabeçalhos das seções (SectionHeader): escala tipográfica maior e contrastada — linha numerada
- * pequena, título enorme com destaque azul em itálico, subtítulo médio — e uma palavra gigante
- * vazada ao fundo. Os tamanhos seguem a largura da seção (cqi), com o celular fixo ou solto.
+ * pequena, título enorme com destaque azul em itálico e subtítulo médio. Os tamanhos seguem a largura da seção (cqi), com o celular fixo ou solto.
  */
 .summary__block {
   container-type: inline-size;
 }
 
 .section-head {
-  position: relative;
-  isolation: isolate;
   display: grid;
   justify-items: start;
   margin-bottom: 48px;
@@ -1894,43 +1856,196 @@
   font-style: italic;
 }
 
-/* Palavra gigante vazada atrás do título, no lado oposto ao texto. Só decoração. */
-.section-head__ghost {
-  position: absolute;
-  z-index: -1;
-  top: -0.32em;
-  right: -0.04em;
-  color: transparent;
-  font-size: clamp(5rem, 22cqi, 16rem);
-  font-weight: 900;
-  line-height: 1;
-  letter-spacing: -0.05em;
-  white-space: nowrap;
-  text-transform: lowercase;
-  -webkit-text-stroke: 1.5px var(--p-pattern);
-  pointer-events: none;
-  user-select: none;
-}
-
-.section-head--end .section-head__ghost {
-  right: auto;
-  left: -0.04em;
-}
-
-/* A palavra do fundo pode passar da borda da seção: corta só na horizontal, sem cortar sombras. */
-.summary__block {
-  overflow-x: clip;
-}
-
-/* Telas estreitas: tudo à esquerda e a palavra do fundo menor. */
+/* Telas estreitas: tudo à esquerda. */
 @container (max-width: 40rem) {
   .section-head--end {
     justify-items: start;
     text-align: left;
   }
+}
 
-  .section-head--end .section-head__ghost {
-    left: auto;
-    right: -0.04em;
+/*
+ * Seção do celular como convite para explorar: um selo "Try me!" no canto do aparelho e, quando há
+ * espaço dos lados (celular centralizado), anotações com setas desenhadas explicando o que tentar.
+ */
+.phone-explore {
+  display: flex;
+  justify-content: center;
+  width: 100%;
+}
+
+.phone-stage {
+  position: relative;
+}
+
+/* Selo inclinado no canto de cima do aparelho; some (encolhe) no primeiro toque. */
+.phone-sticker {
+  position: absolute;
+  z-index: 30;
+  top: 18px;
+  left: -44px;
+  padding: 8px 16px;
+  border-radius: 980px;
+  background: var(--p-accent);
+  color: var(--p-on-accent);
+  font-size: 0.9375rem;
+  font-weight: 800;
+  letter-spacing: -0.01em;
+  white-space: nowrap;
+  box-shadow: 0 10px 24px color-mix(in srgb, var(--p-accent) 35%, transparent);
+  transform: rotate(-10deg);
+  pointer-events: none;
+  transition:
+    opacity 250ms ease,
+    transform 250ms ease;
+}
+
+.phone-sticker[data-hidden='true'] {
+  opacity: 0;
+  transform: rotate(-10deg) scale(0.6);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .phone-sticker:not([data-hidden='true']) {
+    animation: sticker-nudge 4s ease-in-out 1.5s infinite;
+  }
+
+  @keyframes sticker-nudge {
+    0%,
+    82%,
+    100% {
+      transform: rotate(-10deg);
+    }
+    86% {
+      transform: rotate(-4deg) scale(1.06);
+    }
+    90% {
+      transform: rotate(-14deg) scale(1.06);
+    }
+    94% {
+      transform: rotate(-8deg);
+    }
+  }
+}
+
+/* No celular de verdade o aparelho ocupa a tela: o selo ficaria fora dela. */
+@media (max-width: 767px), (pointer: coarse) {
+  .phone-sticker {
+    display: none;
+  }
+}
+
+/* Anotações: só quando o celular está centralizado e sobra espaço dos lados. */
+.phone-notes {
+  display: none;
+}
+
+@media (min-width: 1000px) and (pointer: fine) {
+  .phone-explore {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr);
+    align-items: center;
+    gap: 48px;
+    max-width: 76rem;
+    padding: 0 24px;
+  }
+
+  .phone-notes {
+    display: grid;
+    align-content: center;
+    gap: 44px;
+  }
+
+  .phone-notes--left {
+    justify-items: end;
+    text-align: right;
+  }
+
+  .phone-notes--right {
+    justify-items: start;
+  }
+}
+
+/* Celular fixado ao lado do resumo: sem espaço para anotações. */
+@media (min-width: 1100px) and (pointer: fine) {
+  .home-main[data-pinned='true'] .phone-explore {
+    display: flex;
+    padding: 0;
+  }
+
+  .home-main[data-pinned='true'] .phone-notes {
+    display: none;
+  }
+}
+
+.phone-notes__intro {
+  display: grid;
+  justify-items: end;
+}
+
+.phone-notes__title {
+  margin: 0;
+  font-size: clamp(2.25rem, 1rem + 2.6vw, 3.75rem);
+  font-weight: 800;
+  line-height: 0.98;
+  letter-spacing: -0.045em;
+}
+
+.page .phone-notes__lead {
+  max-width: 22rem;
+  margin: 16px 0 0;
+  color: var(--p-content-secondary);
+  font-size: 1.0625rem;
+  line-height: 1.45;
+}
+
+.page .phone-note {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  max-width: 20rem;
+  margin: 0;
+  color: var(--p-content-secondary);
+  font-size: 0.9375rem;
+  line-height: 1.4;
+}
+
+.phone-note__action {
+  display: block;
+  margin-bottom: 2px;
+  color: var(--p-content);
+  font-size: 1.125rem;
+  font-weight: 700;
+}
+
+.phone-note__arrow {
+  flex: none;
+  width: 64px;
+  height: 30px;
+  color: var(--p-accent);
+}
+
+.phone-note__arrow path {
+  stroke: currentColor;
+  stroke-width: 2.25;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+/* Setas à direita do celular apontam para a esquerda. */
+.phone-note__arrow--left {
+  transform: scaleX(-1);
+}
+
+/* As setas se desenham quando a seção aparece. */
+@media (prefers-reduced-motion: no-preference) {
+  .phone-note__arrow path {
+    stroke-dasharray: 1;
+    stroke-dashoffset: 0;
+    transition: stroke-dashoffset 900ms ease 400ms;
+  }
+
+  .phone-section[data-reveal='pending'] .phone-note__arrow path {
+    stroke-dashoffset: 1;
   }
 }

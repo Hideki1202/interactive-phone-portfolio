@@ -31,7 +31,6 @@ export function Summary() {
             id="about-title"
             index={1}
             label="About"
-            ghost="hello"
             title={
               <>
                 The person behind the <Hl>phone.</Hl>
@@ -47,7 +46,6 @@ export function Summary() {
             id="experience-title"
             index={2}
             label="Experience"
-            ghost="work"
             align="end"
             title={
               <>
@@ -98,7 +96,6 @@ export function Summary() {
           id="recent-title"
           index={3}
           label="Lately"
-          ghost="news"
           title={
             <>
               What I've been <Hl>up to.</Hl>
@@ -124,7 +121,6 @@ export function Summary() {
           id="projects-title"
           index={4}
           label="Projects"
-          ghost="made"
           align="end"
           title={
             <>
@@ -180,7 +176,6 @@ export function Summary() {
           id="skills-title"
           index={5}
           label="Skills"
-          ghost="stack"
           title={
             <>
               My <Hl>toolbox.</Hl>

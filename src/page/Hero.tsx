@@ -15,8 +15,7 @@ export function Hero() {
         </h1>
         <p className="hero__subtitle">Software Developer</p>
         <p className="hero__line">
-          I build <strong className="hero__hl">mobile</strong> and <strong className="hero__hl">web</strong> products.
-          Explore my work the way you explore a <em className="hero__hl hero__hl--italic">phone.</em>
+          I build mobile and web products. Explore my work the way you explore a phone.
         </p>
         <div className="hero__actions">
           <a className="btn btn--primary" href="#projects">
