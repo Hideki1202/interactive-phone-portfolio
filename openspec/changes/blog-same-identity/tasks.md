@@ -38,7 +38,7 @@
 
 ## 7. Integração
 
-- [ ] 7.1 Conferir o fluxo completo em 375, 768 e 1440 px nos dois temas e com movimento reduzido: portfólio → Blog → filtro → post → próximo → Projects, e celular → nota → post. Verificar: `npm test` e `npm run build` passam e o tamanho do chunk principal fica no máximo 5% acima do atual.
+- [x] 7.1 Conferir o fluxo completo em 375, 768 e 1440 px nos dois temas e com movimento reduzido: portfólio → Blog → filtro → post → próximo → Projects, e celular → nota → post. Verificar: `npm test` e `npm run build` passam e o tamanho do chunk principal fica no máximo 5% acima do atual.
 
 ## Workflow follow-up
 
