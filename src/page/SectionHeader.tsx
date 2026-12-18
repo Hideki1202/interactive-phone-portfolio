@@ -25,7 +25,6 @@ export function SectionHeader({
     <header className={`section-head section-head--${align}`}>
       <p className="section-head__eyebrow">
         <span className="section-head__index">{String(index).padStart(2, '0')}</span>
-        <span className="section-head__rule" aria-hidden="true" />
         {label}
       </p>
       <h2 id={id} className="section-head__title">

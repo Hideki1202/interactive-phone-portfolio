@@ -189,7 +189,6 @@ export function Summary() {
       <section id="blog-callout" className="summary__block blog-callout bg-grid-glow bg-grid-glow--right" data-animate aria-labelledby="blog-callout-title">
         <p className="section-head__eyebrow">
           <span className="section-head__index">06</span>
-          <span className="section-head__rule" aria-hidden="true" />
           Blog
         </p>
         <h2 id="blog-callout-title" className="blog-callout__title">

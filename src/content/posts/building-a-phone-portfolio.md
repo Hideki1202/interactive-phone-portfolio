@@ -1,7 +1,7 @@
 ---
 title: Building a portfolio that looks like a phone
 date: 2026-12-15
-summary: Why my portfolio opens on a phone screen, and the three decisions that kept it simple — one source of content, hash routes and design tokens.
+summary: "Why my portfolio opens on a phone screen, and the three decisions that kept it simple: one source of content, hash routes and design tokens."
 tags: [react, css, design]
 ---
 

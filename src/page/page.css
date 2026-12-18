@@ -298,12 +298,8 @@
   position: relative;
 }
 
-.hero {
-  /* Azul só em detalhes gráficos (o traço do "Hi, I'm"); o texto do hero fica branco. */
-  --hero-accent: #5cadff;
-}
 
-/* "Hi, I'm": itálico azul com um traço antes. */
+/* "Hi, I'm": itálico. */
 .hero__eyebrow {
   display: inline-flex;
   align-items: center;
@@ -315,14 +311,8 @@
   font-weight: 600;
 }
 
-.hero__wave {
-  width: 36px;
-  height: 3px;
-  border-radius: 2px;
-  background: var(--hero-accent);
-}
 
-/* Nome enorme em duas linhas: o primeiro pesado, o segundo fino. Contraste de peso, sem contorno. */
+/* Nome enorme em duas linhas, as duas no mesmo peso. */
 .hero__name {
   display: grid;
   margin: 4px 0 8px;
@@ -332,12 +322,8 @@
   letter-spacing: -0.055em;
 }
 
-.hero__last {
-  font-weight: 300;
-  letter-spacing: -0.04em;
-}
 
-/* "Software Developer": versalete espaçado entre dois traços. */
+/* "Software Developer": versalete espaçado. */
 .hero__subtitle {
   display: inline-flex;
   align-items: center;
@@ -348,19 +334,8 @@
   font-weight: 600;
   letter-spacing: 0.32em;
   text-transform: uppercase;
-}
-
-.hero__subtitle::before,
-.hero__subtitle::after {
-  content: '';
-  width: clamp(24px, 4vw, 56px);
-  height: 1px;
-  background: rgba(255, 255, 255, 0.6);
-}
-
-/* O espaçamento das letras empurra o texto para a esquerda; o traço da direita compensa. */
-.hero__subtitle::after {
-  margin-left: -0.32em;
+  /* O espaçamento sobra depois da última letra; o recuo igual à esquerda mantém o texto centrado. */
+  padding-left: 0.32em;
 }
 
 .hero__line {
@@ -1824,12 +1799,6 @@
   font-variant-numeric: tabular-nums;
 }
 
-.section-head__rule {
-  width: 40px;
-  height: 2px;
-  border-radius: 1px;
-  background: var(--p-accent);
-}
 
 .section-head__title {
   max-width: 14ch;

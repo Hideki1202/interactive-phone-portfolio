@@ -6,7 +6,6 @@ export function Hero() {
       <HeroBackground />
       <div className="hero__inner">
         <p className="hero__eyebrow">
-          <span className="hero__wave" aria-hidden="true" />
           Hi, I'm
         </p>
         <h1 className="hero__name">

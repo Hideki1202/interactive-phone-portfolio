@@ -152,7 +152,6 @@ export function PhoneSection({ children, follows, pin }: { children: ReactNode; 
           <div className="phone-notes__intro">
             <p className="section-head__eyebrow">
               <span className="section-head__index">00</span>
-              <span className="section-head__rule" aria-hidden="true" />
               Interactive
             </p>
             <h2 className="phone-notes__title">
