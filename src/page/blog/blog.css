@@ -236,3 +236,134 @@
 .prose[aria-busy='true'] {
   min-height: 40vh;
 }
+
+/* Texto do post. `.page ul` zera listas no site inteiro; aqui elas voltam a ter marcadores. */
+.prose {
+  font-size: 1.125rem;
+  line-height: 1.7;
+}
+
+.prose > :first-child {
+  margin-top: 0;
+}
+
+.page .prose p {
+  margin: 0 0 1.25em;
+}
+
+.prose h2,
+.prose h3,
+.prose h4 {
+  scroll-margin-top: 88px;
+  line-height: 1.25;
+  letter-spacing: -0.01em;
+}
+
+.prose h2 {
+  margin: 2.2em 0 0.7em;
+  font-size: clamp(1.5rem, 1.3rem + 0.8vw, 2rem);
+  font-weight: 700;
+}
+
+.prose h3 {
+  margin: 1.8em 0 0.6em;
+  font-size: var(--t-headline);
+  font-weight: 600;
+}
+
+.prose a {
+  color: var(--p-accent);
+  text-decoration: underline;
+  text-underline-offset: 0.18em;
+  text-decoration-thickness: 1px;
+}
+
+.prose a:hover {
+  text-decoration-thickness: 2px;
+}
+
+.page .prose ul,
+.page .prose ol {
+  margin: 0 0 1.25em;
+  padding-left: 1.4em;
+}
+
+.page .prose ul {
+  list-style: disc;
+}
+
+.page .prose ol {
+  list-style: decimal;
+}
+
+.prose li + li {
+  margin-top: 0.4em;
+}
+
+.prose li::marker {
+  color: var(--p-content-secondary);
+}
+
+.prose blockquote {
+  margin: 1.5em 0;
+  padding: 4px 0 4px 20px;
+  border-left: 3px solid var(--p-accent);
+  color: var(--p-content-secondary);
+}
+
+.prose img {
+  display: block;
+  max-width: 100%;
+  height: auto;
+  margin: 2em 0;
+  border-radius: 20px;
+}
+
+.prose hr {
+  margin: 3em 0;
+  border: 0;
+  border-top: 1px solid var(--p-hairline);
+}
+
+.prose :not(pre) > code {
+  padding: 0.12em 0.4em;
+  border-radius: 6px;
+  background: var(--p-raised);
+  font-size: 0.88em;
+}
+
+.prose code,
+.prose pre {
+  font-family: ui-monospace, 'SF Mono', 'Cascadia Code', Consolas, monospace;
+}
+
+/* Blocos de código: fundo --p-raised e cores do shiki pelo tema (contraste testado em tokens.test.ts). */
+.prose__code {
+  margin: 1.75em 0;
+}
+
+.prose pre.shiki {
+  margin: 0;
+  padding: 20px 24px;
+  overflow-x: auto;
+  border-radius: 16px;
+  background: var(--p-raised);
+  font-size: 0.875rem;
+  line-height: 1.65;
+  tab-size: 2;
+}
+
+.prose .shiki,
+.prose .shiki span {
+  color: var(--shiki-light);
+}
+
+:root[data-theme='dark'] .prose .shiki,
+:root[data-theme='dark'] .prose .shiki span {
+  color: var(--shiki-dark);
+}
+
+.page .prose pre.shiki:focus-visible {
+  outline: 3px solid var(--p-accent);
+  outline-offset: 3px;
+}

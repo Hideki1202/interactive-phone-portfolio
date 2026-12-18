@@ -40,7 +40,8 @@ export interface CompiledPost {
 }
 
 const WORDS_PER_MINUTE = 200;
-const THEMES = { light: 'github-light', dark: 'github-dark' } as const;
+// Os pares que passam em 4,5:1 sobre --p-raised nos dois temas (ver tokens.test.ts).
+const THEMES = { light: 'github-light-high-contrast', dark: 'github-dark-default' } as const;
 
 let highlighter: Promise<Highlighter> | undefined;
 function getHighlighter(): Promise<Highlighter> {

@@ -1,5 +1,6 @@
 import { readFileSync } from 'node:fs';
 import { describe, expect, it } from 'vitest';
+import { compilePost } from '../../plugins/posts';
 const css = readFileSync(new URL('./page.css', import.meta.url), 'utf8');
 
 function lum(hex: string): number {
@@ -56,5 +57,55 @@ describe('type roles', () => {
     expect(Number(caption![1]) * 16).toBeGreaterThanOrEqual(12);
     const body = /--t-body:\s*([\d.]+)rem/.exec(css);
     expect(Number(body![1]) * 16).toBe(17);
+  });
+});
+
+/**
+ * Realce de código do blog: cada cor de token precisa de 4,5:1 sobre o fundo do bloco
+ * (--p-raised), no tema claro (--shiki-light) e no escuro (--shiki-dark).
+ */
+describe('blog code highlighting', () => {
+  const darkStart = css.indexOf(":root[data-theme='dark'] {");
+  const dark = tokens(css.slice(darkStart, css.indexOf('}', darkStart)));
+  const light = tokens(css.slice(0, darkStart));
+
+  const SAMPLE = [
+    '---',
+    'title: Contrast',
+    'date: 2026-12-17',
+    'summary: Every token kind.',
+    '---',
+    '```ts',
+    '// a comment',
+    "import { x } from './y';",
+    'export async function f<T>(a: T, n = 42): Promise<T | null> {',
+    '  const re = /a+b/g; return a ?? null; // done',
+    '}',
+    '```',
+    '```css',
+    '/* comment */ .a:hover > b { color: #fff; margin: 0 auto !important; }',
+    '```',
+    '```bash',
+    '# comment',
+    'npm run build -- --port 5210 && echo "ok $HOME"',
+    '```',
+    '```json',
+    '{ "name": "x", "private": true, "n": 1 }',
+    '```',
+    '```html',
+    '<a href="#/blog" class="link">Blog</a> <!-- comment -->',
+    '```',
+  ].join('\n');
+
+  it.each([
+    ['light', 'light', light.raised],
+    ['dark', 'dark', dark.raised],
+  ])('keeps every %s token at 4.5:1 on the code background', async (_name, theme, bg) => {
+    const { html } = await compilePost(SAMPLE, 'contrast');
+    const colors = new Set([...html.matchAll(new RegExp(`--shiki-${theme}:(#[0-9a-fA-F]{6})`, 'g'))].map((m) => m[1]));
+    expect(colors.size).toBeGreaterThan(3);
+    for (const color of colors) {
+      expect(ratio(color, bg), `${color} on ${bg}`).toBeGreaterThanOrEqual(4.5);
+    }
   });
 });
