@@ -28,6 +28,8 @@ jobs:
       - run: npm run build
         env:
           BASE_PATH: /${{ github.event.repository.name }}/
+          # Endereço público do site, usado nos links absolutos do rss.xml do blog.
+          SITE_URL: https://${{ github.repository_owner }}.github.io/${{ github.event.repository.name }}/
           # E-mail e GitHub do site: defina em Settings > Secrets and variables > Actions > Variables.
           VITE_CONTACT_EMAIL: ${{ vars.VITE_CONTACT_EMAIL }}
           VITE_GITHUB_URL: ${{ vars.VITE_GITHUB_URL }}

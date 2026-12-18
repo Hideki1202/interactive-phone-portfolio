@@ -5,8 +5,8 @@
  * - `post.md?meta` devolve só `meta` (leve, usado na lista).
  * - `post.md` devolve `meta`, `html` e `headings` (carregado ao abrir o post).
  */
-import { readFile } from 'node:fs/promises';
-import { basename } from 'node:path';
+import { readdir, readFile } from 'node:fs/promises';
+import { basename, join } from 'node:path';
 import matter from 'gray-matter';
 import { Marked, type Tokens } from 'marked';
 import { bundledLanguages, createHighlighter, type Highlighter } from 'shiki';
@@ -111,8 +111,8 @@ function readMeta(slug: string, data: Record<string, unknown>, body: string, bas
   return meta;
 }
 
-/** Converte um post em Markdown (com frontmatter) no HTML final, nos subtítulos e nos metadados. */
-export async function compilePost(source: string, slug: string, base = '/'): Promise<CompiledPost> {
+/** Lê o frontmatter e devolve os metadados e o corpo em Markdown. */
+export function readPost(source: string, slug: string, base = '/'): { meta: PostMeta; content: string } {
   let parsed: matter.GrayMatterFile<string>;
   try {
     parsed = matter(source);
@@ -120,8 +120,12 @@ export async function compilePost(source: string, slug: string, base = '/'): Pro
     // Dica comum: um ":" no meio de um valor do frontmatter pede aspas.
     throw new Error(`Post "${slug}": invalid frontmatter. ${(error as Error).message}`);
   }
-  const { data, content } = parsed;
-  const meta = readMeta(slug, data, content, base);
+  return { meta: readMeta(slug, parsed.data, parsed.content, base), content: parsed.content };
+}
+
+/** Converte um post em Markdown (com frontmatter) no HTML final, nos subtítulos e nos metadados. */
+export async function compilePost(source: string, slug: string, base = '/'): Promise<CompiledPost> {
+  const { meta, content } = readPost(source, slug, base);
 
   const md = new Marked({ gfm: true });
   const tokens = md.lexer(content);
@@ -182,16 +186,96 @@ export async function compilePost(source: string, slug: string, base = '/'): Pro
   return { meta, html, headings };
 }
 
+export interface FeedOptions {
+  /** URL pública do site, terminada em "/" (ex.: https://user.github.io/repo/). Vazia: links relativos. */
+  siteUrl: string;
+  title: string;
+  description: string;
+}
+
+function escapeXml(text: string): string {
+  return text
+    .replace(/&/g, '&amp;')
+    .replace(/</g, '&lt;')
+    .replace(/>/g, '&gt;')
+    .replace(/"/g, '&quot;')
+    .replace(/'/g, '&apos;');
+}
+
+/** Data AAAA-MM-DD no formato RFC 822 do RSS (meio-dia UTC, para não mudar de dia por fuso). */
+function rssDate(date: string): string {
+  return new Date(`${date}T12:00:00Z`).toUTCString();
+}
+
+/** Feed RSS 2.0 dos posts publicados, do mais novo ao mais antigo. Rascunhos ficam de fora. */
+export function buildRss(posts: readonly PostMeta[], options: FeedOptions): string {
+  const site = options.siteUrl && !options.siteUrl.endsWith('/') ? `${options.siteUrl}/` : options.siteUrl;
+  const published = posts
+    .filter((p) => !p.draft)
+    .slice()
+    .sort((a, b) => b.date.localeCompare(a.date));
+  const blogUrl = `${site}#/blog`;
+  const items = published.map((p) => {
+    const url = `${site}#/blog/${p.slug}`;
+    return [
+      '    <item>',
+      `      <title>${escapeXml(p.title)}</title>`,
+      `      <link>${escapeXml(url)}</link>`,
+      `      <guid isPermaLink="true">${escapeXml(url)}</guid>`,
+      `      <pubDate>${rssDate(p.date)}</pubDate>`,
+      `      <description>${escapeXml(p.summary)}</description>`,
+      ...p.tags.map((t) => `      <category>${escapeXml(t)}</category>`),
+      '    </item>',
+    ].join('\n');
+  });
+  return [
+    '<?xml version="1.0" encoding="UTF-8"?>',
+    '<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">',
+    '  <channel>',
+    `    <title>${escapeXml(options.title)}</title>`,
+    `    <link>${escapeXml(blogUrl)}</link>`,
+    `    <description>${escapeXml(options.description)}</description>`,
+    '    <language>en</language>',
+    ...(site ? [`    <atom:link href="${escapeXml(`${site}rss.xml`)}" rel="self" type="application/rss+xml" />`] : []),
+    ...(published[0] ? [`    <lastBuildDate>${rssDate(published[0].date)}</lastBuildDate>`] : []),
+    ...items,
+    '  </channel>',
+    '</rss>',
+    '',
+  ].join('\n');
+}
+
 const POST_FILE = /[\\/]src[\\/]content[\\/]posts[\\/][^\\/]+\.md$/;
 
 /** Plugin do Vite que carrega os posts como módulos. */
 export function postsPlugin(): Plugin {
   let base = '/';
+  let root = process.cwd();
   return {
     name: 'portfolio-posts',
     enforce: 'pre',
     configResolved(config) {
       base = config.base;
+      root = config.root;
+    },
+    // No build, gera o feed RSS ao lado do index.html. SITE_URL vem do workflow de deploy.
+    async generateBundle() {
+      const dir = join(root, 'src', 'content', 'posts');
+      const files = (await readdir(dir)).filter((f) => f.endsWith('.md'));
+      const posts = await Promise.all(
+        files.map(async (f) => readPost(await readFile(join(dir, f), 'utf8'), basename(f, '.md'), base).meta),
+      );
+      const siteUrl = process.env.SITE_URL ?? '';
+      if (!siteUrl) this.warn('SITE_URL is not set: rss.xml will use relative links.');
+      this.emitFile({
+        type: 'asset',
+        fileName: 'rss.xml',
+        source: buildRss(posts, {
+          siteUrl,
+          title: 'Matheus Hideki · Blog',
+          description: 'Case studies, lessons learned and technical notes from my projects.',
+        }),
+      });
     },
     async load(id) {
       const [file, query = ''] = id.split('?');

@@ -29,7 +29,7 @@
 
 - [x] 5.1 Adicionar "Blog" à `SiteNav`, com `aria-current` nas rotas do blog e itens de seção levando de volta ao portfólio. Verificar: no navegador, "Blog" fica destacado na lista e no post, e o tema escolhido vale nas duas visões.
 - [x] 5.2 Criar `useDocumentMeta` e usá-lo na lista e no post; adicionar a meta `description` padrão em `index.html`. Verificar: teste do hook (aplica e restaura) e conferência da aba no navegador.
-- [ ] 5.3 Gerar `rss.xml` no build a partir de `SITE_URL`, sem rascunhos, e adicionar o `<link rel="alternate">` e a variável `SITE_URL` no workflow de deploy. Verificar: teste que valida a estrutura RSS 2.0 do feed gerado e `dist/rss.xml` presente após `npm run build`.
+- [x] 5.3 Gerar `rss.xml` no build a partir de `SITE_URL`, sem rascunhos, e adicionar o `<link rel="alternate">` e a variável `SITE_URL` no workflow de deploy. Verificar: teste que valida a estrutura RSS 2.0 do feed gerado e `dist/rss.xml` presente após `npm run build`.
 
 ## 6. Atalho no celular
 
