@@ -1,7 +1,7 @@
 import type { CSSProperties } from 'react';
-import { filterByTag, formatPostDate, listPosts, type PostMeta } from '../../content/blog';
+import { filterByTag, formatPostDate, listPosts, tagsOf, type PostMeta } from '../../content/blog';
 import { useRevealOnScroll } from '../reveal';
-import { postHash } from '../route';
+import { blogHash, postHash } from '../route';
 import './blog.css';
 
 /** Data e tempo de leitura, como "Dec 15, 2026 · 2 min read". */
@@ -29,7 +29,7 @@ export function PostTags({ tags }: { tags: string[] }) {
 }
 
 /** Cartão de um post. O título é o link; o cartão inteiro é clicável por um pseudo-elemento. */
-function PostCard({ post, featured = false }: { post: PostMeta; featured?: boolean }) {
+function PostCard({ post, featured = false, eyebrow }: { post: PostMeta; featured?: boolean; eyebrow?: string }) {
   const Heading = featured ? 'h2' : 'h3';
   return (
     <article className={`post-card${featured ? ' post-card--featured bg-glow' : ''}`}>
@@ -37,7 +37,7 @@ function PostCard({ post, featured = false }: { post: PostMeta; featured?: boole
         <img className="post-card__cover" src={post.cover} alt={post.coverAlt ?? ''} loading="lazy" decoding="async" />
       )}
       <div className="post-card__body">
-        {featured && <p className="t-caption post-card__eyebrow">Latest post</p>}
+        {eyebrow && <p className="t-caption post-card__eyebrow">{eyebrow}</p>}
         <Heading className={featured ? 't-title' : 't-headline'}>
           <a className="post-card__link" href={postHash(post.slug)}>
             {post.title}
@@ -51,12 +51,34 @@ function PostCard({ post, featured = false }: { post: PostMeta; featured?: boole
   );
 }
 
+/** Filtro por tag: links comuns, então a escolha fica na URL e funciona sem JavaScript. */
+function TagFilter({ tags, active }: { tags: string[]; active: string | null }) {
+  if (tags.length === 0) return null;
+  const options: { label: string; tag: string | null }[] = [{ label: 'All', tag: null }, ...tags.map((t) => ({ label: t, tag: t }))];
+  return (
+    <nav className="blog-filter" aria-label="Filter posts by tag">
+      <ul className="segmented">
+        {options.map((o) => (
+          <li key={o.label}>
+            <a href={blogHash(o.tag)} aria-current={o.tag === active ? 'true' : undefined}>
+              {o.label}
+            </a>
+          </li>
+        ))}
+      </ul>
+    </nav>
+  );
+}
+
 /** Lista de posts (`#/blog`): o mais recente em destaque e os outros em grade. */
 export default function BlogList({ tag }: { tag: string | null }) {
   const all = listPosts();
-  const posts = filterByTag(all, tag);
+  const tags = tagsOf(all);
+  // Tag que nenhum post usa (URL antiga ou digitada errado) volta para "All".
+  const activeTag = tag && tags.includes(tag) ? tag : null;
+  const posts = filterByTag(all, activeTag);
   const [featured, ...rest] = posts;
-  useRevealOnScroll(`blog-list:${tag ?? ''}`);
+  useRevealOnScroll(`blog-list:${activeTag ?? ''}`);
 
   return (
     <div className="blog">
@@ -78,8 +100,9 @@ export default function BlogList({ tag }: { tag: string | null }) {
           </div>
         ) : (
           <>
-            <div data-animate>
-              <PostCard post={featured} featured />
+            <TagFilter tags={tags} active={activeTag} />
+            <div data-animate key={featured.slug}>
+              <PostCard post={featured} featured eyebrow={activeTag ? `Latest in ${activeTag}` : 'Latest post'} />
             </div>
             {rest.length > 0 && (
               <section aria-labelledby="more-posts">

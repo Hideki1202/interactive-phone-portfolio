@@ -3,6 +3,11 @@
  * Carregado junto com as telas do blog, então não pesa no portfólio.
  */
 
+/* Ocupa a tela toda, para o fundo escuro do body não aparecer embaixo de uma lista curta. */
+.blog {
+  min-height: 100dvh;
+}
+
 .blog__inner {
   max-width: 64rem;
   margin: 0 auto;
@@ -50,6 +55,12 @@
   padding: 40px 28px;
   border-radius: 28px;
   background: var(--p-raised);
+}
+
+/* Filtro por tag: o mesmo controle segmentado da navbar, alinhado à esquerda e rolável no celular. */
+.blog-filter .segmented {
+  width: fit-content;
+  max-width: 100%;
 }
 
 /* Cartões: mesmo fundo e cantos dos cartões de projeto. */
