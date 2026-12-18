@@ -1,6 +1,7 @@
 import { useEffect, useState } from 'react';
 import { adjacent, findPost, loadPostBody, type PostBody, type PostMeta } from '../../content/blog';
 import { ContactCard } from '../ContactCard';
+import { useDocumentMeta } from '../documentMeta';
 import { useRevealOnScroll } from '../reveal';
 import { blogHash, postHash } from '../route';
 import { PostMetaLine, PostTags } from './BlogList';
@@ -46,6 +47,7 @@ export default function BlogPost({ slug }: { slug: string }) {
   const post = findPost(slug);
   const body = usePostBody(slug);
   useRevealOnScroll(`post:${slug}:${body ? 'ready' : 'loading'}`);
+  useDocumentMeta(post ? post.title : 'Post not found', post ? post.summary : 'This post does not exist.');
 
   if (!post) {
     return (

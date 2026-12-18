@@ -1,5 +1,6 @@
 import type { CSSProperties } from 'react';
 import { filterByTag, formatPostDate, listPosts, tagsOf, type PostMeta } from '../../content/blog';
+import { useDocumentMeta } from '../documentMeta';
 import { useRevealOnScroll } from '../reveal';
 import { blogHash, postHash } from '../route';
 import './blog.css';
@@ -79,6 +80,7 @@ export default function BlogList({ tag }: { tag: string | null }) {
   const posts = filterByTag(all, activeTag);
   const [featured, ...rest] = posts;
   useRevealOnScroll(`blog-list:${activeTag ?? ''}`);
+  useDocumentMeta('Blog', 'Case studies, lessons learned and technical notes from my projects.');
 
   return (
     <div className="blog">
