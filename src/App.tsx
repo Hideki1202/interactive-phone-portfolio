@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react';
+import { lazy, Suspense, useEffect, useState } from 'react';
 import { AppHost } from './shell/AppHost';
 import { HomeScreen } from './shell/HomeScreen';
 import { PhoneShell } from './shell/PhoneShell';
@@ -17,10 +17,14 @@ import { PhoneSection } from './page/PhoneSection';
 import { FOLLOW_QUERY, useMediaQuery, usePhoneFollow } from './page/phoneFollow';
 import { NoticesProvider } from './shell/notices';
 import { ProjectPage } from './page/ProjectPage';
-import { projectIdFromHash } from './page/route';
+import { viewFromHash, viewKey } from './page/route';
 import { useRevealOnScroll } from './page/reveal';
 import { SiteNav } from './page/SiteNav';
 import { Summary } from './page/Summary';
+
+// O blog fica em chunks próprios: quem só vê o portfólio não baixa o código dele.
+const BlogList = lazy(() => import('./page/blog/BlogList'));
+const BlogPost = lazy(() => import('./page/blog/BlogPost'));
 
 function Shell() {
   const { state } = useAppStore();
@@ -67,19 +71,23 @@ function useHash(): string {
 
 export function App() {
   const hash = useHash();
-  const projectId = projectIdFromHash(hash);
-  const project = projectId ? PROJECTS.find((p) => p.id === projectId) : undefined;
-  useRevealOnScroll(projectId ?? 'home');
+  const view = viewFromHash(hash);
+  const key = viewKey(view);
+  const project = view.kind === 'project' ? PROJECTS.find((p) => p.id === view.id) : undefined;
+  // Na home, o hash é uma âncora de seção; nas outras visões, mudar o hash (a tag do blog) não rola a página.
+  const anchor = view.kind === 'home' ? hash : '';
+  useRevealOnScroll(key);
 
-  // Muda de visão: a página de projeto começa no topo; uma âncora leva à seção certa.
+  // Muda de visão: páginas de projeto e do blog começam no topo; uma âncora leva à seção certa.
+  // Trocar só a tag do blog não volta ao topo, porque a chave da visão é a mesma.
   useEffect(() => {
-    if (projectId) {
+    if (key !== 'home') {
       window.scrollTo(0, 0);
       return;
     }
-    const target = decodeURIComponent(hash.slice(1));
+    const target = decodeURIComponent(anchor.slice(1));
     if (target) document.getElementById(target)?.scrollIntoView();
-  }, [hash, projectId]);
+  }, [key, anchor]);
 
   return (
     <AppStoreProvider>
@@ -88,13 +96,19 @@ export function App() {
           <a className="skip-link" href="#phone" onClick={focusPhone}>
             Skip to the phone
           </a>
-          <SiteNav enabled={!projectId} />
-          {projectId ? (
-            <main>
-              <ProjectPage project={project} />
-            </main>
-          ) : (
+          <SiteNav enabled={view.kind === 'home'} />
+          {view.kind === 'home' ? (
             <Home />
+          ) : (
+            <main>
+              {view.kind === 'project' ? (
+                <ProjectPage project={project} />
+              ) : (
+                <Suspense fallback={<div className="blog-loading" aria-busy="true" />}>
+                  {view.kind === 'blog-list' ? <BlogList tag={view.tag} /> : <BlogPost slug={view.slug} />}
+                </Suspense>
+              )}
+            </main>
           )}
         </div>
       </NoticesProvider>

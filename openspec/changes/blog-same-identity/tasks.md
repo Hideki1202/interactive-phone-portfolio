@@ -10,7 +10,7 @@
 ## 2. Rotas
 
 - [x] 2.1 Fazer `route.ts` devolver a visão (`home`, `project`, `blog-list` com tag opcional, `blog-post` com slug) e manter `projectIdFromHash` funcionando. Verificar: testes em `route.test.ts` para `#/blog`, `#/blog?tag=react`, `#/blog/<slug>`, `#/projects/<id>`, `#projects` e hash vazio.
-- [ ] 2.2 Ajustar `App.tsx` para escolher a tela pela visão, carregar as telas do blog com `React.lazy`, ir ao topo ao trocar de visão e manter a rolagem até a seção para âncoras. Verificar: no navegador, ir de `#/blog/<slug>` para `#projects` abre o portfólio na seção Projects; `vite build` mostra o blog em chunk separado.
+- [x] 2.2 Ajustar `App.tsx` para escolher a tela pela visão, carregar as telas do blog com `React.lazy`, ir ao topo ao trocar de visão e manter a rolagem até a seção para âncoras. Verificar: no navegador, ir de `#/blog/<slug>` para `#projects` abre o portfólio na seção Projects; `vite build` mostra o blog em chunk separado.
 
 ## 3. Lista de posts
 
