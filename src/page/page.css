@@ -163,21 +163,27 @@
   text-decoration: none;
 }
 
-.site-nav__segment {
+/*
+ * Controle segmentado compartilhado (navbar e filtro do blog): uma faixa cinza com opções em pílula;
+ * a opção atual (aria-current) fica em destaque escuro.
+ */
+.segmented {
   display: flex;
   gap: 2px;
+  margin: 0;
   padding: 3px;
+  list-style: none;
   border-radius: 980px;
   background: var(--p-segment);
   overflow-x: auto;
   scrollbar-width: none;
 }
 
-.site-nav__segment::-webkit-scrollbar {
+.segmented::-webkit-scrollbar {
   display: none;
 }
 
-.site-nav__segment a {
+.segmented a {
   display: inline-flex;
   align-items: center;
   min-height: 36px;
@@ -191,7 +197,7 @@
   transition: background-color 200ms ease, color 200ms ease;
 }
 
-.site-nav__segment a:hover {
+.segmented a:hover {
   background: var(--p-hover);
 }
 
@@ -219,7 +225,7 @@
   height: 18px;
 }
 
-.site-nav__segment a[aria-current='true'] {
+.segmented a[aria-current='true'] {
   background: var(--p-content);
   color: var(--p-on-accent);
 }

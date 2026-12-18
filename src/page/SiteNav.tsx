@@ -69,7 +69,7 @@ export function SiteNav({ enabled }: { enabled: boolean }) {
         <a className="site-nav__brand" href="#top" aria-label="Back to top">
           MH
         </a>
-        <ul className="site-nav__segment">
+        <ul className="site-nav__segment segmented">
           {SECTIONS.map((s) => (
             <li key={s.id}>
               <a href={`#${s.id}`} aria-current={active === s.id ? 'true' : undefined}>
