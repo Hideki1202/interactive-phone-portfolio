@@ -1,18 +1,14 @@
 import type { CSSProperties } from 'react';
 import {
-  RESUME_URL,
   selectAboutCards,
-  selectContact,
   selectExperience,
   selectProjects,
   selectSkills,
 } from '../content/summary';
-import { EMAIL } from '../content/contact';
 import { RECENT_POSTS } from '../content/recent';
 import { AboutCarousel } from './AboutCarousel';
-import { ContactForm } from './ContactForm';
+import { ContactCard } from './ContactCard';
 import { SkillsCarousel } from './SkillsCarousel';
-import { focusPhone } from './focusPhone';
 import { projectHash } from './route';
 
 /** Resumo convencional depois do celular. Todo o conteúdo vem de content/summary.ts. */
@@ -21,7 +17,6 @@ export function Summary() {
   const experience = selectExperience();
   const projects = selectProjects();
   const skills = selectSkills();
-  const contact = selectContact();
   // Cartões sem foto alternam entre azul, escuro e claro.
   let plain = 0;
 
@@ -147,40 +142,7 @@ export function Summary() {
       </section>
 
       <section id="contact" className="summary__block bg-grid-glow" data-animate aria-labelledby="contact-title">
-        <div className="cta-card">
-          <div className="cta-card__intro">
-            <h2 id="contact-title" className="t-title">
-              Let's build something together.
-            </h2>
-            <p className="t-secondary cta-card__lead">
-              Have a project, an opportunity or just a question in mind? Send a message and I will get back to you.
-            </p>
-            <ul className="contact">
-              {contact.map((c) => (
-                <li key={c.id}>
-                  <a
-                    className="btn btn--secondary"
-                    href={c.href}
-                    {...(c.external ? { target: '_blank', rel: 'noreferrer noopener' } : {})}
-                  >
-                    {c.label}
-                  </a>
-                </li>
-              ))}
-              <li>
-                <a className="btn btn--secondary" href={RESUME_URL} download="resume.pdf">
-                  Download resume
-                </a>
-              </li>
-            </ul>
-            <p>
-              <a className="link" href="#phone" onClick={focusPhone}>
-                Back to the phone
-              </a>
-            </p>
-          </div>
-          <ContactForm to={EMAIL} />
-        </div>
+        <ContactCard titleId="contact-title" />
       </section>
     </section>
   );
