@@ -19,7 +19,22 @@ const FOLLOW_TIP: Notice = {
  * e uma entrada breve (aproximação) quando o aparelho aparece na tela.
  * Quando o aparelho aparece, as dicas de uso chegam como notificações.
  */
-export function PhoneSection({ children, follows }: { children: ReactNode; follows: boolean }) {
+function PinIcon() {
+  return (
+    <svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+      <path d="M9 3h6l-1 6 4 3v2H6v-2l4-3-1-6Z" />
+      <path d="M12 14v7" />
+    </svg>
+  );
+}
+
+/** Fixar ou soltar o celular (só no layout em que ele fica ao lado do resumo). */
+export interface PhonePin {
+  pinned: boolean;
+  toggle: () => void;
+}
+
+export function PhoneSection({ children, follows, pin }: { children: ReactNode; follows: boolean; pin?: PhonePin }) {
   const ref = useRef<HTMLElement>(null);
   const [revealed, setRevealed] = useState(false);
   const { enqueue } = useNotices();
@@ -59,6 +74,18 @@ export function PhoneSection({ children, follows }: { children: ReactNode; follo
       aria-label="Interactive phone"
       tabIndex={-1}
     >
+      {pin && (
+        <button
+          type="button"
+          className="phone-pin"
+          onClick={pin.toggle}
+          aria-pressed={pin.pinned}
+          title={pin.pinned ? 'The phone follows the scroll. Click to leave it at the top.' : 'Click to keep the phone beside the page as you scroll.'}
+        >
+          <PinIcon />
+          {pin.pinned ? 'Pinned while scrolling' : 'Pin while scrolling'}
+        </button>
+      )}
       {children}
       <a className="phone-section__summary" href="#summary">
         Summary <span aria-hidden="true">↓</span>

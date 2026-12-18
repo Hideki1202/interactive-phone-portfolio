@@ -1576,9 +1576,20 @@
     background: transparent;
   }
 
+  /* O aparelho cede 44px (botão + espaço) ao botão de fixar, logo acima dele. */
   .home-main > .phone-section .phone {
-    height: min(var(--phone-height), calc(100dvh - 76px - 24px));
+    height: min(var(--phone-height), calc(100dvh - 76px - 24px - 44px));
     box-shadow: 0 30px 60px var(--p-shadow);
+  }
+
+  .home-main > .phone-section {
+    gap: 12px;
+  }
+
+  /* Solto: o celular fica no topo do resumo e rola junto com a página. */
+  .home-main[data-pinned='false'] > .phone-section {
+    position: relative;
+    top: 0;
   }
 
   /* O resumo já está ao lado do celular: o atalho "Summary" perde o sentido. */
@@ -1660,4 +1671,42 @@
   flex-wrap: wrap;
   align-items: center;
   gap: 12px 20px;
+}
+
+/* Botão de fixar o celular: pílula pequena acima do aparelho, alinhada à direita dele. */
+.phone-pin {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  align-self: flex-end;
+  min-height: 32px;
+  margin-right: 18px;
+  padding: 0 12px;
+  border: 1px solid var(--p-hairline);
+  border-radius: 980px;
+  background: var(--p-segment);
+  color: var(--p-content);
+  font: inherit;
+  font-size: var(--t-caption);
+  font-weight: 500;
+  cursor: pointer;
+}
+
+.phone-pin:hover {
+  background: var(--p-hover);
+}
+
+.phone-pin svg {
+  width: 14px;
+  height: 14px;
+}
+
+.phone-pin[aria-pressed='true'] {
+  border-color: transparent;
+  background: var(--p-content);
+  color: var(--p-on-accent);
+}
+
+.phone-pin[aria-pressed='true'] svg {
+  fill: currentColor;
 }

@@ -14,6 +14,7 @@ import { focusPhone } from './page/focusPhone';
 import { Hero } from './page/Hero';
 import { Intro } from './page/Intro';
 import { PhoneSection } from './page/PhoneSection';
+import { usePhonePinned } from './page/phonePin';
 import { FOLLOW_QUERY, useMediaQuery, usePhoneFollow } from './page/phoneFollow';
 import { NoticesProvider } from './shell/notices';
 import { ProjectPage } from './page/ProjectPage';
@@ -39,18 +40,21 @@ function Shell() {
 
 /**
  * Página inicial. Em telas largas o celular fica fixo ao lado do resumo e acompanha a rolagem;
- * nas outras, ele vem antes do resumo, como antes.
+ * um botão acima dele solta o celular, que então fica no topo e rola com a página.
+ * Nas outras telas, ele vem antes do resumo, como antes.
  */
 function Home() {
   const follows = useMediaQuery(FOLLOW_QUERY);
-  usePhoneFollow(follows);
+  const [pinned, togglePinned] = usePhonePinned();
+  // Solto, o celular sai da tela ao rolar: trocar de app pela rolagem perde o sentido.
+  usePhoneFollow(follows && pinned);
 
   return (
     <>
       <Intro />
       <Hero />
-      <main className="home-main">
-        <PhoneSection follows={follows}>
+      <main className="home-main" data-pinned={pinned ? 'true' : 'false'}>
+        <PhoneSection follows={follows} pin={follows ? { pinned, toggle: togglePinned } : undefined}>
           <Shell />
         </PhoneSection>
         <Summary />
