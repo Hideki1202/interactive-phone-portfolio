@@ -15,7 +15,7 @@
 ## 3. Lista de posts
 
 - [x] 3.1 Extrair o visual do controle segmentado da navbar para uma classe `.segmented` compartilhada, sem mudar a navbar. Verificar: captura da navbar antes e depois igual nos dois temas.
-- [ ] 3.2 Criar `BlogList` com cabeçalho sobre grade e brilho, post em destaque e grade de cartões (título, data, tempo de leitura, resumo, tags) com `data-animate`, e a mensagem de blog vazio. Verificar: capturas em 375, 768 e 1440 px mostram 1, 2 e 3 colunas sem rolagem horizontal, nos dois temas.
+- [x] 3.2 Criar `BlogList` com cabeçalho sobre grade e brilho, post em destaque e grade de cartões (título, data, tempo de leitura, resumo, tags) com `data-animate`, e a mensagem de blog vazio. Verificar: capturas em 375, 768 e 1440 px mostram 1, 2 e 3 colunas sem rolagem horizontal, nos dois temas.
 - [ ] 3.3 Adicionar o filtro por tag ligado a `#/blog?tag=<tag>`, voltando a "All" para tag inexistente. Verificar: no navegador, escolher uma tag filtra a lista e atualiza a URL; abrir a URL com a tag reproduz o filtro; testar com uma tag inválida.
 
 ## 4. Leitura do post

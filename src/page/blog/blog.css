@@ -1,0 +1,182 @@
+/*
+ * Blog (change blog-same-identity). Só usa os tokens de page.css (--p-*, --t-*): nenhuma cor própria.
+ * Carregado junto com as telas do blog, então não pesa no portfólio.
+ */
+
+.blog__inner {
+  max-width: 64rem;
+  margin: 0 auto;
+  padding-left: 24px;
+  padding-right: 24px;
+}
+
+/* Faixa do topo: mesma malha com brilho azul das seções do resumo. */
+.blog-band {
+  padding-top: 88px;
+}
+
+.blog-hero {
+  padding-top: 48px;
+  padding-bottom: 56px;
+}
+
+.blog .blog-hero__eyebrow,
+.blog .post-card__eyebrow {
+  margin-bottom: 12px;
+  color: var(--p-accent);
+  font-weight: 600;
+  letter-spacing: 0.02em;
+  text-transform: uppercase;
+}
+
+.blog .blog-hero__lead {
+  max-width: 36rem;
+  margin-top: 20px;
+  color: var(--p-content-secondary);
+  font-weight: 400;
+}
+
+.blog-list {
+  display: grid;
+  gap: 32px;
+  padding-top: 8px;
+  padding-bottom: 96px;
+}
+
+.blog-empty {
+  display: grid;
+  justify-items: start;
+  gap: 8px;
+  padding: 40px 28px;
+  border-radius: 28px;
+  background: var(--p-raised);
+}
+
+/* Cartões: mesmo fundo e cantos dos cartões de projeto. */
+.post-card {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  overflow: hidden;
+  border-radius: 20px;
+  background: var(--p-raised);
+}
+
+.post-card__cover {
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  object-fit: cover;
+  background: var(--p-border);
+}
+
+.post-card__body {
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+  padding: 24px;
+}
+
+.post-card__body > .t-headline,
+.post-card__body > .t-title {
+  margin-bottom: 8px;
+}
+
+.post-card__link {
+  color: inherit;
+  text-decoration: none;
+}
+
+/* O cartão inteiro responde ao clique, mas só o título é anunciado como link. */
+.post-card__link::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+}
+
+.post-card__link:hover {
+  text-decoration: underline;
+}
+
+.page .post-card__link:focus-visible {
+  outline: none;
+}
+
+.post-card:has(.post-card__link:focus-visible) {
+  outline: 3px solid var(--p-accent);
+  outline-offset: 3px;
+}
+
+.blog .post-card__summary {
+  margin-bottom: 16px;
+}
+
+.post-card .tags {
+  margin-top: auto;
+  margin-bottom: 0;
+}
+
+.page .post-meta {
+  margin-bottom: 12px;
+}
+
+/* Destaque: maior, com o brilho azul; com capa, imagem e texto lado a lado no desktop. */
+.post-card--featured {
+  border-radius: 28px;
+}
+
+.post-card--featured .post-card__body {
+  padding: 32px 28px;
+}
+
+@media (min-width: 64rem) {
+  .post-card--featured:has(.post-card__cover) {
+    flex-direction: row;
+  }
+
+  .post-card--featured .post-card__cover {
+    width: 55%;
+    aspect-ratio: auto;
+  }
+
+  .post-card--featured .post-card__body {
+    padding: 48px;
+  }
+}
+
+/* Grade: 1, 2 e 3 colunas conforme a largura disponível, como a de projetos. */
+.post-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 20px;
+}
+
+@media (min-width: 40rem) {
+  .post-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (min-width: 64rem) {
+  .post-grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+
+.blog-loading {
+  min-height: 100dvh;
+}
+
+@media (prefers-reduced-motion: no-preference) and (hover: hover) and (pointer: fine) {
+  .post-card {
+    transition:
+      transform 300ms ease,
+      box-shadow 300ms ease;
+  }
+
+  .post-card:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 14px 32px var(--p-shadow);
+  }
+}
