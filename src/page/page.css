@@ -298,23 +298,104 @@
   position: relative;
 }
 
-.hero__eyebrow {
-  margin: 0;
-  font-size: var(--t-headline);
-  font-weight: 500;
-  color: rgba(255, 255, 255, 0.8);
+.hero {
+  /*
+   * Destaques do hero: texto branco sobre uma faixa azul sólida (6,6:1), porque o fundo tem formas
+   * claras (o círculo verde, o vidro azul) onde um texto azul ficaria ilegível.
+   */
+  --hero-accent: #5cadff;
+  --hero-marker: #1a56c4;
 }
 
-.hero__subtitle {
+/* "Hi, I'm": itálico azul com um traço antes. */
+.hero__eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
   margin: 0;
-  font-size: clamp(1.25rem, 1.1rem + 0.8vw, 1.75rem);
+  color: #ffffff;
+  font-size: clamp(1.125rem, 1rem + 0.6vw, 1.5rem);
+  font-style: italic;
   font-weight: 600;
 }
 
+.hero__wave {
+  width: 36px;
+  height: 3px;
+  border-radius: 2px;
+  background: var(--hero-accent);
+}
+
+/* Nome enorme em duas linhas: o primeiro cheio, o segundo só com o contorno. */
+.hero__name {
+  display: grid;
+  margin: 4px 0 8px;
+  font-size: clamp(3.75rem, 1.5rem + 10vw, 10rem);
+  font-weight: 900;
+  line-height: 0.86;
+  letter-spacing: -0.055em;
+}
+
+.hero__last {
+  color: transparent;
+  -webkit-text-stroke: clamp(1.5px, 0.25vw, 3px) #ffffff;
+}
+
+/* Sem suporte a contorno, o sobrenome fica cheio (continua legível). */
+@supports not (-webkit-text-stroke: 1px #fff) {
+  .hero__last {
+    color: #ffffff;
+  }
+}
+
+/* "Software Developer": versalete espaçado entre dois traços. */
+.hero__subtitle {
+  display: inline-flex;
+  align-items: center;
+  gap: 16px;
+  margin: 8px 0 4px;
+  color: rgba(255, 255, 255, 0.92);
+  font-size: clamp(0.8125rem, 0.75rem + 0.3vw, 1rem);
+  font-weight: 600;
+  letter-spacing: 0.32em;
+  text-transform: uppercase;
+}
+
+.hero__subtitle::before,
+.hero__subtitle::after {
+  content: '';
+  width: clamp(24px, 4vw, 56px);
+  height: 1px;
+  background: rgba(255, 255, 255, 0.6);
+}
+
+/* O espaçamento das letras empurra o texto para a esquerda; o traço da direita compensa. */
+.hero__subtitle::after {
+  margin-left: -0.32em;
+}
+
 .hero__line {
-  max-width: 34rem;
+  max-width: 38rem;
   margin: 0;
   color: rgba(255, 255, 255, 0.9);
+  font-size: clamp(1.125rem, 1rem + 0.5vw, 1.375rem);
+  line-height: 1.45;
+}
+
+/* Marca-texto: faixa azul atrás da palavra, que continua certa se a linha quebrar. */
+.hero__hl {
+  padding: 0.02em 0.28em 0.06em;
+  border-radius: 0.3em;
+  background: var(--hero-marker);
+  color: #ffffff;
+  font-weight: 700;
+  -webkit-box-decoration-break: clone;
+  box-decoration-break: clone;
+}
+
+.hero__hl--italic {
+  padding-right: 0.36em;
+  font-style: italic;
 }
 
 .hero__actions {
