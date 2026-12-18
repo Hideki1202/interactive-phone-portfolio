@@ -4,7 +4,7 @@
 
 - [x] 1.1 Adicionar `gray-matter`, `marked` e `shiki` como dependências de desenvolvimento. Verificar: `npm ci` e `npm run build` passam.
 - [x] 1.2 Criar o plugin Vite que transforma `src/content/posts/*.md` em `{ meta, html, headings, readingMinutes }`, com `id` nos subtítulos, `target="_blank" rel="noopener noreferrer"` nos links externos e realce com as paletas clara e escura. Verificar: teste no vitest com um Markdown de exemplo cobrindo frontmatter, subtítulos, link externo, link interno e bloco de código.
-- [ ] 1.3 Criar `src/content/blog.ts` com `listPosts`, `findPost`, `adjacent` e `tagsOf`, metadados por glob eager e corpo por glob lazy, escondendo rascunhos em produção. Verificar: testes de ordenação por data, rascunho em produção e em dev, slug inexistente e anterior/próximo nas pontas.
+- [x] 1.3 Criar `src/content/blog.ts` com `listPosts`, `findPost`, `adjacent` e `tagsOf`, metadados por glob eager e corpo por glob lazy, escondendo rascunhos em produção. Verificar: testes de ordenação por data, rascunho em produção e em dev, slug inexistente e anterior/próximo nas pontas.
 - [ ] 1.4 Escrever dois posts de exemplo em inglês, um com três subtítulos e código, outro curto. Verificar: ambos aparecem em `listPosts()` no teste e `npm run build` passa.
 
 ## 2. Rotas
