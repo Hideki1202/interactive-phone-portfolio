@@ -1,4 +1,6 @@
+import { formatPostDate, listPosts, type PostMeta } from '../../content/blog';
 import { LINKEDIN_URL } from '../../content/contact';
+import { blogHash, postHash } from '../../page/route';
 
 export interface LocationDefinition {
   id: string;
@@ -23,20 +25,50 @@ export interface FileDefinition {
   size: string;
 }
 
+const POSTS = listPosts();
+
 export const FILES: readonly FileDefinition[] = [
+  {
+    id: 'blog',
+    name: 'blog.txt',
+    kind: 'txt',
+    date: POSTS[0] ? formatPostDate(POSTS[0].date) : 'Dec 17, 2026',
+    size: '1 KB',
+  },
   { id: 'resume', name: 'resume.pdf', kind: 'pdf', date: 'Dec 14, 2026', size: '72 KB' },
   { id: 'wifi', name: 'wifi_password.txt', kind: 'txt', date: 'Nov 21, 2026', size: '1 KB' },
   { id: 'dont-open', name: 'do_not_open.txt', kind: 'txt', date: 'Nov 21, 2026', size: '1 KB' },
 ];
+
+export interface NoteLink {
+  label: string;
+  url: string;
+  /** Texto menor ao lado do link, como a data do post. */
+  detail?: string;
+}
 
 export interface NoteDefinition {
   /** Parágrafos de texto simples. */
   paragraphs: string[];
   /** Link opcional exibido após o texto. */
   link?: { label: string; url: string };
+  /** Lista de links exibida após o texto. Links `#/...` abrem na página, fora do celular. */
+  links?: NoteLink[];
+}
+
+/** Nota "Blog": os três posts mais recentes e o link para todos. */
+export function blogNote(posts: readonly PostMeta[]): NoteDefinition {
+  return {
+    paragraphs: [posts.length > 0 ? 'Latest posts from my blog:' : 'No posts yet.'],
+    links: [
+      ...posts.slice(0, 3).map((p) => ({ label: p.title, url: postHash(p.slug), detail: formatPostDate(p.date) })),
+      { label: 'All posts', url: blogHash() },
+    ],
+  };
 }
 
 export const NOTES: Record<string, NoteDefinition> = {
+  blog: blogNote(POSTS),
   wifi: { paragraphs: ['mylittledogsozzyandfred'] },
   'dont-open': {
     paragraphs: ['Hi! Since you opened it, now you have to follow me on LinkedIn:'],
