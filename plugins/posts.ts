@@ -112,7 +112,14 @@ function readMeta(slug: string, data: Record<string, unknown>, body: string, bas
 
 /** Converte um post em Markdown (com frontmatter) no HTML final, nos subtítulos e nos metadados. */
 export async function compilePost(source: string, slug: string, base = '/'): Promise<CompiledPost> {
-  const { data, content } = matter(source);
+  let parsed: matter.GrayMatterFile<string>;
+  try {
+    parsed = matter(source);
+  } catch (error) {
+    // Dica comum: um ":" no meio de um valor do frontmatter pede aspas.
+    throw new Error(`Post "${slug}": invalid frontmatter. ${(error as Error).message}`);
+  }
+  const { data, content } = parsed;
   const meta = readMeta(slug, data, content, base);
 
   const md = new Marked({ gfm: true });
