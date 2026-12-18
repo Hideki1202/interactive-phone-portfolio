@@ -22,7 +22,7 @@
 
 - [x] 4.1 Criar `BlogPost` no molde de `ProjectPage`: voltar ao blog, `h1` com o título, data, tempo de leitura, tags, capa, corpo em `.prose` com até 68ch e "Post not found" para slug desconhecido. Verificar: no navegador, um único `h1` por página e o slug inválido mostra a mensagem.
 - [x] 4.2 Estilizar `.prose` (títulos, listas, citações, imagens, código com rolagem própria) e as cores do realce por `data-theme`. Verificar: estender `tokens.test.ts` para checar contraste ≥ 4,5:1 das cores de texto do realce nos dois temas.
-- [ ] 4.3 Criar o sumário: no início do post em telas estreitas e fixo ao lado a partir de 1100 px, destacando a seção atual, e oculto com menos de dois subtítulos. Verificar: no navegador em 1440 px o destaque acompanha a rolagem; o post curto não mostra sumário.
+- [x] 4.3 Criar o sumário: no início do post em telas estreitas e fixo ao lado a partir de 1100 px, destacando a seção atual, e oculto com menos de dois subtítulos. Verificar: no navegador em 1440 px o destaque acompanha a rolagem; o post curto não mostra sumário.
 - [ ] 4.4 Adicionar anterior/próximo e o cartão de contato no fim do post. Verificar: no post mais antigo só aparece "next" e o formulário de contato funciona como no portfólio.
 
 ## 5. Navegação, tema e metadados

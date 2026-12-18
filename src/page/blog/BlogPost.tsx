@@ -3,6 +3,7 @@ import { findPost, loadPostBody, type PostBody } from '../../content/blog';
 import { useRevealOnScroll } from '../reveal';
 import { blogHash } from '../route';
 import { PostMetaLine, PostTags } from './BlogList';
+import { PostToc } from './PostToc';
 import './blog.css';
 
 /** Corpo do post, carregado sob demanda; `null` enquanto carrega. */
@@ -63,6 +64,7 @@ export default function BlogPost({ slug }: { slug: string }) {
       )}
 
       <div className="blog__inner post__layout">
+        {body && <PostToc slug={slug} headings={body.headings} />}
         {body ? (
           <div className="prose" dangerouslySetInnerHTML={{ __html: body.html }} />
         ) : (
