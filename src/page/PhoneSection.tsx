@@ -123,7 +123,9 @@ export function PhoneSection({ children, follows, pin }: { children: ReactNode; 
   useEffect(() => {
     if (!revealed || tipsSent.current) return;
     tipsSent.current = true;
-    enqueue(follows ? [...TIPS, FOLLOW_TIP] : TIPS);
+    // "O celular acompanha a rolagem" só vale com ele fixado.
+    enqueue(follows && pin?.pinned ? [...TIPS, FOLLOW_TIP] : TIPS);
+    // Dicas só na primeira aparição: fixar depois não manda outra leva.
   }, [revealed, follows, enqueue]);
 
   return (

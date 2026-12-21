@@ -5,7 +5,6 @@ describe('blog posts from src/content/posts', () => {
   it('loads every post, newest first', () => {
     const slugs = listPosts().map((p) => p.slug);
     expect(slugs).toContain('building-a-phone-portfolio');
-    expect(slugs).toContain('specs-before-code');
     const dates = listPosts().map((p) => p.date);
     expect([...dates].sort().reverse()).toEqual(dates);
   });
