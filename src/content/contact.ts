@@ -2,12 +2,8 @@
 export const REPO_URL = 'https://github.com/Hideki1202/interactive-phone-portfolio';
 export const LINKEDIN_URL = 'https://www.linkedin.com/in/matheus-hideki-oshiro-ueno/';
 
-/**
- * E-mail e GitHub vêm de variáveis de ambiente (`.env.local`, veja `.env.example`)
- * para não ficarem no repositório. Sem elas, aparece um valor de exemplo.
- */
-export const EMAIL = import.meta.env.VITE_CONTACT_EMAIL ?? 'your.email@example.com';
-export const GITHUB_URL = import.meta.env.VITE_GITHUB_URL ?? 'https://github.com/your-username';
+export const EMAIL = 'hidekimatheus12@gmail.com';
+export const GITHUB_URL = 'https://github.com/Hideki1202';
 
 import { mediaUrl, type Photo } from './media';
 

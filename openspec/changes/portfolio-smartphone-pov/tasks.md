@@ -66,7 +66,7 @@
 
 ## 8. Contato e publicação
 
-- [ ] 8.1 Definir `VITE_CONTACT_EMAIL` e `VITE_GITHUB_URL` no ambiente de build (veja `.env.example`)
+- [x] 8.1 Definir o e-mail e o GitHub do site (agora fixos em `src/content/contact.ts`)
 - [ ] 8.2 Revisar o cargo e o texto de Notes do cartão em `src/content/contact.ts`
 - [ ] 8.3 Configurar build estático e publicar em hospedagem estática
 - [ ] 8.4 Testar links externos (GitHub, LinkedIn, repositórios e demos) após o deploy
