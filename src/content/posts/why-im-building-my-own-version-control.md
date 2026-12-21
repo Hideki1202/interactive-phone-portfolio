@@ -3,8 +3,6 @@ title: Why I'm building my own version control from scratch
 date: 2026-12-20
 summary: "Why a full-stack developer decided to build a version control system from scratch, with no Git underneath, to learn how it really works."
 tags: [holt, process, notes]
-cover: /media/blog/holt.png
-coverAlt: The Holt logo, a white otter curled into a turquoise spiral on a dark tile
 ---
 
 My work usually lives in the same place: web services and mobile apps. I'm a full-stack developer, and I know that territory well. Knowing it well is exactly the problem. At some point I noticed I was getting comfortable, and I wanted a project that would take me somewhere I don't usually go.
