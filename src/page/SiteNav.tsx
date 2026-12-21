@@ -1,4 +1,5 @@
 import { useEffect, useState } from 'react';
+import { blogHash, type View } from './route';
 import { applyTheme, readTheme, type Theme } from './theme';
 
 const SECTIONS = [
@@ -53,8 +54,13 @@ function SunIcon() {
   );
 }
 
-export function SiteNav({ enabled }: { enabled: boolean }) {
-  const active = useActiveSection(enabled);
+/**
+ * Navbar. Na home, destaca a seção no centro da tela; nas rotas do blog, destaca "Blog".
+ * Fora da home, os itens de seção (`#projects`) levam de volta ao portfólio, na seção certa.
+ */
+export function SiteNav({ view }: { view: View }) {
+  const section = useActiveSection(view.kind === 'home');
+  const onBlog = view.kind === 'blog-list' || view.kind === 'blog-post';
   const [theme, setTheme] = useState<Theme>(readTheme);
 
   function toggleTheme() {
@@ -69,14 +75,19 @@ export function SiteNav({ enabled }: { enabled: boolean }) {
         <a className="site-nav__brand" href="#top" aria-label="Back to top">
           MH
         </a>
-        <ul className="site-nav__segment">
+        <ul className="site-nav__segment segmented">
           {SECTIONS.map((s) => (
             <li key={s.id}>
-              <a href={`#${s.id}`} aria-current={active === s.id ? 'true' : undefined}>
+              <a href={`#${s.id}`} aria-current={section === s.id ? 'true' : undefined}>
                 {s.label}
               </a>
             </li>
           ))}
+          <li>
+            <a href={blogHash()} aria-current={onBlog ? 'page' : undefined}>
+              Blog
+            </a>
+          </li>
         </ul>
         <button
           type="button"

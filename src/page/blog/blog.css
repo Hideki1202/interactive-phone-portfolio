@@ -1,0 +1,476 @@
+/*
+ * Blog (change blog-same-identity). Só usa os tokens de page.css (--p-*, --t-*): nenhuma cor própria.
+ * Carregado junto com as telas do blog, então não pesa no portfólio.
+ */
+
+/* Ocupa a tela toda, para o fundo escuro do body não aparecer embaixo de uma lista curta. */
+.blog {
+  min-height: 100dvh;
+}
+
+.blog__inner {
+  max-width: 64rem;
+  margin: 0 auto;
+  padding-left: 24px;
+  padding-right: 24px;
+}
+
+/* Faixa do topo: mesma malha com brilho azul das seções do resumo. */
+.blog-band {
+  padding-top: 88px;
+}
+
+.blog-hero {
+  padding-top: 48px;
+  padding-bottom: 56px;
+}
+
+.blog .blog-hero__eyebrow,
+.blog .post-card__eyebrow {
+  margin-bottom: 12px;
+  color: var(--p-accent);
+  font-weight: 600;
+  letter-spacing: 0.02em;
+  text-transform: uppercase;
+}
+
+.blog .blog-hero__lead {
+  max-width: 36rem;
+  margin-top: 20px;
+  color: var(--p-content-secondary);
+  font-weight: 400;
+}
+
+.blog-list {
+  display: grid;
+  gap: 32px;
+  padding-top: 8px;
+  padding-bottom: 96px;
+}
+
+.blog-empty {
+  display: grid;
+  justify-items: start;
+  gap: 8px;
+  padding: 40px 28px;
+  border-radius: 28px;
+  background: var(--p-raised);
+}
+
+/* Filtro por tag: o mesmo controle segmentado da navbar, alinhado à esquerda e rolável no celular. */
+.blog-filter .segmented {
+  width: fit-content;
+  max-width: 100%;
+}
+
+/* Cartões: mesmo fundo e cantos dos cartões de projeto. */
+.post-card {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  overflow: hidden;
+  border-radius: 20px;
+  background: var(--p-raised);
+}
+
+.post-card__cover {
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  object-fit: cover;
+  background: var(--p-border);
+}
+
+.post-card__body {
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+  padding: 24px;
+}
+
+.post-card__body > .t-headline,
+.post-card__body > .t-title {
+  margin-bottom: 8px;
+}
+
+.post-card__link {
+  color: inherit;
+  text-decoration: none;
+}
+
+/* O cartão inteiro responde ao clique, mas só o título é anunciado como link. */
+.post-card__link::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+}
+
+.post-card__link:hover {
+  text-decoration: underline;
+}
+
+.page .post-card__link:focus-visible {
+  outline: none;
+}
+
+.post-card:has(.post-card__link:focus-visible) {
+  outline: 3px solid var(--p-accent);
+  outline-offset: 3px;
+}
+
+.blog .post-card__summary {
+  margin-bottom: 16px;
+}
+
+.post-card .tags {
+  margin-top: auto;
+  margin-bottom: 0;
+}
+
+.page .post-meta {
+  margin-bottom: 12px;
+}
+
+/* Destaque: maior, com o brilho azul; com capa, imagem e texto lado a lado no desktop. */
+.post-card--featured {
+  border-radius: 28px;
+}
+
+.post-card--featured .post-card__body {
+  padding: 32px 28px;
+}
+
+@media (min-width: 64rem) {
+  .post-card--featured:has(.post-card__cover) {
+    flex-direction: row;
+  }
+
+  .post-card--featured .post-card__cover {
+    width: 55%;
+    aspect-ratio: auto;
+  }
+
+  .post-card--featured .post-card__body {
+    padding: 48px;
+  }
+}
+
+/* Grade: 1, 2 e 3 colunas conforme a largura disponível, como a de projetos. */
+.post-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 20px;
+}
+
+@media (min-width: 40rem) {
+  .post-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (min-width: 64rem) {
+  .post-grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+
+.blog-loading {
+  min-height: 100dvh;
+}
+
+@media (prefers-reduced-motion: no-preference) and (hover: hover) and (pointer: fine) {
+  .post-card {
+    transition:
+      transform 300ms ease,
+      box-shadow 300ms ease;
+  }
+
+  .post-card:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 14px 32px var(--p-shadow);
+  }
+}
+
+/* Leitura de um post: cabeçalho sobre pontos, como a página de projeto, e texto em coluna. */
+.post__header {
+  display: grid;
+  justify-items: start;
+  padding-top: 32px;
+  padding-bottom: 48px;
+}
+
+.post__title {
+  max-width: 48rem;
+  margin: 16px 0 20px;
+}
+
+.blog .post__lead {
+  max-width: 44rem;
+  margin-bottom: 20px;
+  color: var(--p-content-secondary);
+  font-weight: 400;
+}
+
+.post__cover {
+  display: block;
+  width: 100%;
+  margin-top: 8px;
+  aspect-ratio: 16 / 9;
+  object-fit: cover;
+  border-radius: 20px;
+  background: var(--p-border);
+}
+
+.post__layout {
+  padding-top: 40px;
+  padding-bottom: 64px;
+}
+
+/* Cerca de 70 caracteres por linha. */
+.prose {
+  max-width: 68ch;
+  min-width: 0;
+}
+
+.prose[aria-busy='true'] {
+  min-height: 40vh;
+}
+
+/* Texto do post. `.page ul` zera listas no site inteiro; aqui elas voltam a ter marcadores. */
+.prose {
+  font-size: 1.125rem;
+  line-height: 1.7;
+}
+
+.prose > :first-child {
+  margin-top: 0;
+}
+
+.page .prose p {
+  margin: 0 0 1.25em;
+}
+
+.prose h2,
+.prose h3,
+.prose h4 {
+  scroll-margin-top: 88px;
+  line-height: 1.25;
+  letter-spacing: -0.01em;
+}
+
+.prose h2 {
+  margin: 2.2em 0 0.7em;
+  font-size: clamp(1.5rem, 1.3rem + 0.8vw, 2rem);
+  font-weight: 700;
+}
+
+.prose h3 {
+  margin: 1.8em 0 0.6em;
+  font-size: var(--t-headline);
+  font-weight: 600;
+}
+
+.prose a {
+  color: var(--p-accent);
+  text-decoration: underline;
+  text-underline-offset: 0.18em;
+  text-decoration-thickness: 1px;
+}
+
+.prose a:hover {
+  text-decoration-thickness: 2px;
+}
+
+.page .prose ul,
+.page .prose ol {
+  margin: 0 0 1.25em;
+  padding-left: 1.4em;
+}
+
+.page .prose ul {
+  list-style: disc;
+}
+
+.page .prose ol {
+  list-style: decimal;
+}
+
+.prose li + li {
+  margin-top: 0.4em;
+}
+
+.prose li::marker {
+  color: var(--p-content-secondary);
+}
+
+.prose blockquote {
+  margin: 1.5em 0;
+  padding: 4px 0 4px 20px;
+  border-left: 3px solid var(--p-accent);
+  color: var(--p-content-secondary);
+}
+
+.prose img {
+  display: block;
+  max-width: 100%;
+  height: auto;
+  margin: 2em 0;
+  border-radius: 20px;
+}
+
+.prose hr {
+  margin: 3em 0;
+  border: 0;
+  border-top: 1px solid var(--p-hairline);
+}
+
+.prose :not(pre) > code {
+  padding: 0.12em 0.4em;
+  border-radius: 6px;
+  background: var(--p-raised);
+  font-size: 0.88em;
+}
+
+.prose code,
+.prose pre {
+  font-family: ui-monospace, 'SF Mono', 'Cascadia Code', Consolas, monospace;
+}
+
+/* Blocos de código: fundo --p-raised e cores do shiki pelo tema (contraste testado em tokens.test.ts). */
+.prose__code {
+  margin: 1.75em 0;
+}
+
+.prose pre.shiki {
+  margin: 0;
+  padding: 20px 24px;
+  overflow-x: auto;
+  border-radius: 16px;
+  background: var(--p-raised);
+  font-size: 0.875rem;
+  line-height: 1.65;
+  tab-size: 2;
+}
+
+.prose .shiki,
+.prose .shiki span {
+  color: var(--shiki-light);
+}
+
+:root[data-theme='dark'] .prose .shiki,
+:root[data-theme='dark'] .prose .shiki span {
+  color: var(--shiki-dark);
+}
+
+.page .prose pre.shiki:focus-visible {
+  outline: 3px solid var(--p-accent);
+  outline-offset: 3px;
+}
+
+/* Sumário: no início do post em telas estreitas; fixo ao lado do texto a partir de 1100 px. */
+.post-toc {
+  margin-bottom: 40px;
+  padding: 20px 24px;
+  border-radius: 20px;
+  background: var(--p-raised);
+}
+
+.page .post-toc__title {
+  margin-bottom: 8px;
+  font-weight: 600;
+  letter-spacing: 0.02em;
+  text-transform: uppercase;
+}
+
+.post-toc a {
+  display: block;
+  padding: 6px 0 6px 12px;
+  border-left: 2px solid transparent;
+  color: var(--p-content-secondary);
+  font-size: var(--t-secondary);
+  line-height: 1.4;
+  text-decoration: none;
+}
+
+.post-toc a:hover {
+  color: var(--p-content);
+}
+
+.post-toc a[aria-current='location'] {
+  border-left-color: var(--p-accent);
+  color: var(--p-content);
+  font-weight: 500;
+}
+
+.post-toc__sub a {
+  padding-left: 24px;
+}
+
+@media (min-width: 1100px) {
+  .post__layout {
+    display: grid;
+    grid-template-columns: minmax(0, 68ch) 15rem;
+    grid-template-areas: 'body toc';
+    justify-content: space-between;
+    align-items: start;
+    gap: 48px;
+  }
+
+  .post__layout > .prose {
+    grid-area: body;
+  }
+
+  .post-toc {
+    grid-area: toc;
+    position: sticky;
+    top: 88px;
+    margin-bottom: 0;
+    padding: 0;
+    background: none;
+  }
+}
+
+/* Fim do post: anterior/próximo em cartões e o mesmo cartão de contato do resumo. */
+.post__footer {
+  display: grid;
+  gap: 48px;
+  padding-bottom: 96px;
+}
+
+.post-pager {
+  display: grid;
+  gap: 16px;
+  padding-top: 32px;
+  border-top: 1px solid var(--p-hairline);
+}
+
+@media (min-width: 40rem) {
+  .post-pager {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .post-pager__link--next {
+    grid-column: 2;
+    text-align: right;
+  }
+}
+
+.post-pager__link {
+  display: grid;
+  gap: 6px;
+  padding: 20px 24px;
+  border-radius: 20px;
+  background: var(--p-raised);
+  color: var(--p-content);
+  text-decoration: none;
+}
+
+.post-pager__link .t-caption {
+  color: var(--p-accent);
+  font-weight: 600;
+}
+
+.post-pager__link:hover .t-headline {
+  text-decoration: underline;
+}

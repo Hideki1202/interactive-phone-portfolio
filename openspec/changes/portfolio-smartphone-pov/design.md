@@ -111,7 +111,7 @@ No Files, o conteúdo já existe em `apps/files/filesData.ts`: locais, arquivos 
 
 - Abre direto no cartão de contato do autor (avatar com iniciais, nome, cargo), com uma barra de ícones abaixo do nome (mail, linkedin, github) e cartões de informação.
 - Contato somente por links: `mailto:` com assunto padrão. Não há formulário nem serviço de terceiros.
-- O e-mail e o GitHub vêm de `VITE_CONTACT_EMAIL` e `VITE_GITHUB_URL` (arquivo `.env.local`, ignorado pelo git), para que o e-mail real não fique no repositório. Sem as variáveis, aparecem valores de exemplo. Os demais textos ficam em `src/content/contact.ts`.
+- O e-mail, o GitHub e os demais textos ficam escritos direto em `src/content/contact.ts`.
 
 ## Riscos
 

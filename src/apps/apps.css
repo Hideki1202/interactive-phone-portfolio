@@ -244,6 +244,29 @@
   color: var(--accent);
 }
 
+/* Lista de links da nota "Blog": título do post e a data embaixo. */
+.notes-links {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.notes-links li {
+  display: grid;
+  gap: 2px;
+  padding: 10px 0;
+  border-bottom: 1px solid rgba(127, 127, 127, 0.25);
+}
+
+.notes-links a {
+  overflow-wrap: anywhere;
+}
+
+.notes-links__detail {
+  font-size: 13px;
+  opacity: 0.7;
+}
+
 .notes-toolbar {
   position: absolute;
   left: 0;

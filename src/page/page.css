@@ -163,21 +163,27 @@
   text-decoration: none;
 }
 
-.site-nav__segment {
+/*
+ * Controle segmentado compartilhado (navbar e filtro do blog): uma faixa cinza com opções em pílula;
+ * a opção atual (aria-current) fica em destaque escuro.
+ */
+.segmented {
   display: flex;
   gap: 2px;
+  margin: 0;
   padding: 3px;
+  list-style: none;
   border-radius: 980px;
   background: var(--p-segment);
   overflow-x: auto;
   scrollbar-width: none;
 }
 
-.site-nav__segment::-webkit-scrollbar {
+.segmented::-webkit-scrollbar {
   display: none;
 }
 
-.site-nav__segment a {
+.segmented a {
   display: inline-flex;
   align-items: center;
   min-height: 36px;
@@ -191,7 +197,7 @@
   transition: background-color 200ms ease, color 200ms ease;
 }
 
-.site-nav__segment a:hover {
+.segmented a:hover {
   background: var(--p-hover);
 }
 
@@ -219,7 +225,8 @@
   height: 18px;
 }
 
-.site-nav__segment a[aria-current='true'] {
+.segmented a[aria-current='true'],
+.segmented a[aria-current='page'] {
   background: var(--p-content);
   color: var(--p-on-accent);
 }
@@ -291,31 +298,52 @@
   position: relative;
 }
 
-.hero__eyebrow {
-  margin: 0;
-  font-size: var(--t-headline);
-  font-weight: 500;
-  color: rgba(255, 255, 255, 0.8);
-}
 
-.hero__subtitle {
+/* "Hi, I'm": itálico. */
+.hero__eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
   margin: 0;
-  font-size: clamp(1.25rem, 1.1rem + 0.8vw, 1.75rem);
+  color: #ffffff;
+  font-size: clamp(1.125rem, 1rem + 0.6vw, 1.5rem);
+  font-style: italic;
   font-weight: 600;
 }
 
-.hero__line {
-  max-width: 34rem;
-  margin: 0;
-  color: rgba(255, 255, 255, 0.9);
+
+/* Nome enorme em duas linhas, as duas no mesmo peso. */
+.hero__name {
+  display: grid;
+  margin: 4px 0 8px;
+  font-size: clamp(3.75rem, 1.5rem + 10vw, 10rem);
+  font-weight: 900;
+  line-height: 0.86;
+  letter-spacing: -0.055em;
 }
 
-.hero__actions {
-  display: flex;
-  flex-wrap: wrap;
-  justify-content: center;
-  gap: 12px;
-  margin-top: 16px;
+
+/* "Software Developer": versalete espaçado. */
+.hero__subtitle {
+  display: inline-flex;
+  align-items: center;
+  gap: 16px;
+  margin: 8px 0 4px;
+  color: rgba(255, 255, 255, 0.92);
+  font-size: clamp(0.8125rem, 0.75rem + 0.3vw, 1rem);
+  font-weight: 600;
+  letter-spacing: 0.32em;
+  text-transform: uppercase;
+  /* O espaçamento sobra depois da última letra; o recuo igual à esquerda mantém o texto centrado. */
+  padding-left: 0.32em;
+}
+
+.hero__line {
+  max-width: 38rem;
+  margin: 0;
+  color: rgba(255, 255, 255, 0.9);
+  font-size: clamp(1.125rem, 1rem + 0.5vw, 1.375rem);
+  line-height: 1.45;
 }
 
 /* Botões em pílula */
@@ -895,8 +923,12 @@
   }
 }
 
-.cta-card__intro > .t-title {
-  margin-bottom: 16px;
+.cta-card__title {
+  margin: 0 0 20px;
+  font-size: clamp(2.25rem, 1.6rem + 2.6vw, 3.75rem);
+  font-weight: 800;
+  line-height: 1;
+  letter-spacing: -0.04em;
 }
 
 .cta-card__lead {
@@ -1525,7 +1557,7 @@
   --p-pattern: rgba(255, 255, 255, 0.1);
 }
 
-.summary__block.bg-grid {
+:is(.summary__block, .blog-band).bg-grid {
   background-image:
     linear-gradient(var(--p-pattern) 1px, transparent 1px),
     linear-gradient(90deg, var(--p-pattern) 1px, transparent 1px);
@@ -1533,7 +1565,7 @@
   background-position: center top;
 }
 
-.summary__block.bg-glow {
+:is(.summary__block, .blog-band, .post-card).bg-glow {
   background-image: radial-gradient(
     60% 55% at 92% 0%,
     color-mix(in srgb, var(--p-accent) 14%, transparent),
@@ -1541,7 +1573,7 @@
   );
 }
 
-.summary__block.bg-dots {
+:is(.summary__block, .blog-band).bg-dots {
   background-image: radial-gradient(var(--p-pattern) 1.2px, transparent 1.2px);
   background-size: 22px 22px;
 }
@@ -1569,9 +1601,55 @@
     background: transparent;
   }
 
+  /* O aparelho cede 44px (botão + espaço) ao botão de fixar, logo acima dele. */
   .home-main > .phone-section .phone {
-    height: min(var(--phone-height), calc(100dvh - 76px - 24px));
+    height: min(var(--phone-height), calc(100dvh - 76px - 24px - 44px));
     box-shadow: 0 30px 60px var(--p-shadow);
+  }
+
+  .home-main > .phone-section {
+    gap: 12px;
+  }
+
+  /*
+   * Solto: uma coluna só. O celular fica no topo, centralizado como nas telas menores, e as seções
+   * do resumo ocupam a largura toda embaixo dele, sem a coluna vazia à direita.
+   */
+  .home-main[data-pinned='false'] {
+    display: block;
+  }
+
+  .home-main[data-pinned='false'] > .phone-section {
+    position: static;
+    height: auto;
+    min-height: 100dvh;
+    padding: 24px 0;
+    background: var(--p-raised);
+  }
+
+  .home-main[data-pinned='false'] > .phone-section .phone {
+    height: min(var(--phone-height), calc(100dvh - 76px - 140px));
+  }
+
+  .home-main[data-pinned='false'] .phone-pin {
+    align-self: center;
+    margin-right: 0;
+  }
+
+  .home-main[data-pinned='false'] .phone-section__summary {
+    display: inline-flex;
+  }
+
+  /* As seções vão de borda a borda (fundos inteiros) e o conteúdo usa mais largura, centralizado. */
+  .home-main[data-pinned='false'] > .summary {
+    padding-left: 0;
+    padding-right: 0;
+  }
+
+  .home-main[data-pinned='false'] .summary__block {
+    max-width: none;
+    padding-left: max(24px, calc((100% - 76rem) / 2));
+    padding-right: max(24px, calc((100% - 76rem) / 2));
   }
 
   /* O resumo já está ao lado do celular: o atalho "Summary" perde o sentido. */
@@ -1586,7 +1664,7 @@
 }
 
 /* Malha quadriculada com iluminação azul por cima. --glow-x muda o lado da luz. */
-.summary__block.bg-grid-glow {
+:is(.summary__block, .blog-band).bg-grid-glow {
   --glow-x: 12%;
   background-image:
     radial-gradient(
@@ -1606,6 +1684,337 @@
     center top;
 }
 
-.summary__block.bg-grid-glow--right {
+:is(.summary__block, .blog-band).bg-grid-glow--right {
   --glow-x: 88%;
+}
+
+/*
+ * Chamada para o blog, perto do fim do resumo: título enorme que acompanha a largura da própria
+ * seção (unidades cqi), então cabe tanto sozinho quanto ao lado do celular fixo.
+ */
+.blog-callout {
+  container-type: inline-size;
+  padding-top: 96px;
+  padding-bottom: 96px;
+}
+
+.blog-callout__title {
+  margin: 0;
+  font-size: clamp(3rem, 13cqi, 9.5rem);
+  font-weight: 800;
+  line-height: 0.95;
+  letter-spacing: -0.045em;
+  overflow-wrap: break-word;
+}
+
+.blog-callout__accent {
+  color: var(--p-accent);
+}
+
+.page .blog-callout__lead {
+  max-width: 36rem;
+  margin: 28px 0 32px;
+  color: var(--p-content-secondary);
+  font-weight: 400;
+}
+
+.blog-callout__actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 12px 20px;
+}
+
+/* Botão de fixar o celular: pílula pequena acima do aparelho, alinhada à direita dele. */
+.phone-pin {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  align-self: flex-end;
+  min-height: 32px;
+  margin-right: 18px;
+  padding: 0 12px;
+  border: 1px solid var(--p-hairline);
+  border-radius: 980px;
+  background: var(--p-segment);
+  color: var(--p-content);
+  font: inherit;
+  font-size: var(--t-caption);
+  font-weight: 500;
+  cursor: pointer;
+}
+
+.phone-pin:hover {
+  background: var(--p-hover);
+}
+
+.phone-pin svg {
+  width: 14px;
+  height: 14px;
+}
+
+.phone-pin[aria-pressed='true'] {
+  border-color: transparent;
+  background: var(--p-content);
+  color: var(--p-on-accent);
+}
+
+.phone-pin[aria-pressed='true'] svg {
+  fill: currentColor;
+}
+
+/*
+ * Cabeçalhos das seções (SectionHeader): escala tipográfica maior e contrastada — linha numerada
+ * pequena, título enorme com destaque azul em itálico e subtítulo médio. Os tamanhos seguem a largura da seção (cqi), com o celular fixo ou solto.
+ */
+.summary__block {
+  container-type: inline-size;
+}
+
+.section-head {
+  display: grid;
+  justify-items: start;
+  margin-bottom: 48px;
+}
+
+.section-head--end {
+  justify-items: end;
+  text-align: right;
+}
+
+.page .section-head__eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+  margin: 0 0 18px;
+  color: var(--p-content-secondary);
+  font-size: var(--t-caption);
+  font-weight: 600;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+}
+
+.section-head__index {
+  color: var(--p-accent);
+  font-variant-numeric: tabular-nums;
+}
+
+
+.section-head__title {
+  max-width: 14ch;
+  margin: 0;
+  font-size: clamp(2.5rem, 9cqi, 6.5rem);
+  font-weight: 800;
+  line-height: 0.98;
+  letter-spacing: -0.045em;
+  text-wrap: balance;
+}
+
+.page .section-head__lead {
+  max-width: 34rem;
+  margin: 22px 0 0;
+  color: var(--p-content-secondary);
+  font-size: clamp(1.0625rem, 0.9rem + 0.6cqi, 1.375rem);
+  line-height: 1.45;
+}
+
+/* Destaque: azul, itálico e com o itálico puxado para dentro, para não colar na próxima palavra. */
+.hl {
+  padding-right: 0.06em;
+  color: var(--p-accent);
+  font-style: italic;
+}
+
+/* Telas estreitas: tudo à esquerda. */
+@container (max-width: 40rem) {
+  .section-head--end {
+    justify-items: start;
+    text-align: left;
+  }
+}
+
+/*
+ * Seção do celular como convite para explorar: um selo "Try me!" no canto do aparelho e, quando há
+ * espaço dos lados (celular centralizado), anotações com setas desenhadas explicando o que tentar.
+ */
+.phone-explore {
+  display: flex;
+  justify-content: center;
+  width: 100%;
+}
+
+.phone-stage {
+  position: relative;
+}
+
+/* Selo inclinado no canto de cima do aparelho; some (encolhe) no primeiro toque. */
+.phone-sticker {
+  position: absolute;
+  z-index: 30;
+  top: 18px;
+  left: -44px;
+  padding: 8px 16px;
+  border-radius: 980px;
+  background: var(--p-accent);
+  color: var(--p-on-accent);
+  font-size: 0.9375rem;
+  font-weight: 800;
+  letter-spacing: -0.01em;
+  white-space: nowrap;
+  box-shadow: 0 10px 24px color-mix(in srgb, var(--p-accent) 35%, transparent);
+  transform: rotate(-10deg);
+  pointer-events: none;
+  transition:
+    opacity 250ms ease,
+    transform 250ms ease;
+}
+
+.phone-sticker[data-hidden='true'] {
+  opacity: 0;
+  transform: rotate(-10deg) scale(0.6);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .phone-sticker:not([data-hidden='true']) {
+    animation: sticker-nudge 4s ease-in-out 1.5s infinite;
+  }
+
+  @keyframes sticker-nudge {
+    0%,
+    82%,
+    100% {
+      transform: rotate(-10deg);
+    }
+    86% {
+      transform: rotate(-4deg) scale(1.06);
+    }
+    90% {
+      transform: rotate(-14deg) scale(1.06);
+    }
+    94% {
+      transform: rotate(-8deg);
+    }
+  }
+}
+
+/* No celular de verdade o aparelho ocupa a tela: o selo ficaria fora dela. */
+@media (max-width: 767px), (pointer: coarse) {
+  .phone-sticker {
+    display: none;
+  }
+}
+
+/* Anotações: só quando o celular está centralizado e sobra espaço dos lados. */
+.phone-notes {
+  display: none;
+}
+
+@media (min-width: 1000px) and (pointer: fine) {
+  .phone-explore {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr);
+    align-items: center;
+    gap: 48px;
+    max-width: 76rem;
+    padding: 0 24px;
+  }
+
+  .phone-notes {
+    display: grid;
+    align-content: center;
+    gap: 44px;
+  }
+
+  .phone-notes--left {
+    justify-items: end;
+    text-align: right;
+  }
+
+  .phone-notes--right {
+    justify-items: start;
+  }
+}
+
+/* Celular fixado ao lado do resumo: sem espaço para anotações. */
+@media (min-width: 1100px) and (pointer: fine) {
+  .home-main[data-pinned='true'] .phone-explore {
+    display: flex;
+    padding: 0;
+  }
+
+  .home-main[data-pinned='true'] .phone-notes {
+    display: none;
+  }
+}
+
+.phone-notes__intro {
+  display: grid;
+  justify-items: end;
+}
+
+.phone-notes__title {
+  margin: 0;
+  font-size: clamp(2.25rem, 1rem + 2.6vw, 3.75rem);
+  font-weight: 800;
+  line-height: 0.98;
+  letter-spacing: -0.045em;
+}
+
+.page .phone-notes__lead {
+  max-width: 22rem;
+  margin: 16px 0 0;
+  color: var(--p-content-secondary);
+  font-size: 1.0625rem;
+  line-height: 1.45;
+}
+
+.page .phone-note {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  max-width: 20rem;
+  margin: 0;
+  color: var(--p-content-secondary);
+  font-size: 0.9375rem;
+  line-height: 1.4;
+}
+
+.phone-note__action {
+  display: block;
+  margin-bottom: 2px;
+  color: var(--p-content);
+  font-size: 1.125rem;
+  font-weight: 700;
+}
+
+.phone-note__arrow {
+  flex: none;
+  width: 64px;
+  height: 30px;
+  color: var(--p-accent);
+}
+
+.phone-note__arrow path {
+  stroke: currentColor;
+  stroke-width: 2.25;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+/* Setas à direita do celular apontam para a esquerda. */
+.phone-note__arrow--left {
+  transform: scaleX(-1);
+}
+
+/* As setas se desenham quando a seção aparece. */
+@media (prefers-reduced-motion: no-preference) {
+  .phone-note__arrow path {
+    stroke-dasharray: 1;
+    stroke-dashoffset: 0;
+    transition: stroke-dashoffset 900ms ease 400ms;
+  }
+
+  .phone-section[data-reveal='pending'] .phone-note__arrow path {
+    stroke-dashoffset: 1;
+  }
 }

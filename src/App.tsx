@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react';
+import { lazy, Suspense, useEffect, useState } from 'react';
 import { AppHost } from './shell/AppHost';
 import { HomeScreen } from './shell/HomeScreen';
 import { PhoneShell } from './shell/PhoneShell';
@@ -14,13 +14,18 @@ import { focusPhone } from './page/focusPhone';
 import { Hero } from './page/Hero';
 import { Intro } from './page/Intro';
 import { PhoneSection } from './page/PhoneSection';
+import { usePhonePinned } from './page/phonePin';
 import { FOLLOW_QUERY, useMediaQuery, usePhoneFollow } from './page/phoneFollow';
 import { NoticesProvider } from './shell/notices';
 import { ProjectPage } from './page/ProjectPage';
-import { projectIdFromHash } from './page/route';
+import { viewFromHash, viewKey } from './page/route';
 import { useRevealOnScroll } from './page/reveal';
 import { SiteNav } from './page/SiteNav';
 import { Summary } from './page/Summary';
+
+// O blog fica em chunks próprios: quem só vê o portfólio não baixa o código dele.
+const BlogList = lazy(() => import('./page/blog/BlogList'));
+const BlogPost = lazy(() => import('./page/blog/BlogPost'));
 
 function Shell() {
   const { state } = useAppStore();
@@ -35,18 +40,21 @@ function Shell() {
 
 /**
  * Página inicial. Em telas largas o celular fica fixo ao lado do resumo e acompanha a rolagem;
- * nas outras, ele vem antes do resumo, como antes.
+ * um botão acima dele solta o celular, que então fica no topo e rola com a página.
+ * Nas outras telas, ele vem antes do resumo, como antes.
  */
 function Home() {
   const follows = useMediaQuery(FOLLOW_QUERY);
-  usePhoneFollow(follows);
+  const [pinned, togglePinned] = usePhonePinned();
+  // Solto, o celular sai da tela ao rolar: trocar de app pela rolagem perde o sentido.
+  usePhoneFollow(follows && pinned);
 
   return (
     <>
       <Intro />
       <Hero />
-      <main className="home-main">
-        <PhoneSection follows={follows}>
+      <main className="home-main" data-pinned={pinned ? 'true' : 'false'}>
+        <PhoneSection follows={follows} pin={follows ? { pinned, toggle: togglePinned } : undefined}>
           <Shell />
         </PhoneSection>
         <Summary />
@@ -67,19 +75,24 @@ function useHash(): string {
 
 export function App() {
   const hash = useHash();
-  const projectId = projectIdFromHash(hash);
-  const project = projectId ? PROJECTS.find((p) => p.id === projectId) : undefined;
-  useRevealOnScroll(projectId ?? 'home');
+  const view = viewFromHash(hash);
+  const key = viewKey(view);
+  const project = view.kind === 'project' ? PROJECTS.find((p) => p.id === view.id) : undefined;
+  // Na home, o hash é uma âncora de seção; nas outras visões, mudar o hash (a tag do blog) não rola a página.
+  const anchor = view.kind === 'home' ? hash : '';
+  useRevealOnScroll(key);
 
-  // Muda de visão: a página de projeto começa no topo; uma âncora leva à seção certa.
+  // Muda de visão: páginas de projeto e do blog começam no topo; uma âncora leva à seção certa.
+  // Trocar só a tag do blog não volta ao topo, porque a chave da visão é a mesma.
   useEffect(() => {
-    if (projectId) {
-      window.scrollTo(0, 0);
+    if (key !== 'home') {
+      // Página nova começa no topo de imediato, sem a rolagem suave do html.
+      window.scrollTo({ top: 0, left: 0, behavior: 'instant' });
       return;
     }
-    const target = decodeURIComponent(hash.slice(1));
+    const target = decodeURIComponent(anchor.slice(1));
     if (target) document.getElementById(target)?.scrollIntoView();
-  }, [hash, projectId]);
+  }, [key, anchor]);
 
   return (
     <AppStoreProvider>
@@ -88,13 +101,19 @@ export function App() {
           <a className="skip-link" href="#phone" onClick={focusPhone}>
             Skip to the phone
           </a>
-          <SiteNav enabled={!projectId} />
-          {projectId ? (
-            <main>
-              <ProjectPage project={project} />
-            </main>
-          ) : (
+          <SiteNav view={view} />
+          {view.kind === 'home' ? (
             <Home />
+          ) : (
+            <main>
+              {view.kind === 'project' ? (
+                <ProjectPage project={project} />
+              ) : (
+                <Suspense fallback={<div className="blog-loading" aria-busy="true" />}>
+                  {view.kind === 'blog-list' ? <BlogList tag={view.tag} /> : <BlogPost slug={view.slug} />}
+                </Suspense>
+              )}
+            </main>
           )}
         </div>
       </NoticesProvider>

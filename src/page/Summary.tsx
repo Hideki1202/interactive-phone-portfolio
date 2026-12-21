@@ -1,19 +1,17 @@
 import type { CSSProperties } from 'react';
 import {
-  RESUME_URL,
   selectAboutCards,
-  selectContact,
   selectExperience,
   selectProjects,
   selectSkills,
 } from '../content/summary';
-import { EMAIL } from '../content/contact';
 import { RECENT_POSTS } from '../content/recent';
 import { AboutCarousel } from './AboutCarousel';
-import { ContactForm } from './ContactForm';
+import { ContactCard } from './ContactCard';
+import { Hl, SectionHeader } from './SectionHeader';
 import { SkillsCarousel } from './SkillsCarousel';
-import { focusPhone } from './focusPhone';
-import { projectHash } from './route';
+import { listPosts } from '../content/blog';
+import { blogHash, postHash, projectHash } from './route';
 
 /** Resumo convencional depois do celular. Todo o conteúdo vem de content/summary.ts. */
 export function Summary() {
@@ -21,7 +19,7 @@ export function Summary() {
   const experience = selectExperience();
   const projects = selectProjects();
   const skills = selectSkills();
-  const contact = selectContact();
+  const latestPost = listPosts()[0];
   // Cartões sem foto alternam entre azul, escuro e claro.
   let plain = 0;
 
@@ -29,16 +27,33 @@ export function Summary() {
     <section id="summary" className="summary" aria-label="Summary">
       <div className="summary__grid">
         <section id="about" className="summary__block bg-glow" data-animate aria-labelledby="about-title">
-          <h2 id="about-title" className="t-title">
-            About
-          </h2>
+          <SectionHeader
+            id="about-title"
+            index={1}
+            label="About"
+            title={
+              <>
+                The person behind the <Hl>phone.</Hl>
+              </>
+            }
+            lead="Where I studied, where I work and what I care about."
+          />
           <AboutCarousel cards={aboutCards} />
         </section>
 
         <section id="experience" className="summary__block bg-grid-glow" aria-labelledby="experience-title">
-          <h2 id="experience-title" className="t-title">
-            Experience
-          </h2>
+          <SectionHeader
+            id="experience-title"
+            index={2}
+            label="Experience"
+            align="end"
+            title={
+              <>
+                Where I've been <Hl>building.</Hl>
+              </>
+            }
+            lead="The teams, the products and the stacks I worked with."
+          />
           <ol className="mosaic">
             {experience.map((e, i) => {
               const tone = e.image ? 'photo' : (['accent', 'dark', 'light'] as const)[plain++ % 3];
@@ -77,9 +92,17 @@ export function Summary() {
       </div>
 
       <section id="recent" className="summary__block bg-dots" data-animate aria-labelledby="recent-title">
-        <h2 id="recent-title" className="t-title">
-          What I've been up to
-        </h2>
+        <SectionHeader
+          id="recent-title"
+          index={3}
+          label="Lately"
+          title={
+            <>
+              What I've been <Hl>up to.</Hl>
+            </>
+          }
+          lead="Recent milestones, first shared on LinkedIn."
+        />
         <ul className="recent">
           {RECENT_POSTS.map((post, i) => (
             <li key={post.id} className="recent__card" data-animate style={{ "--d": i } as CSSProperties}>
@@ -94,9 +117,18 @@ export function Summary() {
       </section>
 
       <section id="projects" className="summary__block bg-grid-glow bg-grid-glow--right" aria-labelledby="projects-title">
-        <h2 id="projects-title" className="t-title">
-          Projects
-        </h2>
+        <SectionHeader
+          id="projects-title"
+          index={4}
+          label="Projects"
+          align="end"
+          title={
+            <>
+              Things I <Hl>made.</Hl>
+            </>
+          }
+          lead="Each one with the problem it solves and how it is built."
+        />
         <ul className="projects">
           {projects.map((p, i) => (
             <li key={p.id} className="project" data-animate style={{ "--d": i } as CSSProperties}>
@@ -140,47 +172,45 @@ export function Summary() {
       </section>
 
       <section id="skills" className="summary__block bg-glow" data-animate aria-labelledby="skills-title">
-        <h2 id="skills-title" className="t-title">
-          Skills
-        </h2>
+        <SectionHeader
+          id="skills-title"
+          index={5}
+          label="Skills"
+          title={
+            <>
+              My <Hl>toolbox.</Hl>
+            </>
+          }
+          lead="The languages and tools I use, and how I use each one."
+        />
         <SkillsCarousel skills={skills} />
       </section>
 
-      <section id="contact" className="summary__block bg-grid-glow" data-animate aria-labelledby="contact-title">
-        <div className="cta-card">
-          <div className="cta-card__intro">
-            <h2 id="contact-title" className="t-title">
-              Let's build something together.
-            </h2>
-            <p className="t-secondary cta-card__lead">
-              Have a project, an opportunity or just a question in mind? Send a message and I will get back to you.
-            </p>
-            <ul className="contact">
-              {contact.map((c) => (
-                <li key={c.id}>
-                  <a
-                    className="btn btn--secondary"
-                    href={c.href}
-                    {...(c.external ? { target: '_blank', rel: 'noreferrer noopener' } : {})}
-                  >
-                    {c.label}
-                  </a>
-                </li>
-              ))}
-              <li>
-                <a className="btn btn--secondary" href={RESUME_URL} download="resume.pdf">
-                  Download resume
-                </a>
-              </li>
-            </ul>
-            <p>
-              <a className="link" href="#phone" onClick={focusPhone}>
-                Back to the phone
-              </a>
-            </p>
-          </div>
-          <ContactForm to={EMAIL} />
+      <section id="blog-callout" className="summary__block blog-callout bg-grid-glow bg-grid-glow--right" data-animate aria-labelledby="blog-callout-title">
+        <p className="section-head__eyebrow">
+          <span className="section-head__index">06</span>
+          Blog
+        </p>
+        <h2 id="blog-callout-title" className="blog-callout__title">
+          Hey, I also have a <span className="blog-callout__accent">blog.</span>
+        </h2>
+        <p className="t-headline blog-callout__lead">
+          Case studies, lessons learned and technical notes from my projects.
+        </p>
+        <div className="blog-callout__actions">
+          <a className="btn btn--primary" href={blogHash()}>
+            Read the blog
+          </a>
+          {latestPost && (
+            <a className="link" href={postHash(latestPost.slug)}>
+              Latest: {latestPost.title}
+            </a>
+          )}
         </div>
+      </section>
+
+      <section id="contact" className="summary__block bg-grid-glow" data-animate aria-labelledby="contact-title">
+        <ContactCard titleId="contact-title" />
       </section>
     </section>
   );

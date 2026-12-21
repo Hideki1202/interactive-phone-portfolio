@@ -5,9 +5,14 @@ export function Hero() {
     <header id="top" className="hero">
       <HeroBackground />
       <div className="hero__inner">
-        <p className="hero__eyebrow">Hi, I'm</p>
-        <h1 className="t-display">Matheus Hideki</h1>
-        <p className="t-headline hero__subtitle">Software Developer</p>
+        <p className="hero__eyebrow">
+          Hi, I'm
+        </p>
+        <h1 className="hero__name">
+          <span className="hero__first">Matheus</span>{' '}
+          <span className="hero__last">Hideki</span>
+        </h1>
+        <p className="hero__subtitle">Software Developer</p>
         <p className="hero__line">
           I build mobile and web products. Explore my work the way you explore a phone.
         </p>
