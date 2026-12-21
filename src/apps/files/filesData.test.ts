@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import type { PostMeta } from '../../content/blog';
+import { listPosts, type PostMeta } from '../../content/blog';
 import { blogNote, FILES, NOTES } from './filesData';
 
 function post(n: number): PostMeta {
@@ -27,6 +27,6 @@ describe('blogNote', () => {
 
   it('is listed in Files and built from the real posts', () => {
     expect(FILES.some((f) => f.id === 'blog' && f.kind === 'txt')).toBe(true);
-    expect(NOTES.blog.links?.[0].url).toBe('#/blog/building-a-phone-portfolio');
+    expect(NOTES.blog.links?.[0].url).toBe(`#/blog/${listPosts()[0].slug}`);
   });
 });
